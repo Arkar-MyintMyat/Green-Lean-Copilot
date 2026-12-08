@@ -1,0 +1,32 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A3 mislabels the leak-saving figures as 'off-hours' energy. The call_id T50 values (722.4 kWh/week, 111.08 EUR/week, 37564.8 kWh/yr, 5776.16 EUR/yr) match the 'all_hours' (168 h) calculation (verified as T57), i.e. the leak runs all week, 24/7 — not just off-hours. The correct label is 'all hours'.",
+    "A3's kpi_to_monitor and A3 summary framing imply the savings come from off-hours only, inconsistent with the all-hours figures.",
+    "A4's savings (T51) and A5's savings (T52) check out (131.9 kWh / 17.29 EUR per week; 6858.8 kWh / 899.08 EUR per year; 82.24 EUR/week, 4276.48 EUR/yr for OVEN-1) and OVEN-1 correctly reports cost-only (0 kWh) — no issue."
+   ],
+   "feedback_for_planner": "The plan is solid overall, but one mislabeling must be fixed in A3 (COMP-1 air leak):\n\n1. The four savings figures you cite under call_id T50 (722.4 kWh/week, 111.08 EUR/week, 37564.8 kWh/yr, 5776.16 EUR/yr) correspond to the 'all_hours' scope (168 h/week), because a continuous leak runs every hour of the week, 24/7. Yet you label them as 'Excess off-hours energy removed by fixing the leak' (per week and per year). Recompute/confirm: the all-hours calc (T57) returns exactly those values, while an off-hours-only calc (T54) would be only 378.4 kWh / 41.47 EUR per week. Fix the labels to 'all hours' (e.g. 'Excess energy removed by fixing the leak, all hours').\n\n2. Update the A3 kpi_to_monitor wording so it is not implied to be off-hours-only; the leak saves energy across all hours, and the separate off-hours shutdown/idle action is what addresses the overnight draw.\n\nA4 (CNC-2, T51: 131.9 kWh / 17.29 EUR per week, 6858.8 kWh / 899.08 EUR per year) and A5 (OVEN-1, T52: 82.24 EUR/week, 4276.48 EUR/yr, 0 kWh — correctly cost-only) are verified and correct. A1 and A2 figures are production/scrap and downtime metrics (not energy-savings calc calls) and their numbers are consistent with the findings; no CO2 overstatement is present. Please correct the A3 labeling and resubmit."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 14,
+   "problems": []
+  }
+ },
+ {
+  "round": 2,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": ""
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 14,
+   "problems": []
+  }
+ }
+]

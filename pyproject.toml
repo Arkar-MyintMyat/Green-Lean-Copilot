@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "green-lean-copilot"
+version = "0.1.0"
+description = "Multi-agent AI system that turns factory IoT data into verified lean, energy and CO2 improvements"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk==2.16.0",
+    "litellm==1.112.2",
+    "pandas==3.1.2",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+green-lean = "green_lean.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,55 @@
+{
+  "factory": "Demo Factory (fictional)",
+  "timezone": "Europe/Helsinki",
+  "period_start": "2026-11-23T00:00:00+02:00",
+  "days": 7,
+  "interval_min": 15,
+  "shifts": "Monday to Friday 06:00-22:00 (two shifts); closed at night and at weekends",
+  "machines": {
+    "CNC-1": {
+      "type": "production",
+      "name": "CNC machining centre 1",
+      "run_kw": 18.0,
+      "idle_kw": 6.0,
+      "off_kw": 0.5,
+      "ideal_rate_per_min": 0.2,
+      "base_scrap": 0.015
+    },
+    "CNC-2": {
+      "type": "production",
+      "name": "CNC machining centre 2",
+      "run_kw": 18.0,
+      "idle_kw": 6.0,
+      "off_kw": 0.5,
+      "ideal_rate_per_min": 0.2,
+      "base_scrap": 0.015
+    },
+    "PRESS-1": {
+      "type": "production",
+      "name": "Hydraulic press",
+      "run_kw": 25.0,
+      "idle_kw": 8.0,
+      "off_kw": 0.3,
+      "ideal_rate_per_min": 2.0,
+      "base_scrap": 0.01
+    },
+    "OVEN-1": {
+      "type": "batch_process",
+      "name": "Curing oven",
+      "run_kw": 60.0,
+      "idle_kw": 0.0,
+      "off_kw": 0.2,
+      "batch_hours": 2,
+      "batches_per_weekday": 1,
+      "flexible": "A batch may run at any time of the same day; parts only need to be cured before the next morning shift."
+    },
+    "COMP-1": {
+      "type": "utility",
+      "name": "Air compressor",
+      "run_kw": 3.0,
+      "idle_kw": 0.0,
+      "off_kw": 0.3,
+      "kw_per_running_machine": 1.5
+    }
+  }
+}

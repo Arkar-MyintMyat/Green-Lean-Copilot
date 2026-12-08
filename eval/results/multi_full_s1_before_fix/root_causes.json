@@ -1,0 +1,242 @@
+[
+ {
+  "issue": {
+   "rank": 1,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "High Unknown Stops on PRESS-1",
+   "why_it_matters": "The machine lost 421.2 min of production time to unexplained stops in a single week (T7), with the problem sharply worsening from Wednesday through Friday (T10). This represents a direct loss of production capacity that currently has no known cause, making it a critical operational and financial risk.",
+   "question_for_investigation": "What is the root cause of the 421.2 min of 'UNKNOWN' stop events on PRESS-1 between Wednesday and Friday, and why are they not being automatically categorized?"
+  },
+  "figures": [
+   {
+    "label": "Wednesday unknown stops (min)",
+    "value": 149.3,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Thursday unknown stops (min)",
+    "value": 122.8,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Friday unknown stops (min)",
+    "value": 136.2,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Total weekly unknown stop time",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T7"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "whys": [
+    {
+     "why": "Why did PRESS-1 lose 421.2 min of availability to stops?",
+     "answer": "Because of 208 short stop events coded as 'UNKNOWN' totaling 421.2 min (T12), sharply higher than any other reason code.",
+     "evidence_call_ids": [
+      "T12"
+     ]
+    },
+    {
+     "why": "Why did 'UNKNOWN' stops spike exactly from Wednesday?",
+     "answer": "Because on Wed 2026-11-25 06:00 the material batch changed from B-16 (Supplier A, DC01 1.5 mm) to B-17 (Supplier B, same nominal grade). Before the change: UNKNOWN stops were 0.22/hr; after: 4.19/hr, a ~19x increase; availability dropped 93.6% -> 79.2%. This is a textbook before/after correlation with the batch change.",
+     "evidence_call_ids": [
+      "T15",
+      "T21",
+      "T10"
+     ]
+    },
+    {
+     "why": "Why did the new Supplier B batch cause so many stops?",
+     "answer": "Because sheets from the new delivery kept sticking to the die and jamming the press: operator notes report 'Sheets from the new delivery keep sticking to the die. Cleared them by hand many times this morning' (Wed 10:00) and 'Still frequent jams on the press today' (Thu 11:00). The UNKNOWN stop pattern is spread across the whole shift (06:00–21:00, T22), consistent with frequent short jams during normal running rather than a single machine failure (which would appear as a long stop at one point in time).",
+     "evidence_call_ids": [
+      "T14",
+      "T22",
+      "T21"
+     ]
+    },
+    {
+     "why": "Why are these stops recorded as 'UNKNOWN' instead of a proper reason?",
+     "answer": "Because the stop-event system on PRESS-1 only exposes the reason codes CHANGEOVER, MATERIAL_WAIT and PLANNED_MAINTENANCE (T12). There is no 'MATERIAL_JAM' / 'STUCK_ON_DIE' code, so operators have no way to categorize the jam events and every one falls back to the default 'UNKNOWN'.",
+     "evidence_call_ids": [
+      "T12",
+      "T14"
+     ]
+    },
+    {
+     "why": "Why is there no material-jam reason code in the system?",
+     "answer": "Because the reason-code catalogue was defined before this recurring material-adhesion failure mode existed, and no change was made at the batch switch (T15) to add one. This is a process/system gap that the factory can act on: add a 'MATERIAL_JAM' (or 'STICK_TO_DIE') reason code, and additionally investigate why Supplier B's DC01 1.5 mm sheets stick to the die (surface finish/oiling/moisture) and require a corrective action from the supplier.",
+     "evidence_call_ids": [
+      "T12",
+      "T15"
+     ]
+    }
+   ],
+   "root_cause": "The 421.2 min of \"UNKNOWN\" stops on PRESS-1 (Wed–Fri) were un-categorized material jams caused by a new material batch (B-17, DC01 steel sheet 1.5 mm, Supplier B) that started on Wed 2026-11-25 06:00. The sheets from Supplier B's delivery stick to the die and jam the press repeatedly (operator notes Wed/Thu), but because jams are not a pre-defined reason code in the stop-event system, each jam is logged as \"UNKNOWN\". Actionable causes: (1) investigate the material/finish of Supplier B's sheets (surface treatment, moisture, oiling) vs. Supplier A's batch B-16 and require a corrective action or material change from Supplier B; (2) add a proper reason code (e.g. \"MATERIAL_JAM\") to the stop-event system so operators can categorize jams instead of recording them as UNKNOWN.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 2,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Degrading Quality on CNC-1",
+   "why_it_matters": "CNC-1 is producing significantly more defective parts than it should, with its weekly quality rate at 92.4% (T5) and the issue peaking on Friday with a 16.67% scrap rate (T9). This indicates a direct financial loss in materials and labor, and a potential risk of quality defects reaching the end customer.",
+   "question_for_investigation": "What specific process deviation or machine fault on CNC-1 is causing the progressive degradation in quality and the 16.67% scrap rate on Friday?"
+  },
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 16.67,
+    "unit": "%",
+    "call_id": "T9"
+   },
+   {
+    "label": "Friday quality rate",
+    "value": 83.3,
+    "unit": "%",
+    "call_id": "T11"
+   },
+   {
+    "label": "Weekly quality rate",
+    "value": 92.4,
+    "unit": "%",
+    "call_id": "T5"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "whys": [
+    {
+     "why": "Why is CNC-1 producing excessive scrap (up to 16.67% on Friday)?",
+     "answer": "Because the machine's cutting quality degraded, producing out-of-tolerance parts. Daily scrap rose progressively after mid-week: Wed 6.37% (T17), Thu 9.63% (T17), Fri 16.67% (T17/T9).",
+     "evidence_call_ids": [
+      "T17",
+      "T16"
+     ]
+    },
+    {
+     "why": "When and why did this cutting-quality degradation begin?",
+     "answer": "It began immediately after the maintenance job on Wed 2026-11-25 13:00–13:40, when the worn cutting tool T3 was replaced. The before/after comparison shows scrap rate jumping from 2.53% before the change to 12.07% after, while stops actually improved (5.56 to 3.61 min/hr), isolating the tool change as the trigger (T23). The hourly data shows scrap climbing from the moment production resumed (T25).",
+     "evidence_call_ids": [
+      "T23",
+      "T18",
+      "T25"
+     ]
+    },
+    {
+     "why": "Why did replacing the tool worsen quality instead of fixing it?",
+     "answer": "Because the newly fitted cutting tool T3 was not correctly set up/qualified before returning to production. The machine was back in production only 40 minutes after the job (T18) with no operator notes confirming a verification run, so the tool started cutting at incorrect parameters, causing a progressive wear-like scrap increase.",
+     "evidence_call_ids": [
+      "T18",
+      "T20"
+     ]
+    },
+    {
+     "why": "Why was the tool returned to production without verification?",
+     "answer": "Because there was no documented first-piece/verification check or a defined acceptable-scrap trigger after a tool change. The only log entry is the replacement itself (T18) and the operator notes are empty (T20), so the faulty tool went undetected for several days.",
+     "evidence_call_ids": [
+      "T18",
+      "T20"
+     ]
+    },
+    {
+     "why": "Why could the faulty tool run undetected for multiple days?",
+     "answer": "Because there is no proactive quality-control gate (first-article inspection and scrap-rate alarm threshold) that halts or escalates when scrap climbs, so a bad tool setting keeps running until scrap reaches 16.67% (T17).",
+     "evidence_call_ids": [
+      "T17",
+      "T20"
+     ]
+    }
+   ],
+   "root_cause": "After the worn cutting tool T3 was replaced on CNC-1 on Wed 2026-11-25 at 13:00–13:40, the new tool was returned to production without a first-piece/verification check, so it cut at incorrect parameters. This caused a progressive, wear-like quality degradation (scrap 2.53% before the change vs 12.07% after; Fri 16.67%). The underlying systemic cause is the absence of a documented post-tool-change verification and scrap-rate alarm that would have caught the bad setting within the first hours instead of letting it run for days. Material is ruled out (single batch A-31, 6082 aluminium, Supplier C, unchanged all week) and there were no operator notes flagging the issue.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 3,
+   "finding_id": "F3",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "CNC-1 Quality Gap vs CNC-2",
+   "why_it_matters": "Despite being twin machines, CNC-1 has a weekly quality rate of 92.4% (T5) compared to CNC-2's 98.2% (T6). This isolates the problem to a factor specific to CNC-1's setup, maintenance, or operation, rather than a general material or process issue affecting the whole line.",
+   "question_for_investigation": "What differences in tooling, setup parameters, operator handling, or maintenance history exist between CNC-1 and CNC-2 that account for the 5.8 percentage point quality gap?"
+  },
+  "figures": [
+   {
+    "label": "CNC-1 weekly quality rate",
+    "value": 92.4,
+    "unit": "%",
+    "call_id": "T5"
+   },
+   {
+    "label": "CNC-2 weekly quality rate",
+    "value": 98.2,
+    "unit": "%",
+    "call_id": "T6"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F3",
+   "machine_id": "CNC-1",
+   "whys": [
+    {
+     "why": "Why does CNC-1 have a much lower quality rate than its twin CNC-2?",
+     "answer": "CNC-1's scrap rate is far higher (week 7.55% vs CNC-2's 1.77%). CNC-1's scrap rate was low on Monday–Tuesday (3.51%, 1.27%) then climbed to 9.63% (Thu) and 16.67% (Fri), while CNC-2 stayed at 0–4% all week. So the quality loss is specific to CNC-1 and started partway through the week, not a general material or process problem.",
+     "evidence_call_ids": [
+      "T26",
+      "T27"
+     ]
+    },
+    {
+     "why": "What changed on CNC-1 at the moment the scrap began to rise (mid-week, Wed/Thu)?",
+     "answer": "The only logged change is a maintenance action on CNC-1: a worn cutting tool T3 was replaced on Wed 2026-11-25 13:00, with the machine returning to production at 13:40. The material batch was unchanged (a single 6082 aluminium bar batch A-31 running all week), and CNC-2 had no maintenance events at all.",
+     "evidence_call_ids": [
+      "T28",
+      "T29",
+      "T32"
+     ]
+    },
+    {
+     "why": "Does that tool change actually explain the quality drop, or is it coincidence?",
+     "answer": "Yes — a before/after comparison split at 2026-11-25 13:00 shows CNC-1's scrap rate jumped from 2.07% before the tool change to 12.28% after it, while at the same time stop minutes per hour fell (5.67 to 3.55) and performance/availability improved. The machine ran faster and more continuously but produced far more scrap, which is the signature of a tool/parameter problem, not a material or line stoppage issue.",
+     "evidence_call_ids": [
+      "T31"
+     ]
+    },
+    {
+     "why": "Why did the new tool produce more scrap instead of the expected improvement?",
+     "answer": "The new cutting tool T3 was put in service and CNC-1 immediately ran faster (10.9 units/hour vs 9.9 before) and cleaner of stops, yet scrap quadrupled. This indicates the replacement tool (or its setup/parameters — speed, feed, or offset) is not matched to the material/program, so it cuts faster but out of tolerance. No operator notes exist to show an in-process tolerance check caught it.",
+     "evidence_call_ids": [
+      "T31",
+      "T30"
+     ]
+    },
+    {
+     "why": "Why was the poorly-performing replacement tool accepted back into production without being caught?",
+     "answer": "There is no first-article/verification step or post-tool-change quality check documented: the maintenance log shows the tool change at 13:00 and immediate return to production at 13:40, and the operator notes for CNC-1 are empty. So the tooling change went live without a dimensional/quality verification that would have flagged the out-of-tolerance parts before the scrap accumulated on Thu and Fri.",
+     "evidence_call_ids": [
+      "T28",
+      "T30",
+      "T26"
+     ]
+    }
+   ],
+   "root_cause": "The replacement cutting tool T3 installed on CNC-1 on Wed 2026-11-25 13:00 (returned to production at 13:40) is not matched/verified to the CNC program for the 6082 aluminium part: it runs faster but produces out-of-tolerance parts, raising CNC-1's scrap from 2.07% before the change to 12.28% after (peaking at 16.67% on Friday) while twin CNC-2 — with no tool change — held at ~1.8%. Because no first-article or post-tool-change quality verification step is performed, the defective tooling went straight into unattended production. Actionable fix: pull and re-qualify tool T3 (verify geometry, offsets, speed/feed parameters against the program), and add a mandatory first-article check after any tool replacement before resuming production.",
+   "confidence": "high"
+  }
+ }
+]

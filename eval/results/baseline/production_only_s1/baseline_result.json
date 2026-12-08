@@ -1,0 +1,75 @@
+{
+ "issues": [
+  {
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Air compressor leak: COMP-1 draws ~5.1 kW in RUN vs 3 kW rated",
+   "root_cause": "COMP-1's average running draw is ~5.1-5.4 kW (T18), consistently ~2.1 kW above its 3 kW rated run power at every production hour, with 26.4 kWh in the OFF state (T17). The steady excess load at all hours indicates a compressed-air leak (or continuously over-driven load) rather than a scheduled event. 5 Whys: compressor runs hotter/higher than rated -> excess pressure being generated -> air escaping through a leak in the distribution line -> no periodic leak audit performed -> no baseline air-demand measurement. Fixing the ~2.1 kW leak is the largest energy saving found this week.",
+   "action": "Locate and repair the compressed-air leak on COMP-1's distribution system (ultrasonic leak survey), restore system pressure to the correct setpoint, and add a recurring leak-check to the maintenance plan. This reduces the running draw by 2.1 kW.",
+   "savings": [
+    {
+     "label": "excess off-hours energy per week",
+     "value": 168.0,
+     "unit": "kWh",
+     "call_id": "T22"
+    },
+    {
+     "label": "energy cost saving per week",
+     "value": 34.0,
+     "unit": "EUR",
+     "call_id": "T22"
+    },
+    {
+     "label": "energy saving per year",
+     "value": 8736.0,
+     "unit": "kWh",
+     "call_id": "T22"
+    },
+    {
+     "label": "energy cost saving per year",
+     "value": 1768.0,
+     "unit": "EUR",
+     "call_id": "T22"
+    }
+   ]
+  },
+  {
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Curing batch runs at expensive hour; cheapest window not used",
+   "root_cause": "The oven runs almost entirely off-hours (622.1 of 638.1 kWh in off-hours, T5). Because parts only need curing before the next morning shift, the batch is free to run at any hour of the same day. On Wednesday it started at 00:00 and cost 16.93 EUR, while the same 8-hour batch at 22:00 would have cost 13.62 EUR (T11). The batch start was set at a fixed time rather than optimised against the day-ahead price.",
+   "action": "Schedule each day's oven batch at the cheapest window of the same day (e.g. move Wednesday's batch from 00:00 to 22:00). This is a pure cost saving (no kWh change).",
+   "savings": [
+    {
+     "label": "weekly cost saving from re-scheduling",
+     "value": 3.32,
+     "unit": "EUR",
+     "call_id": "T11"
+    },
+    {
+     "label": "yearly cost saving from re-scheduling",
+     "value": 172.64,
+     "unit": "EUR",
+     "call_id": "T11"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Scrap rate tripled after tool change (3% to ~14%)",
+   "root_cause": "CNC-1 OEE is 77.7% (T2), dragged by quality at 91.0%. Scrap rate was ~3% Mon-Tue, then jumped to 11.43% (Wed), 15.15% (Thu), 12.65% (Fri) (T7/T23). A before/after split at the Wed 11-25 13:00 tool replacement (worn tool T3, T14) shows scrap rising from 3.15% to 14.12% while availability/performance actually improved (T19). Root cause (5 Whys): parts out of tolerance after change -> new tool offset not re-verified -> no first-article check after tool change -> changeover routine relies on operator memory -> no standardised tool-change verification procedure. A bad tool-change set-up is the trigger.",
+   "action": "Introduce mandatory first-article inspection and tool-offset re-verification (and a standardised tool-change checklist) after every tool change on CNC-1, before releasing parts to production.",
+   "savings": []
+  },
+  {
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Press availability collapse after material supplier switch (sticking/jams)",
+   "root_cause": "PRESS-1 OEE is 80.9% (T4), with 208 UNKNOWN stops totalling 421.2 min spread evenly across the shift (T4, T10). Operator notes from Wed/Thu report sheets sticking to the die and frequent jams (T15). The batch log shows material switched from Supplier A to Supplier B at Wed 11-25 06:00 (T20). A before/after split at that time shows UNKNOWN stops jumping from 0.22 to 4.19 per hour, availability dropping from 93.6% to 79.2%, and output falling from 106.5 to 88.4 units/hour (T21). Root cause (5 Whys): press keeps stopping -> sheets stick/jam in die -> new Supplier B sheet surface/coating behaves differently -> incoming material not quality-checked against the die/press spec -> no incoming inspection or supplier qualification for sheet surface.",
+   "action": "Investigate the Supplier B sheet specification/surface (coating, flatness, release) and die clearance; quarantine or return non-conforming rolls, add an incoming sheet inspection, and re-qualify Supplier B before it is used again.",
+   "savings": []
+  }
+ ],
+ "report": "Weekly lean & energy analysis for the factory (2026-11-23 to 2026-11-29). I found four actionable issues, ranked by savings.\n\n1) AIR COMPRESSOR LEAK (energy, biggest saving). COMP-1 draws ~5.1 kW on average while running (T18), well above its 3 kW rated run power, at every production hour, with 26.4 kWh even in the OFF state matching its 0.3 kW off rating. This steady excess of ~2.1 kW points to a compressed-air leak or an under-sized/inefficient load running continuously. Fixing the leak (reducing 2.1 kW) saves 168.0 kWh / 34.0 EUR per week, i.e. 8,736 kWh / 1,768 EUR per year (T22). This is the single largest and fastest win.\n\n2) OVEN-1 BATCH TIMING (energy cost). The curing oven runs almost entirely off-hours (622.1 of 638.1 kWh, T5) and, because parts only need curing before the next morning shift, the batch may be placed anywhere in the day. On Wednesday it ran at 00:00 for 16.93 EUR when the same batch at 22:00 would have cost 13.62 EUR (T11). Re-scheduling the batch to the cheapest window saves 3.32 EUR/week, 172.64 EUR/year (T11). No kWh change — cost only.\n\n3) CNC-1 QUALITY COLLAPSE (quality loss, no energy cost). CNC-1 OEE is 77.7% (T2) driven by quality falling to 91.0%. Scrap was ~3% on Mon-Tue, then jumped to 11-15% from Wednesday. A before/after split at the Wed 11-25 13:00 tool replacement (worn tool T3, T14) shows scrap rate rising from 3.15% to 14.12% while stops actually improved (T19). Root cause (5 Whys): the replacement tool/setup after the change was not correctly verified/re-calibrated, so parts went out of tolerance. Action: institute first-article inspection and tool-offset re-verification after every tool change on CNC-1.\n\n4) PRESS-1 AVAILABILITY LOSS AFTER MATERIAL SWITCH (performance/availability loss). PRESS-1 OEE is 80.9% (T4), the availability drag being 208 UNKNOWN stops totalling 421.2 min (T4, T10). Operator notes report sheets sticking to the die and frequent jams from Wednesday morning (T15). A batch-log check shows material switched from Supplier A to Supplier B at Wed 11-25 06:00 (T20). A before/after split at that time shows UNKNOWN stops exploding from 0.22 to 4.19 per hour, availability dropping from 93.6% to 79.2%, and output falling from 106.5 to 88.4 units/hour (T21). Root cause: the new Supplier B sheet (or its coating/surface) jams and sticks in the die. Action: investigate Supplier B sheet specification/surface and die clearance; quarantine or return non-conforming rolls until verified.\n\nRecommendation order by value: (1) fix the compressor leak (~1,768 EUR/yr), (4) resolve the Supplier B press jams, (3) re-introduce first-article checks on CNC-1, (2) shift the oven batch to cheap hours. Note CO2 figures were not available for this week (co2_available=false)."
+}

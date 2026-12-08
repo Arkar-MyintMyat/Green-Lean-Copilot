@@ -1,0 +1,16 @@
+{
+ "scenario": "clean_s1",
+ "planted": 0,
+ "reported": 5,
+ "detected": 0,
+ "recall": null,
+ "precision": 0.0,
+ "false_alarms": 5,
+ "per_issue": {},
+ "figures": 8,
+ "figures_traceable_pct": 87.5,
+ "seconds": 108.0,
+ "llm_calls_total": 9,
+ "tokens_total": 82466,
+ "tool_calls_total": 27
+}

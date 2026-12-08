@@ -1,0 +1,59 @@
+{
+  "scenario": "mixed",
+  "seed": 2,
+  "planted_issues": [
+    {
+      "id": "P1",
+      "machine_id": "COMP-1",
+      "category": "energy_waste",
+      "title": "Compressed-air leak (constant load with no air demand)",
+      "waste_kwh": 672.0,
+      "cost_eur": 103.33,
+      "co2_kg": null,
+      "root_cause": "air leak in the compressed-air system",
+      "root_cause_keywords": [
+        "leak"
+      ],
+      "evidence": "compressor draws about 4 kW at night and at weekends when nothing runs"
+    },
+    {
+      "id": "P3",
+      "machine_id": "PRESS-1",
+      "category": "performance_loss",
+      "title": "Frequent short stops on PRESS-1 since material batch B-17",
+      "excess_stop_minutes": 373.1,
+      "lost_units": 746,
+      "root_cause": "new material batch B-17 from Supplier B sticks to the die",
+      "root_cause_keywords": [
+        "b-17",
+        "batch",
+        "supplier",
+        "material"
+      ],
+      "evidence": "195 unknown short stops after batch change on Wednesday"
+    },
+    {
+      "id": "P4",
+      "machine_id": "OVEN-1",
+      "category": "energy_cost",
+      "title": "Oven batches run during the morning price peak",
+      "waste_kwh": 0.0,
+      "cost_eur": 82.63,
+      "co2_kg": null,
+      "root_cause": "oven batch scheduled out of habit at 08:00 instead of in cheap hours",
+      "root_cause_keywords": [
+        "schedul",
+        "habit",
+        "08:00",
+        "morning",
+        "timing"
+      ],
+      "evidence": "flexible 2 h batch runs 08:00-10:00 on every weekday"
+    }
+  ],
+  "injection": false,
+  "distractors": [
+    "PRESS-1 planned maintenance on Thursday is planned downtime, not a loss",
+    "changeovers are planned stops"
+  ]
+}

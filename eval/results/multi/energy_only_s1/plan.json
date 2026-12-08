@@ -1,0 +1,113 @@
+{
+ "actions": [
+  {
+   "action_id": "A1",
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "action": "Introduce energy-aware batch scheduling for OVEN-1: replace the fixed 'start after the morning meeting' routine with a standard-work rule that starts each daily batch in the cheapest same-day window (the analysis shows the best starts fall at 03:00 on Mon/Tue, 22:00 on Wed, 00:00 on Thu and 04:00 on Fri). Post the day's target start time on the machine and confirm it on the shift handover checklist so the batch runs on the off-peak tariff instead of the 8-9 AM peak window.",
+   "addresses_root_cause": "Removes the absence of energy-aware scheduling: the batch start is set by the cheaper tariff window (a deliberate scheduling step) instead of by shift routine / the morning meeting.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "energy cost saved per week by shifting batch to cheaper hours",
+     "value": 83.27,
+     "unit": "EUR",
+     "call_id": "T54"
+    },
+    {
+     "label": "energy cost saved per year by shifting batch to cheaper hours",
+     "value": 4330.04,
+     "unit": "EUR",
+     "call_id": "T54"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 batch energy cost per day (EUR) and the actual batch start hour vs the posted off-peak target window",
+   "owner_role": "production supervisor"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "action": "Assign a named owner for COMP-1 and add a mandatory end-of-shift shutdown step (plus a timed off-hours auto-off / timer interlock as a backstop) so the plant-air compressor stops during all factory off-hours. Add the shutdown to the closing-shift checklist and, in the same task, repair the hissing air-hose connection at the press line so the compressor is not needlessly cycling at night.",
+   "addresses_root_cause": "Removes the lack of an assigned owner, a documented end-of-shift shutdown rule, and an automatic off-hours cut-off (the machine currently runs 24/7 by default), and fixes the aggravating leaking air-hose connection that made it cycle at night.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "excess off-hours energy saved per week by switching COMP-1 off",
+     "value": 352.3,
+     "unit": "kWh",
+     "call_id": "T55"
+    },
+    {
+     "label": "excess off-hours cost saved per week by switching COMP-1 off",
+     "value": 38.62,
+     "unit": "EUR",
+     "call_id": "T55"
+    },
+    {
+     "label": "excess off-hours cost saved per year by switching COMP-1 off",
+     "value": 2008.24,
+     "unit": "EUR",
+     "call_id": "T55"
+    }
+   ],
+   "kpi_to_monitor": "COMP-1 state (RUN vs OFF) during off-hours and off-hours kWh drawn per week",
+   "owner_role": "maintenance"
+  },
+  {
+   "action_id": "A3",
+   "finding_id": "F2",
+   "machine_id": "CNC-2",
+   "action": "Introduce a SMED-style standardised changeover on CNC-2 with a fixture-kit verification and a first-article/first-piece quality sign-off before the run starts: a controlled stop if a fixture is missing or mismatched, so the machine cannot start and scrap parts before the setup is corrected. Provide a setup checklist so the line is blocked from running until the fixture is confirmed and the first piece passes, bringing CNC-2's changeover discipline in line with CNC-1's low, flat scrap practice.",
+   "addresses_root_cause": "Removes the root cause: changeovers run ad hoc without a controlled fixture-kit verification and first-article check, so a missing/mismatched fixture no longer lets the machine start and scrap parts before it is corrected (the changeover 'took longer than usual, missing fixture', T33).",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "current CNC-2 weekly scrap rate (production-loss level to be reduced)",
+     "value": 1.74,
+     "unit": "%",
+     "call_id": "T12"
+    },
+    {
+     "label": "target CNC-2 scrap rate (CNC-1 benchmark to bring CNC-2 down to)",
+     "value": 0.83,
+     "unit": "%",
+     "call_id": "T14"
+    }
+   ],
+   "kpi_to_monitor": "CNC-2 daily/weekly scrap rate (%) trended toward the CNC-1 benchmark of 0.83% (T14); success = scrap holding at or near 0.83% on changeover days (Mon/Wed/Fri) that previously spiked to ~2.4% (T12)",
+   "owner_role": "production supervisor"
+  },
+  {
+   "action_id": "A4",
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "action": "Establish a mandatory end-of-shift power-down step for CNC-2 that moves the machine from IDLE (~6 kW) to the low-power OFF state (0.5 kW) after the working window ends. Add it to the closing-shift checklist and/or enable an automatic idle-to-OFF timer so it no longer depends on an operator remembering to switch it off each night.",
+   "addresses_root_cause": "Removes the missing operational/configuration gap: there is currently no enforced end-of-shift or automatic idle-to-OFF transition, so the machine stays in a warm IDLE standby on some off-hour nights. A mandatory step plus an auto timer makes the OFF transition consistent.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "excess off-hours idle energy saved per week by moving CNC-2 to OFF",
+     "value": 132.2,
+     "unit": "kWh",
+     "call_id": "T56"
+    },
+    {
+     "label": "excess off-hours idle cost saved per week by moving CNC-2 to OFF",
+     "value": 17.37,
+     "unit": "EUR",
+     "call_id": "T56"
+    },
+    {
+     "label": "excess off-hours idle cost saved per year by moving CNC-2 to OFF",
+     "value": 903.24,
+     "unit": "EUR",
+     "call_id": "T56"
+    }
+   ],
+   "kpi_to_monitor": "CNC-2 end-of-shift state (IDLE vs OFF) and off-hours kWh drawn per week on nights without scheduled work",
+   "owner_role": "production supervisor"
+  }
+ ],
+ "summary": "Four concrete, mostly low-cost kaizen actions remove the verified root causes. The largest wins are energy: shifting the OVEN-1 batch to the cheapest same-day window saves 83.27 EUR/week (4330.04 EUR/year), a COMP-1 end-of-shift shutdown with owner assignment and air-hose repair saves 38.62 EUR/week (2008.24 EUR/year, 352.3 kWh/week), and a CNC-2 idle-to-OFF power-down step saves 17.37 EUR/week (903.24 EUR/year). A SMED-style changeover with fixture verification and first-article sign-off targets the CNC-2 scrap rate, framed as a target reduction from the current 1.74% (T12) toward the CNC-1 benchmark of 0.83% (T14) rather than an annualised percentage. Each action names the KPI that confirms it worked and the role that owns it."
+}

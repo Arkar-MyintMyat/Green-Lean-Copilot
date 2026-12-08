@@ -1,0 +1,47 @@
+{
+ "actions": [
+  {
+   "action_id": "A1",
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "action": "Investigate the surface treatment/oiling/moisture of Supplier B's DC01 1.5 mm sheets (batch B-17) against Supplier A's B-16, and open a formal corrective-action request (8D/SCAR) with Supplier B to fix the die-adhesion issue or switch back to a conforming batch. In parallel, add a dedicated 'MATERIAL_JAM' / 'STICK_TO_DIE' reason code to the PRESS-1 stop-event system so operators can categorise jam events instead of logging them as UNKNOWN. Standard work: on every batch change, run a short first-sheet trial and record the result before ramping up.",
+   "addresses_root_cause": "Removes the material-adhesion failure (Supplier B sheets sticking to die) that triggered the 421.2 min of jams, and closes the system gap (no jam reason code) that hid the cause as 'UNKNOWN'.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "weekly availability recovered (min, per week)",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T7"
+    },
+    {
+     "label": "annualised availability recovered (min, per year)",
+     "value": 21902.4,
+     "unit": "min",
+     "call_id": "T36"
+    }
+   ],
+   "kpi_to_monitor": "Weekly unknown-stop minutes on PRESS-1 (target: back to baseline ~0.22 min/hr) and jam stop rate after batch B-17",
+   "owner_role": "Production supervisor (with Purchasing for supplier action)"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "action": "Re-qualify cutting tool T3 against the CNC program for the 6082 aluminium part: pull it, verify geometry, offsets and speed/feed parameters (benchmarking against the proven twin CNC-2 values), then reinstall and run a side-by-side first-article comparison with CNC-2 to close the quality gap. Institute a mandatory first-article/verification run after ANY tool replacement before resuming production, and set a scrap-rate alarm threshold (halt/escalate if scrap exceeds the ~2-4% baseline seen on CNC-2) so a bad tool is caught within the first hours. Context: CNC-1 ran at a 92.4% weekly quality rate (T5) vs CNC-2's 98.2% (T6); scrap jumped from 2.53% to 12.07% after the unverified tool change on Wed 13:00, peaking at 16.67% on Friday.",
+   "addresses_root_cause": "Fixes the single physical root cause behind both F1 and F3: replacement tool T3 was put back into production without a first-article/verification check, so it cut at incorrect (out-of-tolerance) parameters. Re-qualifying/re-setting the tool closes the CNC-1 vs CNC-2 gap, and the new mandatory post-tool-change verification plus scrap-rate alarm prevent the same failure from going undetected again.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "CNC-1 vs CNC-2 quality-rate gap to close (percentage points, per week)",
+     "value": 5.8,
+     "unit": "%",
+     "call_id": "T33"
+    }
+   ],
+   "kpi_to_monitor": "CNC-1 scrap rate per day (target back to CNC-2 level ~1.8%) and first-article pass rate after each tool change",
+   "owner_role": "CNC operator / tooling technician (with Quality for the alarm threshold)"
+  }
+ ],
+ "summary": "Two actions, each matched to a distinct root cause. PRESS-1's 421.2 min of 'UNKNOWN' stops (A1) are un-categorised material jams from Supplier B's new batch B-17 whose sheets stick to the die: send a supplier corrective-action request and add a proper MATERIAL_JAM reason code, with a first-sheet trial on every batch change. CNC-1's degrading quality (16.67% scrap Friday) and its gap vs twin CNC-2 (A2) trace to one fix: the replacement cutting tool T3 went live without any first-article check, so re-qualify it against the CNC-2 baseline, run a side-by-side first-article comparison, and institute a mandatory post-tool-change verification plus a scrap-rate alarm. The 5.8 pp quality-rate gap (T33) is framed strictly as a gap to close, not a cost or kWh saving; 92.4% and 98.2% are given as context. No CO2 figures are reported since no CO2 data was available."
+}

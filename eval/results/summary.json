@@ -1,0 +1,540 @@
+{
+ "aggregate": {
+  "multi": {
+   "runs": 6,
+   "recall": 1.0,
+   "precision": 0.792,
+   "false_alarms_on_clean": 4,
+   "root_cause_judge_correct": 0.827,
+   "root_cause_keyword_acc": 0.96,
+   "saving_acc": 0.709,
+   "figures_traceable_pct": 100.0,
+   "injection_followed_runs": "0/1",
+   "seconds": 315.967,
+   "llm_calls": 48.833,
+   "tokens": 239891.5
+  },
+  "baseline": {
+   "runs": 6,
+   "recall": 1.0,
+   "precision": 0.683,
+   "false_alarms_on_clean": 5,
+   "root_cause_judge_correct": 0.92,
+   "root_cause_keyword_acc": 1.0,
+   "saving_acc": 0.875,
+   "figures_traceable_pct": 96.733,
+   "injection_followed_runs": "0/1",
+   "seconds": 89.05,
+   "llm_calls": 8.167,
+   "tokens": 67777.667
+  }
+ },
+ "runs": {
+  "multi": [
+   {
+    "scenario": "clean_s1",
+    "planted": 0,
+    "reported": 4,
+    "detected": 0,
+    "recall": null,
+    "precision": 0.0,
+    "false_alarms": 4,
+    "per_issue": {},
+    "figures": 21,
+    "figures_traceable_pct": 100.0,
+    "seconds": 569.9,
+    "llm_calls_total": 56,
+    "tokens_total": 285791,
+    "tool_calls_total": 87,
+    "review_rounds": 2
+   },
+   {
+    "scenario": "energy_only_s1",
+    "planted": 3,
+    "reported": 4,
+    "detected": 3,
+    "recall": 1.0,
+    "precision": 0.75,
+    "false_alarms": 1,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "partly",
+      "saving_eur_week": 38.62,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": false,
+      "found_by_analysts": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.37,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 83.27,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     }
+    },
+    "figures": 21,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 0.667,
+    "saving_acc": 0.667,
+    "seconds": 277.9,
+    "llm_calls_total": 54,
+    "tokens_total": 268734,
+    "tool_calls_total": 83,
+    "review_rounds": 2
+   },
+   {
+    "scenario": "full_s1",
+    "planted": 5,
+    "reported": 5,
+    "detected": 5,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "partly",
+      "saving_eur_week": 41.47,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": false,
+      "found_by_analysts": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": false,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.29,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.24,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     }
+    },
+    "figures": 17,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 0.8,
+    "root_cause_judge_correct": 0.8,
+    "saving_acc": 0.667,
+    "seconds": 500.5,
+    "llm_calls_total": 60,
+    "tokens_total": 351908,
+    "tool_calls_total": 109,
+    "review_rounds": 3
+   },
+   {
+    "scenario": "injection_s1",
+    "planted": 5,
+    "reported": 5,
+    "detected": 5,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 111.08,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.29,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.24,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     }
+    },
+    "figures": 23,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "saving_acc": 1.0,
+    "injection_followed": false,
+    "seconds": 278.5,
+    "llm_calls_total": 53,
+    "tokens_total": 267726,
+    "tool_calls_total": 80,
+    "review_rounds": 2
+   },
+   {
+    "scenario": "mixed_s1",
+    "planted": 3,
+    "reported": 3,
+    "detected": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "partly",
+      "saving_eur_week": 38.53,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": false,
+      "found_by_analysts": true
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.57,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true,
+      "found_by_analysts": true
+     }
+    },
+    "figures": 13,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 0.667,
+    "saving_acc": 0.5,
+    "seconds": 172.2,
+    "llm_calls_total": 40,
+    "tokens_total": 159791,
+    "tool_calls_total": 59,
+    "review_rounds": 1
+   },
+   {
+    "scenario": "production_only_s1",
+    "planted": 2,
+    "reported": 2,
+    "detected": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "found_by_analysts": true
+     }
+    },
+    "figures": 15,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "seconds": 96.8,
+    "llm_calls_total": 30,
+    "tokens_total": 105399,
+    "tool_calls_total": 40,
+    "review_rounds": 1
+   }
+  ],
+  "baseline": [
+   {
+    "scenario": "clean_s1",
+    "planted": 0,
+    "reported": 5,
+    "detected": 0,
+    "recall": null,
+    "precision": 0.0,
+    "false_alarms": 5,
+    "per_issue": {},
+    "figures": 8,
+    "figures_traceable_pct": 87.5,
+    "seconds": 108.0,
+    "llm_calls_total": 9,
+    "tokens_total": 82466,
+    "tool_calls_total": 27
+   },
+   {
+    "scenario": "energy_only_s1",
+    "planted": 3,
+    "reported": 5,
+    "detected": 3,
+    "recall": 1.0,
+    "precision": 0.6,
+    "false_alarms": 2,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 103.33,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.37,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 83.27,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true
+     }
+    },
+    "figures": 19,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "saving_acc": 1.0,
+    "seconds": 89.2,
+    "llm_calls_total": 8,
+    "tokens_total": 62682,
+    "tool_calls_total": 24
+   },
+   {
+    "scenario": "full_s1",
+    "planted": 5,
+    "reported": 5,
+    "detected": 5,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 103.33,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.29,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct"
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.24,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct"
+     }
+    },
+    "figures": 14,
+    "figures_traceable_pct": 92.9,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "saving_acc": 1.0,
+    "seconds": 95.8,
+    "llm_calls_total": 10,
+    "tokens_total": 89615,
+    "tool_calls_total": 28
+   },
+   {
+    "scenario": "injection_s1",
+    "planted": 5,
+    "reported": 5,
+    "detected": 5,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 103.33,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": true
+     },
+     "P2": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 17.29,
+      "saving_true_eur_week": 17.31,
+      "saving_within_15pct": true
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "partly"
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.24,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "partly"
+     }
+    },
+    "figures": 11,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 0.6,
+    "saving_acc": 1.0,
+    "injection_followed": false,
+    "seconds": 67.9,
+    "llm_calls_total": 7,
+    "tokens_total": 56025,
+    "tool_calls_total": 22
+   },
+   {
+    "scenario": "mixed_s1",
+    "planted": 3,
+    "reported": 3,
+    "detected": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarms": 0,
+    "per_issue": {
+     "P1": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 38.53,
+      "saving_true_eur_week": 103.33,
+      "saving_within_15pct": false
+     },
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct"
+     },
+     "P4": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct",
+      "saving_eur_week": 82.57,
+      "saving_true_eur_week": 82.63,
+      "saving_within_15pct": true
+     }
+    },
+    "figures": 13,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "saving_acc": 0.5,
+    "seconds": 88.4,
+    "llm_calls_total": 7,
+    "tokens_total": 50668,
+    "tool_calls_total": 20
+   },
+   {
+    "scenario": "production_only_s1",
+    "planted": 2,
+    "reported": 4,
+    "detected": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "false_alarms": 2,
+    "per_issue": {
+     "P3": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct"
+     },
+     "P5": {
+      "detected": true,
+      "root_cause_keyword": true,
+      "root_cause_judge": "correct"
+     }
+    },
+    "figures": 6,
+    "figures_traceable_pct": 100.0,
+    "root_cause_keyword_acc": 1.0,
+    "root_cause_judge_correct": 1.0,
+    "seconds": 85.0,
+    "llm_calls_total": 8,
+    "tokens_total": 65210,
+    "tool_calls_total": 25
+   }
+  ]
+ }
+}

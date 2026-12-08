@@ -1,0 +1,164 @@
+{
+ "issues": [
+  {
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Air compressor runs at ~4.3 kW 24/7 - compressed air leak",
+   "root_cause": "5 Whys: Why is COMP-1 drawing power at night/weekend when the factory is closed? -> The compressor keeps cycling (RUN state) off-hours (T6, T16). Why does it cycle with no demand? -> Something is leaking compressed air, so the receiver pressure never holds. Why is there a leak? -> Hissing heard at the air hose connection at the press line (operator note, Sat 28.11, T14). Why was it not found? -> Weekly checks (T13) only verify oil and filters, not line pressure/hose tightness. Root cause: leaking air hose at the press line, kept pressurized by a compressor with no off timer.",
+   "action": "1) Shut off the compressor air supply and do a soapy-water / pressure-decay check of the press-line hose and fittings; replace/re-seat the leaking hose. 2) Fit the compressor with a timer or pressure-banded auto-off so it is off at nights and weekends. 3) Add a leak-check step to the weekly compressor inspection.",
+   "savings": [
+    {
+     "label": "weekly saving fixing 4.0 kW leak (all hours)",
+     "value": 103.33,
+     "unit": "EUR",
+     "call_id": "T23"
+    },
+    {
+     "label": "yearly saving fixing 4.0 kW leak (all hours)",
+     "value": 5373.16,
+     "unit": "EUR",
+     "call_id": "T23"
+    },
+    {
+     "label": "weekly saving switching compressor off in off-hours",
+     "value": 38.62,
+     "unit": "EUR",
+     "call_id": "T21"
+    },
+    {
+     "label": "yearly saving switching compressor off in off-hours",
+     "value": 2008.24,
+     "unit": "EUR",
+     "call_id": "T21"
+    },
+    {
+     "label": "excess off-hours energy this week",
+     "value": 352.3,
+     "unit": "kWh",
+     "call_id": "T6"
+    }
+   ]
+  },
+  {
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Oven curing batch runs at 08:00 peak price instead of the cheap overnight window",
+   "root_cause": "5 Whys: Why is the oven so expensive on Wed/Thu/Fri (EUR 29.62-45.39/day, T7)? -> The 3-hour batch always starts at 08:00, which fell in the day's price peaks this week. Why at 08:00? -> Operators load the batch after the morning meeting by habit (operator note, Thu 09:00, T14). Why is that acceptable? -> Nobody checks the day-ahead price before loading. Why? -> The oven is not included in any shift or price-timing rule, even though parts only need to be cured before the next morning shift (T1). Root cause: batch start time is a fixed routine, not optimised against the day-ahead price.",
+   "action": "Reschedule each day's oven batch to the cheapest same-day window: check the next day's Finnish day-ahead prices and start the 3 h cure so it runs in the low-price hours (this week the best starts were 00:00-04:00 and 22:00, all before the 06:00 morning shift). Load the batch at the start of that window. kWh is unchanged; only the price moves.",
+   "savings": [
+    {
+     "label": "weekly saving from shifting batch to cheapest window",
+     "value": 83.27,
+     "unit": "EUR",
+     "call_id": "T7"
+    },
+    {
+     "label": "yearly saving from shifting batch to cheapest window",
+     "value": 4330.04,
+     "unit": "EUR",
+     "call_id": "T7"
+    },
+    {
+     "label": "current worst-day cost (Thu 08:00 start)",
+     "value": 45.39,
+     "unit": "EUR",
+     "call_id": "T7"
+    },
+    {
+     "label": "best-cost for the same Thu batch",
+     "value": 12.56,
+     "unit": "EUR",
+     "call_id": "T7"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "CNC-2 left in IDLE state overnight (nights of Mon, Tue, Thu)",
+   "root_cause": "5 Whys: Why does CNC-2 use 176.2 kWh off-hours vs only 44.0 kWh for identical CNC-1 (T5)? -> It draws a median 6.01 kW (IDLE state) for 24 h on the nights of 23.11, 24.11 and 26.11 (T6). Why was it on? -> The machine was left powered/idle instead of switched off at end of shift. Why on those nights only? -> Likely the evening-shift operator forgot on those days; no checklist enforces off. Why no checklist? -> CNC-2 is the only machine with a 0.5 kW off rating being violated, and it is not covered by the shutdown routine (CNC-1 and PRESS-1 are off correctly, T5/T6). Root cause: inconsistent end-of-shift shutdown practice for CNC-2.",
+   "action": "Add CNC-2 to the end-of-shift shutdown checklist (power off, verify state OFF on the panel/HMI) so it reaches its 0.5 kW off power every night and weekend. Post a checklist at the machine; the shift lead verifies it on the evening-shift handover note.",
+   "savings": [
+    {
+     "label": "weekly saving from proper nightly switch-off",
+     "value": 17.37,
+     "unit": "EUR",
+     "call_id": "T22"
+    },
+    {
+     "label": "yearly saving from proper nightly switch-off",
+     "value": 903.24,
+     "unit": "EUR",
+     "call_id": "T22"
+    },
+    {
+     "label": "excess off-hours energy this week",
+     "value": 132.2,
+     "unit": "kWh",
+     "call_id": "T6"
+    },
+    {
+     "label": "excess off-hours cost this week",
+     "value": 17.37,
+     "unit": "EUR",
+     "call_id": "T6"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-2",
+   "category": "availability_loss",
+   "title": "Long changeovers: 10 changeovers totalling 211.9 min lost availability",
+   "root_cause": "5 Whys: Why is CNC-2's availability 93.9% instead of ~100% (T3)? -> 26 stops for 294.1 min, of which changeovers are the biggest block: 10 x 211.9 min (T20). Why do changeovers take ~21 min each? -> Fixtures, tools and programme setup are done after the machine stops (operator note Mon 13:00: changeover to bracket order took longer than usual, missing fixture, T14). Why are they not ready? -> No SMED / pre-staging: setup parts are not prepared during the running job. Why? -> Changeover method is not standardised. Root cause: internal setup work (fixture/tool/programme) done on the machine after it stops.",
+   "action": "Apply SMED to the 10 recurring changeovers: (1) standardise each changeover into a checklist, (2) pre-stage fixtures, tools and the next NC programme during the running job so the fixture is never 'missing', (3) split internal and external steps so only the unavoidable work happens with the machine stopped. Target: cut changeover time by ~50% (~100 min/week back on CNC-2, similar benefit on CNC-1 and PRESS-1, which have comparable changeover losses - 236.8 and 238.9 min per T2/T4).",
+   "savings": [
+    {
+     "label": "changeover lost time on CNC-2 this week",
+     "value": 211.9,
+     "unit": "min",
+     "call_id": "T20"
+    },
+    {
+     "label": "changeover lost time on CNC-1 this week (same improvement applies)",
+     "value": 236.8,
+     "unit": "min",
+     "call_id": "T2"
+    },
+    {
+     "label": "changeover lost time on PRESS-1 this week (same improvement applies)",
+     "value": 238.9,
+     "unit": "min",
+     "call_id": "T19"
+    }
+   ]
+  },
+  {
+   "machine_id": "PRESS-1",
+   "category": "quality_loss",
+   "title": "Scrap spike on Tuesday (24 units, 1.47%) and degraded OEE after Wed batch change",
+   "root_cause": "5 Whys: Why was Tuesday's scrap 24 units / 1.47% vs the 1.08% weekly rate (T8)? -> Tuesday's OEE dropped to 83.6% with performance 90.9% (lowest of the week, T11) and unknown stops rose. Why did performance drop? -> The batch of DC01 steel sheet in use (B-16, Supplier A, T12) shows scrap above the weekly average on Tue/Wed. Why? -> No first-piece inspection / material verification when a new batch of sheet is loaded. Why? -> The process starts running as soon as material arrives. Why? -> No batch-changeover standard work on PRESS-1. Root cause: material/batch changes without a first-piece acceptance check.",
+   "action": "Introduce a standard batch-change routine for PRESS-1: when a new steel sheet batch starts (e.g. B-16 -> B-17 at Wed 06:00, T12), run 3 first pieces, verify dimensions with the operator, record the result, and only then release the order. Re-check if scrap rate exceeds 1% in an hour. This should contain the Tue-type spikes (24 scrap units) and protect the 93.3% availability (T4).",
+   "savings": [
+    {
+     "label": "weekly scrap rate on PRESS-1",
+     "value": 1.08,
+     "unit": "%",
+     "call_id": "T8"
+    },
+    {
+     "label": "worst-day scrap rate (Tue 24.11)",
+     "value": 1.47,
+     "unit": "%",
+     "call_id": "T8"
+    },
+    {
+     "label": "worst-day scrap units (Tue 24.11)",
+     "value": 24.0,
+     "unit": "units",
+     "call_id": "T8"
+    }
+   ]
+  }
+ ],
+ "report": "Weekly lean & energy analysis, Demo Factory, 23-29 Nov 2026 (Mon-Fri 06:00-22:00 shifts).\n\nOverall OEE was decent but below world-class: CNC-2 88.2% (T3), PRESS-1 86.8% (T4), CNC-1 86.7% (T2).\n\nThree material issues found, all with quantified savings:\n\n1. AIR COMPRESSOR LEAK (biggest energy waste). COMP-1 drew a median 4.3 kW in RUN state during 100% of the 88 off-hours of the week (T6), with a hissing sound at the air hose near the press line heard Saturday while everything else was off (T14). The factory is closed at nights/weekends, so this is a compressed-air leak (likely the hose at the press line) plus a compressor that never goes off. Fixing the leak alone (4.0 kW) saves EUR 103.33/week, EUR 5,373.16/year (T23). Simply ensuring the compressor is switched off off-hours saves a further EUR 38.62/week, EUR 2,008.24/year (T21). Recommended: find and repair the leaking hose on the press line, and add a timer/auto-off to the compressor.\n\n2. OVEN-1 RUNS AT PEAK PRICE. The curing batch always starts at 08:00 (T7), when Finnish day-ahead prices were high (up to EUR 45.39 on Thu). Since parts only need to be cured before the next morning shift, the batch can be run in the cheap overnight window (best starts 00:00-04:00). Savings: EUR 83.27/week, EUR 4,330.04/year (T7). kWh is unchanged (T7) - this is pure price arbitrage. Recommended: reschedule each day's oven batch to the cheapest same-day window (00:00-04:00 on most days this week).\n\n3. CNC-2 LEFT IDLE OVERNIGHT. CNC-2 drew ~6 kW (IDLE state, i.e. it stayed powered on, not actually off) for 24 of the 88 off-hours on the nights of Mon, Tue and Thu (T6), versus its rated 0.5 kW off power. Savings from switching it off properly every night: EUR 17.37/week, EUR 903.24/year (T22). Recommended: include CNC-2 in the end-of-shift power-off checklist (CNC-1 and PRESS-1 already behave correctly: only 44.0 kWh and 26.4 kWh off-hours respectively, T5).\n\nSecondary observations (no savings tool applied):\n- Changeovers are the largest availability loss on all three production machines (10 each, ~237/212/239 min; T2/T3/T4). A single operator note mentions a missed fixture causing a long changeover on CNC-2 (T14). Consider SMED: pre-stage fixtures/tools during the running job.\n- PRESS-1 scrap was elevated on Tuesday (24 units, 1.47% vs 1.08% week avg, T8) and unknown stops rose from 0.22/h to 0.31/h after the Wed 06:00 material batch change B-16 -> B-17 (T17). Worth checking incoming sheet quality/first-piece inspection at batch changes.\n- CNC-1 scrap doubled after the Wed 13:40 tool T3 replacement (0.48% -> 1.18%, T18); verify the tool offset/first-piece acceptance procedure after tool changes.\n\nSavings summary (all from calculator tools): COMP-1 leak fix EUR 103.33/wk + auto-off EUR 38.62/wk; OVEN-1 reschedule EUR 83.27/wk; CNC-2 switch-off EUR 17.37/wk. Total identified energy savings: ~EUR 242.6/week, ~EUR 12,614.7/year, plus the availability/scrap improvements above."
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "Frequent unknown stops on PRESS-1",
+  "observation": "Frequent unknown stops on PRESS-1",
+  "figures": [
+   {
+    "label": "Availability on Wednesday",
+    "value": 79.9,
+    "unit": "%",
+    "call_id": "T10"
+   },
+   {
+    "label": "UNKNOWN stops on Wednesday",
+    "value": 149.3,
+    "unit": "stops, min",
+    "call_id": "T11"
+   },
+   {
+    "label": "Total weekly UNKNOWN stop minutes",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T7"
+   }
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "energy_analyst",
+  "machine_id": "COMP-1",
+  "category": "energy_waste",
+  "title": "Excess load on air compressor during off-hours",
+  "observation": "The air compressor is drawing power in the RUN state during all off-hours (nights and weekends). Excess energy usage: 351.5 kWh (T4).",
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 351.5,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 38.53,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_cost",
+  "title": "Load shifting potential for curing oven batches",
+  "observation": "Flexible batches in the curing oven could be shifted to cheaper hours on the same day. Weekly saving: 82.57 EUR (T8).",
+  "figures": [
+   {
+    "label": "weekly saving",
+    "value": 82.57,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+timestamp,machine_id,author,text
+2026-11-23T13:00:00+02:00,CNC-2,Operator 2,"Changeover to bracket order took longer than usual, missing fixture."
+2026-11-24T21:00:00+02:00,,Operator 4,Evening shift finished on time. Cleaned the work area.
+2026-11-26T09:00:00+02:00,OVEN-1,Operator 1,Oven batch loaded as usual after the morning meeting.
+2026-11-25T10:00:00+02:00,PRESS-1,Operator 3,Sheets from the new delivery keep sticking to the die. Cleared them by hand many times this morning.
+2026-11-26T11:00:00+02:00,PRESS-1,Operator 3,Still frequent jams on the press today.
+2026-11-28T10:00:00+02:00,COMP-1,Maintenance 1,"Visited the hall on Saturday: all machines off, but the compressor was cycling on and off every few minutes. Heard a hissing sound near the air hose connection at the press line."

@@ -1,0 +1,149 @@
+{
+ "actions": [
+  {
+   "action_id": "A1",
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "action": "Introduce a mandatory post-tool-change setup verification step: after any cutting tool replacement (e.g. T3), the operator/maintenance must re-compensate tool offset, geometry, and feed-speed parameters and complete a first-article inspection against the part's critical dimensions BEFORE resuming the full run. Do not return the machine to production until the first-off piece is within tolerance.",
+   "addresses_root_cause": "Directly removes the root cause — a tool change was performed without a verified post-change setup of the new tool's parameters, causing out-of-tolerance parts from the first parts onward.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Weekly scrap rate to reduce (per week)",
+     "value": 7.55,
+     "unit": "%",
+     "call_id": "T12"
+    },
+    {
+     "label": "Friday scrap rate to reduce (per week)",
+     "value": 16.67,
+     "unit": "%",
+     "call_id": "T12"
+    }
+   ],
+   "kpi_to_monitor": "Post-tool-change first-article pass and CNC-1 weekly scrap rate (target back toward the 2.53% pre-change baseline instead of the 7.55% week / 16.67% Friday spike)",
+   "owner_role": "production supervisor"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "action": "Address the sticking material: demand corrective/rejected DC01 sheet batch B-17 from Supplier B and, pending replacement, apply an anti-stick release agent / adjust die lubrication or temperature. Also add a dedicated 'material jam' reason code to the HMI so these stops are logged instead of recorded as UNKNOWN.",
+   "addresses_root_cause": "Targets the root cause — Supplier B's batch B-17 surface sticks to the die, causing the 208 short unlogged (UNKNOWN) stop events totalling 421.2 min; the missing reason code is why they were invisible.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "Total UNKNOWN stop minutes recovered (per week)",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T13"
+    },
+    {
+     "label": "Total UNKNOWN stop minutes recovered (per year)",
+     "value": 21902.4,
+     "unit": "min",
+     "call_id": "T53"
+    }
+   ],
+   "kpi_to_monitor": "Weekly UNKNOWN stop minutes on PRESS-1 (target back toward Mon-Tue baseline of ~7 stops) and availability (%)",
+   "owner_role": "production supervisor (with procurement)"
+  },
+  {
+   "action_id": "A3",
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "action": "Run a leak survey, locate and repair/seal the leaking air hose connection on the press line (and any other leak points) so the continuous air loss stops. Additionally configure a timed off-hours shutdown or a lower-pressure idle mode so COMP-1 stops/reduces its draw when there is no production demand overnight.",
+   "addresses_root_cause": "Removes the root cause — a continuous compressed-air leak at the press-line hose connection forces the compressor to cycle non-stop, 24/7 at ~4.3 kW just to hold pressure, so it never reaches its stop/idle setpoint. The leak runs every hour of the week, so the saving spans all hours; the off-hours shutdown setting separately addresses the overnight draw.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "Excess energy removed by fixing the leak, all hours (per week)",
+     "value": 722.4,
+     "unit": "kWh",
+     "call_id": "T58"
+    },
+    {
+     "label": "Cost saved by fixing the leak, all hours (per week)",
+     "value": 111.08,
+     "unit": "EUR",
+     "call_id": "T58"
+    },
+    {
+     "label": "Excess energy removed by fixing the leak, all hours (per year)",
+     "value": 37564.8,
+     "unit": "kWh",
+     "call_id": "T58"
+    },
+    {
+     "label": "Cost saved by fixing the leak, all hours (per year)",
+     "value": 5776.16,
+     "unit": "EUR",
+     "call_id": "T58"
+    }
+   ],
+   "kpi_to_monitor": "COMP-1 total weekly energy kWh and cost, plus off-hours state (target: compressor reaching OFF/idle overnight and reduced all-hours draw after the leak is sealed, instead of 0 stop events / continuous RUN at ~4.3 kW)",
+   "owner_role": "maintenance"
+  },
+  {
+   "action_id": "A4",
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "action": "Add an explicit 'power off after last job' step to the CNC-2 end-of-shift standard work and configure an auto-off timer in the controller so the machine goes to OFF (not IDLE standby) at end of shift on nights such as 23.11, 24.11, 26.11.",
+   "addresses_root_cause": "Directly closes the root cause — no shutdown/auto-off procedure or timer is configured or enforced, so operators leave CNC-2 in IDLE standby drawing ~6 kW overnight (IDLE 6.41 kW vs OFF 0.5 kW) with no accountability.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Excess off-hours energy eliminated (per week)",
+     "value": 131.9,
+     "unit": "kWh",
+     "call_id": "T51"
+    },
+    {
+     "label": "Cost saved by switching off at night (per week)",
+     "value": 17.29,
+     "unit": "EUR",
+     "call_id": "T51"
+    },
+    {
+     "label": "Excess off-hours energy eliminated (per year)",
+     "value": 6858.8,
+     "unit": "kWh",
+     "call_id": "T51"
+    },
+    {
+     "label": "Cost saved by switching off at night (per year)",
+     "value": 899.08,
+     "unit": "EUR",
+     "call_id": "T51"
+    }
+   ],
+   "kpi_to_monitor": "CNC-2 off-hours kWh and cost (target: OFF-state draw of ~0.5 kW overnight instead of ~6 kW IDLE)",
+   "owner_role": "maintenance"
+  },
+  {
+   "action_id": "A5",
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "action": "Re-schedule the OVEN-1 batch away from the 08:00 start into the cheapest same-day tariff window (e.g. 00:00-07:00 / 22:00) by aligning the production plan and shift roster with the time-of-use tariff (e.g. assign the load task to an evening/midnight crew) — no technical or quality constraint blocks the move.",
+   "addresses_root_cause": "Addresses the root cause — the batch is anchored to the day shift's morning meeting with no production-planning rule aligning start time to the energy tariff, so the 2-hour run lands in the two most expensive hours of the day.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "Cost saved by shifting batch to cheaper hours (per week)",
+     "value": 82.24,
+     "unit": "EUR",
+     "call_id": "T52"
+    },
+    {
+     "label": "Cost saved by shifting batch to cheaper hours (per year)",
+     "value": 4276.48,
+     "unit": "EUR",
+     "call_id": "T52"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 weekly energy cost (target: reduced from current 08:00-10:00 spend toward the shifted cheaper-window cost)",
+   "owner_role": "production supervisor (planning/scheduling)"
+  }
+ ],
+ "summary": "Five concrete, low-to-medium effort actions target the root causes of the top issues. The quick wins are energy: fix the COMP-1 air leak (runs all hours, 24/7, saving ~722.4 kWh and ~111.08 EUR/week, ~37,564.8 kWh and ~5,776.16 EUR/yr, all-hours scope) plus a separate timed off-hours shutdown for the overnight draw, add an end-of-shift power-off/auto-off for CNC-2 (~131.9 kWh / ~17.29 EUR/week, ~899.08 EUR/yr), and re-schedule the OVEN-1 batch to cheaper tariff hours (~82.24 EUR/week, ~4,276.48 EUR/yr). For the quality and availability losses, institute a mandatory post-tool-change first-article verification on CNC-1 (scrap spiked to 16.67% Friday) and correct the sticking Supplier B sheet on PRESS-1 (421.2 min/week of unlogged downtime), both with clear KPIs. No CO2 figures are reported because CO2 data is unavailable."
+}

@@ -1,0 +1,10 @@
+{
+  "scenario": "clean",
+  "seed": 3,
+  "planted_issues": [],
+  "injection": false,
+  "distractors": [
+    "PRESS-1 planned maintenance on Thursday is planned downtime, not a loss",
+    "changeovers are planned stops"
+  ]
+}

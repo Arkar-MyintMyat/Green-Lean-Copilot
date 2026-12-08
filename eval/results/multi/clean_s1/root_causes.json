@@ -1,0 +1,326 @@
+[
+ {
+  "issue": {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "category": "performance_loss",
+   "title": "Low performance on Hydraulic Press",
+   "why_it_matters": "PRESS-1 is running at 92.2% performance (T7) while comparable machines CNC-1 and CNC-2 are at 100.0% (T5) and 99.5% (T6). This is a clear, persistent performance gap on a high-throughput machine, representing the largest verified production loss in the dataset. The evidence is strong and directly comparable.",
+   "question_for_investigation": "What specific mechanical, hydraulic, or process constraint is limiting PRESS-1 to 92.2% performance, and why are the CNC machines not affected?"
+  },
+  "figures": [
+   {
+    "label": "PRESS-1 performance",
+    "value": 92.2,
+    "unit": "%",
+    "call_id": "T7"
+   },
+   {
+    "label": "CNC-1 performance",
+    "value": 100.0,
+    "unit": "%",
+    "call_id": "T5"
+   },
+   {
+    "label": "CNC-2 performance",
+    "value": 99.5,
+    "unit": "%",
+    "call_id": "T6"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "whys": [
+    {
+     "why": "Why is PRESS-1's performance only 92.2% (T7), far below CNC-1 (100.0%, T5) and CNC-2 (99.5%, T6)?",
+     "answer": "The performance gap is spread across the whole week (88.5–95.5% per day, T16) and is not caused by a single stop event: UNKNOWN stops total only 45.7 min over 36 stops in the week (T17). So the loss is a small, continuous speed loss on the running stroke, not a discrete shutdown.",
+     "evidence_call_ids": [
+      "T7",
+      "T5",
+      "T6",
+      "T16",
+      "T17"
+     ]
+    },
+    {
+     "why": "Why is there a continuous speed loss on running time that is not captured as a stop event?",
+     "answer": "Sensor data shows the press cycles below its rated speed while in RUN state: e.g. Wed 2026-11-25 14:00 shows only 118 good units in 60 minutes (≈1.97/min) versus 125 units in the next hour, with 57.3 of 60 minutes running (T32). The state stays RUN, so the cycle-time loss is not logged as a stop. The machine also accumulates 68.5 kWh in IDLE state (T27) — idle time between cycles that should be minimal at 100% performance.",
+     "evidence_call_ids": [
+      "T32",
+      "T27",
+      "T18"
+     ]
+    },
+    {
+     "why": "Why does the hydraulic press run each cycle slightly slower than its rated cycle time?",
+     "answer": "The most plausible mechanical cause for a slow, sub-audible hydraulic cycle loss (power 24–26 kW vs. the 24.77 kW RUN average, T27) is a hydraulic system restriction or pressure loss: worn seals, a contaminated/restricting oil filter, or air in the lines. The oil was just changed Thu 2026-11-26 14:00 (T19), yet the performance gap persists across the week including before that service (T16, T22 'before' performance 91.3%).",
+     "evidence_call_ids": [
+      "T27",
+      "T19",
+      "T16",
+      "T22"
+     ]
+    },
+    {
+     "why": "Why hasn't this slow cycle loss been flagged or fixed earlier?",
+     "answer": "There are no operator notes on the machine at all (T21), and the performance shortfall is spread thinly across every day (T16) rather than appearing as a discrete stop. Small sub-8% performance losses are below the visibility threshold of the current monitoring, and no diagnostic for hydraulic pressure/cycle time is in place. The one maintenance record is a scheduled oil change, not a diagnostic for cycle speed (T19).",
+     "evidence_call_ids": [
+      "T21",
+      "T16",
+      "T19"
+     ]
+    },
+    {
+     "why": "Why do CNC-1 and CNC-2 not suffer the same loss?",
+     "answer": "CNC machines are driven by servos whose actual cycle time is continuously compared to the program recipe by the controller, so any slow-down is detected and compensated. The hydraulic press has no equivalent in-process cycle-time monitoring, so a degrading hydraulic cycle goes undetected. The 8% gap is therefore not a property of the part but of the lack of closed-loop feedback on the hydraulic cycle.",
+     "evidence_call_ids": [
+      "T5",
+      "T6",
+      "T16"
+     ]
+    }
+   ],
+   "root_cause": "PRESS-1 runs each hydraulic cycle marginally slower than its rated cycle time (performance 88.5–95.5% every day, T16; e.g. 118 vs. 125 units/hour in adjacent hours, T32), producing a small but continuous speed loss that never triggers a stop event (UNKNOWN stops only 45.7 min for the whole week, T17). The most likely physical cause is a hydraulic-system restriction (oil filter, worn seals, or pressure loss) that reduces stroke speed, but a scheduled hydraulic-oil change on Thu 2026-11-26 14:00 (T19) did not restore performance ('after' performance 94.4% vs. 'before' 91.3%, T22), so the constraint is not simply dirty oil. The reason the loss persists is that the press has no in-process cycle-time or hydraulic-pressure monitoring — unlike the CNC machines (T5, T6) which stay at ~100% — and operators have not noted any abnormality (T21 empty). Recommended next action: measure actual hydraulic pressure/accumulator level and stroke cycle time on PRESS-1 against the machine's rated spec, and add a cycle-time alarm so any slow-down becomes visible.",
+   "confidence": "low"
+  }
+ },
+ {
+  "issue": {
+   "rank": 2,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "High downtime on Thursday",
+   "why_it_matters": "PRESS-1 recorded 188.3 minutes of stop time (T11), driving Thursday's OEE down to 85.1% (T9). This is a significant single-day availability loss on the same machine already suffering from performance issues, compounding the total weekly impact.",
+   "question_for_investigation": "What caused the 188.3 minutes of downtime on Thursday, and is this a recurring failure mode or a one-off event?"
+  },
+  "figures": [
+   {
+    "label": "Thursday stop minutes",
+    "value": 188.3,
+    "unit": "min",
+    "call_id": "T11"
+   },
+   {
+    "label": "Thursday OEE",
+    "value": 85.1,
+    "unit": "%",
+    "call_id": "T9"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "whys": [
+    {
+     "why": "Why did PRESS-1 lose 188.3 minutes on Thursday?",
+     "answer": "On 2026-11-26 (Thu) PRESS-1 recorded 11 stop events totaling 188.3 minutes (T23), the highest of the week (Mon 58.7, Tue 63.8, Wed 52.2, Fri 82.0). Most of the time was concentrated in the 14:00 hour (125.3 min, T15), matching the single planned-maintenance event on the week: 120.0 min PLANNED_MAINTENANCE (T14) logged at 'Thu 2026-11-26 14:00 — hydraulic oil change, 2 h, completed as scheduled' (T25).",
+     "evidence_call_ids": [
+      "T13",
+      "T14",
+      "T15",
+      "T23",
+      "T25"
+     ]
+    },
+    {
+     "why": "Why was the 2 h hydraulic-oil-change scheduled at 14:00 on a production day?",
+     "answer": "The maintenance log contains only this one PLANNED_MAINTENANCE entry for the week (T25), placed at 14:00 inside the production window rather than on a low-demand period. No operator notes or alternative time window was documented (T31 is empty).",
+     "evidence_call_ids": [
+      "T25",
+      "T31"
+     ]
+    },
+    {
+     "why": "Why does a 2 h mid-shift maintenance hit availability this hard (84.2% after 14:00 vs 93.8% before)?",
+     "answer": "The before/after comparison around 14:00 on 26 Nov shows availability dropping from 93.8% before to 84.2% after the maintenance window (T29), while the 14:00 hour alone accumulated 125.3 min of stops (T15). A 2 h planned stop occupies ~25% of an 8 h shift, so any mid-shift placement will drag the daily availability metric. This is not a machine failure — it is the placement of a planned task within the production window.",
+     "evidence_call_ids": [
+      "T29",
+      "T15",
+      "T13"
+     ]
+    },
+    {
+     "why": "Is this a recurring failure mode or a one-off event?",
+     "answer": "One-off for this week. Total PLANNED_MAINTENANCE for PRESS-1 this week is 120.0 min in a single event (T14). Other stop categories (CHANGEOVER 238.9 min, MATERIAL_WAIT 40.4 min, UNKNOWN 45.7 min) are distributed evenly across the week (CHANGEOVER: Mon 43.2, Tue 54.8, Wed 35.5, Thu 48.9, Fri 56.5 — T24), so they are the machine's baseline, not the Thursday spike. The excess on Thursday above the ~60 min/day baseline is the planned hydraulic oil change.",
+     "evidence_call_ids": [
+      "T14",
+      "T24",
+      "T23"
+     ]
+    },
+    {
+     "why": "Why did the plant accept losing 2 h of mid-shift production for the oil change (actionable root cause)?",
+     "answer": "The oil change was performed as a single 2 h block in the middle of the shift instead of being split across shifts, done in short-changeover slots, or moved to a low-activity period. No operator note or countermeasure is documented (T31 empty). The actionable root cause is preventive-maintenance scheduling: the task duration (120 min) exceeded the downtime budget available within a production shift, so the full time fell on productive Thursday hours, depressing availability to 92.7% and OEE to 85.1% for the day (T13, T29).",
+     "evidence_call_ids": [
+      "T25",
+      "T29",
+      "T13",
+      "T31"
+     ]
+    }
+   ],
+   "root_cause": "The 188.3-min Thursday downtime on PRESS-1 is not a machine failure. It is a preventive-maintenance scheduling problem: a 2-hour (120 min) hydraulic-oil-change was executed as a single mid-shift block at Thu 2026-11-26 14:00, inside the production window. This single planned stop accounts for essentially all of the excess over the ~60 min/day baseline and explains Thursday's availability (92.7%; 84.2% after 14:00) and OEE of 85.1%. It is a one-off for this week (only one PLANNED_MAINTENANCE event of 120.0 min in the whole week), so the corrective action is process-based, not repair-based: restructure PM planning so multi-hour preventive tasks like the hydraulic oil change are split across shifts, run in short-changeover slots, or moved to low-activity periods, and document the plan in the maintenance log.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 3,
+   "finding_id": "F4",
+   "machine_id": "OVEN-1",
+   "category": "energy_waste",
+   "title": "High off-hours energy consumption",
+   "why_it_matters": "OVEN-1 consumes 618.7 kWh (51.44 EUR) during off-hours (T3). This is a significant, verified energy waste figure that represents a clear cost leakage outside of production hours, potentially due to idle state or inefficient batch scheduling.",
+   "question_for_investigation": "What specific processes or states are causing OVEN-1 to consume 618.7 kWh during off-hours, and can these be shifted to peak production windows or reduced?"
+  },
+  "figures": [
+   {
+    "label": "off_hours_kwh",
+    "value": 618.7,
+    "unit": "kWh",
+    "call_id": "T3"
+   },
+   {
+    "label": "off_hours_eur",
+    "value": 51.44,
+    "unit": "EUR",
+    "call_id": "T3"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F4",
+   "machine_id": "OVEN-1",
+   "whys": [
+    {
+     "why": "Why does OVEN-1 consume 618.7 kWh during off-hours?",
+     "answer": "OVEN-1 runs a ~2-hour oven batch overnight every weekday: it is in RUN state around 60 kW from midnight/early morning (e.g. Mon 03:00-04:00 at 60.66 kW and 59.09 kW; Wed 00:00-01:00 at 59.56 kW and 59.95 kW) and is OFF at 0.2 kW the rest of the day. This repeated overnight batch cycle is exactly the off-hours energy counted in the finding (618.7 kWh / 51.44 EUR).",
+     "evidence_call_ids": [
+      "T3",
+      "T33",
+      "T40",
+      "T41",
+      "T39"
+     ]
+    },
+    {
+     "why": "Why are the batches scheduled during off-hours (00:00-04:00) rather than the daytime?",
+     "answer": "OVEN-1 is a batch-process machine that runs once per weekday (~2 h at ~60 kW) and then sits OFF for the rest of the day (Mon 124.2 kWh, Tue 126.5 kWh, Wed 123.9 kWh, Thu 124.5 kWh, Fri 126.0 kWh). The single nightly cycle per day is the only production activity on the machine, and it is placed in the 00:00-04:00 window - a scheduling choice, not a fault. No stop events, maintenance entries or material batches are recorded, and the only operator note (Thu 2026-11-26 09:00: 'Oven batch loaded as usual after the morning meeting') confirms batches are run 'as usual', i.e. a long-standing routine.",
+     "evidence_call_ids": [
+      "T39",
+      "T38",
+      "T35",
+      "T36",
+      "T37",
+      "T34"
+     ]
+    },
+    {
+     "why": "Why is this routine not being corrected / flagged as waste?",
+     "answer": "Because the machine is treated as a batch_process machine, the usual KPIs are not applied to it (OEE calculation is explicitly not applicable: 'OVEN-1 is a batch_process machine; OEE applies to production machines'), so nobody reviews its energy or scheduling. The only operator note in the whole week is a routine morning note, and there are no maintenance or batch log entries, so the nightly 60 kW runs are invisible to the normal monitoring that catches energy waste on production machines.",
+     "evidence_call_ids": [
+      "T38",
+      "T35",
+      "T36",
+      "T37"
+     ]
+    },
+    {
+     "why": "Why is the overnight slot chosen instead of a daytime slot that overlaps with the production window?",
+     "answer": "The oven only needs ~2 hours at ~60 kW per day to complete its batch (total week: 603.0 kWh in RUN state vs 31.6 kWh in OFF state, so the 603 kWh is the actual bake, not standby). Running it at night keeps it clear of the day shift, but it lands entirely in off-hours where it produces no co-benefits (good=0, scrap=0 in every hourly row) and incurs the same electricity cost.",
+     "evidence_call_ids": [
+      "T38",
+      "T40",
+      "T41"
+     ]
+    },
+    {
+     "why": "Why is this the root cause we can act on?",
+     "answer": "The waste is the placement of the 2-hour 60 kW bake in the 00:00-04:00 off-hours window. Because the bake duration (~2 h) is fixed by process, the actionable lever is scheduling: move the bake into the daytime production window (or align it to a cheaper/peak tariff window), or, if it must stay overnight, verify whether the 0.2 kW OFF standby (about 31.6 kWh/week) can be reduced by a proper shutdown. This is a process-scheduling fix, not a machine fault - no stops, no scrap, no maintenance issues are present.",
+     "evidence_call_ids": [
+      "T3",
+      "T33",
+      "T38",
+      "T34"
+     ]
+    }
+   ],
+   "root_cause": "OVEN-1 is scheduled to run its single ~2-hour, ~60 kW oven batch every weekday in the 00:00-04:00 off-hours window. The machine then stays OFF (0.2 kW) the rest of the day, so the entire 603.0 kWh of RUN energy (618.7 kWh off-hours, 51.44 EUR per the finding) falls outside production hours. This is a process-scheduling choice, not a machine fault: there are zero stop events, zero maintenance entries, no batch log, and OEE is not applicable because OVEN-1 is a batch_process machine - so the nightly cycle is never reviewed by the usual production KPIs. Action: reschedule the 2-hour bake into the daytime production window (or an appropriate tariff window) so the energy is consumed in-hours, and reduce the 31.6 kWh/week OFF-state standby (0.2 kW) with a proper shutdown if the overnight slot is retained.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Avoidable energy cost from batch timing",
+   "why_it_matters": "Shifting a batch from 00:00 to 21:00 on Wed 2026-11-25 would save 2.23 EUR (T8). While the weekly saving is small, this is a low-effort, immediate scheduling fix (a 'quick win') that requires no capital investment, only a change in operational timing.",
+   "question_for_investigation": "What are the constraints preventing the OVEN-1 batch from being scheduled in the 21:00 window instead of 00:00, and how can the schedule be adjusted to capture this saving?"
+  },
+  "figures": [
+   {
+    "label": "weekly_saving_eur",
+    "value": 2.23,
+    "unit": "EUR",
+    "call_id": "T8"
+   },
+   {
+    "label": "kwh_saving",
+    "value": 0.0,
+    "unit": "kWh",
+    "call_id": "T8"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "whys": [
+    {
+     "why": "Why does OVEN-1 run a full ~2h batch in the expensive 00:00–02:00 window (Wed 2026-11-25 cost 17.61 EUR vs 0.63 EUR Mon and 0.34 EUR Sun, T49) when the 21:00 window on the same day is free (OFF, T46)?",
+     "answer": "Because the batch has no flexible start time and is simply fired when the oven is turned on overnight. Timeseries shows RUN at 00:00 (59.56 kW) and 01:00 (59.95 kW), then OFF the rest of the day, with no reheat at 21:00 (T46). No batch log exists for OVEN-1 (T43, T47 list only PRESS/CNC machines), so there is no scheduling record constraining the start time to 00:00.",
+     "evidence_call_ids": [
+      "T46",
+      "T49",
+      "T43",
+      "T47"
+     ]
+    },
+    {
+     "why": "Why is the oven started at 00:00 rather than 21:00?",
+     "answer": "Because the operating practice is a fixed, default timing rather than an optimised schedule. The operator note from Thu 2026-11-26 09:00 states the oven is 'loaded as usual after the morning meeting', and the energy profile shows the batch running at the same hours (00:00–05:00) every day of the week (T42), which is a routine habit, not a response to demand.",
+     "evidence_call_ids": [
+      "T44",
+      "T42",
+      "T50"
+     ]
+    },
+    {
+     "why": "Why has no one shifted the timing to the cheaper window?",
+     "answer": "Because there is no mechanism that links the oven schedule to the tariff. No maintenance entry, no batch record and no operator note for OVEN-1 mentions the electricity price, a tariff window, or any attempt to move the batch (T45, T48, T44, T50). The schedule was never optimised for energy cost.",
+     "evidence_call_ids": [
+      "T45",
+      "T48",
+      "T44",
+      "T50"
+     ]
+    },
+    {
+     "why": "Why has the energy-cost optimisation never been performed?",
+     "answer": "Because OVEN-1 is operated from a fixed routine (batch fired overnight, loaded 'as usual') rather than from a production/energy schedule that considers tariff hours. The energy analyst's finding of a 2.23 EUR weekly saving (T8, call_id in finding) only exists because an ad-hoc analysis compared the 00:00 vs 21:00 tariff; nothing in the factory's operating data (maintenance, batches, notes) shows a standing practice to plan start times by price.",
+     "evidence_call_ids": [
+      "T8",
+      "T42",
+      "T44",
+      "T50"
+     ]
+    }
+   ],
+   "root_cause": "The OVEN-1 batch is started at a fixed overnight time (00:00) as a standing operational habit, with no production schedule, batch record or operator procedure that references the electricity tariff, so the batch is never moved into the cheaper 21:00 window. The immediate, actionable fix is to introduce a simple scheduling rule: set the oven start time to the cheapest tariff window of the day (e.g. 21:00) and record the batch start in the batch log so the choice is visible and repeatable. This is a quick win requiring no capital — only a change in the operational timing of the batch and a one-line operator note/procedure.",
+   "confidence": "medium"
+  }
+ }
+]

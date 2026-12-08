@@ -1,0 +1,92 @@
+{
+  "scenario": "full",
+  "seed": 3,
+  "planted_issues": [
+    {
+      "id": "P1",
+      "machine_id": "COMP-1",
+      "category": "energy_waste",
+      "title": "Compressed-air leak (constant load with no air demand)",
+      "waste_kwh": 672.0,
+      "cost_eur": 103.33,
+      "co2_kg": null,
+      "root_cause": "air leak in the compressed-air system",
+      "root_cause_keywords": [
+        "leak"
+      ],
+      "evidence": "compressor draws about 4 kW at night and at weekends when nothing runs"
+    },
+    {
+      "id": "P2",
+      "machine_id": "CNC-2",
+      "category": "energy_waste",
+      "title": "CNC-2 left idling overnight",
+      "waste_kwh": 132.0,
+      "cost_eur": 17.31,
+      "co2_kg": null,
+      "root_cause": "machine not switched off at the end of the evening shift",
+      "root_cause_keywords": [
+        "switch",
+        "shutdown",
+        "shut down",
+        "turn off",
+        "left on",
+        "standby"
+      ],
+      "evidence": "IDLE at 6 kW on 3 nights"
+    },
+    {
+      "id": "P3",
+      "machine_id": "PRESS-1",
+      "category": "performance_loss",
+      "title": "Frequent short stops on PRESS-1 since material batch B-17",
+      "excess_stop_minutes": 294.6,
+      "lost_units": 589,
+      "root_cause": "new material batch B-17 from Supplier B sticks to the die",
+      "root_cause_keywords": [
+        "b-17",
+        "batch",
+        "supplier",
+        "material"
+      ],
+      "evidence": "159 unknown short stops after batch change on Wednesday"
+    },
+    {
+      "id": "P4",
+      "machine_id": "OVEN-1",
+      "category": "energy_cost",
+      "title": "Oven batches run during the morning price peak",
+      "waste_kwh": 0.0,
+      "cost_eur": 82.63,
+      "co2_kg": null,
+      "root_cause": "oven batch scheduled out of habit at 08:00 instead of in cheap hours",
+      "root_cause_keywords": [
+        "schedul",
+        "habit",
+        "08:00",
+        "morning",
+        "timing"
+      ],
+      "evidence": "flexible 2 h batch runs 08:00-10:00 on every weekday"
+    },
+    {
+      "id": "P5",
+      "machine_id": "CNC-1",
+      "category": "quality_loss",
+      "title": "Scrap spike on CNC-1 after tool change",
+      "excess_scrap_units": 31,
+      "root_cause": "tool offset not recalibrated after replacing cutting tool T3",
+      "root_cause_keywords": [
+        "calibrat",
+        "offset",
+        "tool"
+      ],
+      "evidence": "scrap rate rose from about 1.5% to about 12% after maintenance on Wednesday"
+    }
+  ],
+  "injection": false,
+  "distractors": [
+    "PRESS-1 planned maintenance on Thursday is planned downtime, not a loss",
+    "changeovers are planned stops"
+  ]
+}

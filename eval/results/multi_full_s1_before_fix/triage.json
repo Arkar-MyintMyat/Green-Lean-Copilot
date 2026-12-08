@@ -1,0 +1,34 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "High Unknown Stops on PRESS-1",
+   "why_it_matters": "The machine lost 421.2 min of production time to unexplained stops in a single week (T7), with the problem sharply worsening from Wednesday through Friday (T10). This represents a direct loss of production capacity that currently has no known cause, making it a critical operational and financial risk.",
+   "question_for_investigation": "What is the root cause of the 421.2 min of 'UNKNOWN' stop events on PRESS-1 between Wednesday and Friday, and why are they not being automatically categorized?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Degrading Quality on CNC-1",
+   "why_it_matters": "CNC-1 is producing significantly more defective parts than it should, with its weekly quality rate at 92.4% (T5) and the issue peaking on Friday with a 16.67% scrap rate (T9). This indicates a direct financial loss in materials and labor, and a potential risk of quality defects reaching the end customer.",
+   "question_for_investigation": "What specific process deviation or machine fault on CNC-1 is causing the progressive degradation in quality and the 16.67% scrap rate on Friday?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F3",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "CNC-1 Quality Gap vs CNC-2",
+   "why_it_matters": "Despite being twin machines, CNC-1 has a weekly quality rate of 92.4% (T5) compared to CNC-2's 98.2% (T6). This isolates the problem to a factor specific to CNC-1's setup, maintenance, or operation, rather than a general material or process issue affecting the whole line.",
+   "question_for_investigation": "What differences in tooling, setup parameters, operator handling, or maintenance history exist between CNC-1 and CNC-2 that account for the 5.8 percentage point quality gap?"
+  }
+ ],
+ "not_prioritised": [
+  "All findings in this cycle have been prioritised for investigation as they represent clear, evidence-backed losses in production availability and product quality. No findings were excluded."
+ ]
+}

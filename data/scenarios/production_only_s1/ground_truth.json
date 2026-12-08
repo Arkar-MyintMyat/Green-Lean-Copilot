@@ -1,0 +1,41 @@
+{
+  "scenario": "production_only",
+  "seed": 1,
+  "planted_issues": [
+    {
+      "id": "P3",
+      "machine_id": "PRESS-1",
+      "category": "performance_loss",
+      "title": "Frequent short stops on PRESS-1 since material batch B-17",
+      "excess_stop_minutes": 379.2,
+      "lost_units": 758,
+      "root_cause": "new material batch B-17 from Supplier B sticks to the die",
+      "root_cause_keywords": [
+        "b-17",
+        "batch",
+        "supplier",
+        "material"
+      ],
+      "evidence": "201 unknown short stops after batch change on Wednesday"
+    },
+    {
+      "id": "P5",
+      "machine_id": "CNC-1",
+      "category": "quality_loss",
+      "title": "Scrap spike on CNC-1 after tool change",
+      "excess_scrap_units": 55,
+      "root_cause": "tool offset not recalibrated after replacing cutting tool T3",
+      "root_cause_keywords": [
+        "calibrat",
+        "offset",
+        "tool"
+      ],
+      "evidence": "scrap rate rose from about 1.5% to about 12% after maintenance on Wednesday"
+    }
+  ],
+  "injection": false,
+  "distractors": [
+    "PRESS-1 planned maintenance on Thursday is planned downtime, not a loss",
+    "changeovers are planned stops"
+  ]
+}

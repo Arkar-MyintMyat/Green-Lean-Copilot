@@ -1,0 +1,110 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "quality_loss",
+  "title": "Significant scrap rate increase on Friday",
+  "observation": "The scrap rate for CNC-1 showed a sharp upward trend throughout the week, reaching a peak of 16.67% on Friday, which is significantly higher than the weekly average of 7.55%.",
+  "figures": [],
+  "unverified_figures": [
+   "no figures cited"
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "quality_loss",
+  "title": "Scrap rate escalation towards end of week",
+  "observation": "CNC-1 scrap rate increased from 1.27% on Tuesday (T10) to 16.67% on Friday (T10).",
+  "figures": [],
+  "unverified_figures": [
+   "no figures cited"
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "High frequency of UNKNOWN stops from Wednesday onwards",
+  "observation": "PRESS-1 experienced a massive surge in 'UNKNOWN' stop events starting Wednesday, contributing significantly to availability losses.",
+  "figures": [],
+  "unverified_figures": [
+   "no figures cited"
+  ]
+ },
+ {
+  "finding_id": "F4",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "Excessive unknown downtime",
+  "observation": "Total UNKNOWN stop time was 421.2 minutes (T15), with a major concentration from Wednesday to Friday (e.g., 149.3 minutes on Wednesday T15).",
+  "figures": [],
+  "unverified_figures": [
+   "no figures cited"
+  ]
+ },
+ {
+  "finding_id": "F5",
+  "source": "energy_analyst",
+  "machine_id": "CNC-2",
+  "category": "energy_waste",
+  "title": "Excess idle power on CNC-2 during off-hours",
+  "observation": "CNC-2 is drawing power in IDLE state during off-hours for 24.0 hours on nights/days starting Mon 23.11, Tue 24.11, and Thu 26.11.",
+  "figures": [
+   {
+    "label": "Energy consumption",
+    "value": 131.9,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "Energy cost",
+    "value": 17.29,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F6",
+  "source": "energy_analyst",
+  "machine_id": "COMP-1",
+  "category": "energy_waste",
+  "title": "Continuous air compressor running during off-hours",
+  "observation": "COMP-1 is running (RUN state) during all off-hours (88.0 hours) of the week.",
+  "figures": [
+   {
+    "label": "Energy consumption",
+    "value": 351.4,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "Energy cost",
+    "value": 38.55,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F7",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_cost",
+  "title": "Avoidable energy cost from batch scheduling",
+  "observation": "OVEN-1 batches are currently running during expensive hours. Shifting these batches to cheaper windows within the same day could reduce costs.",
+  "figures": [
+   {
+    "label": "Weekly savings",
+    "value": 82.24,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ]
+ }
+]

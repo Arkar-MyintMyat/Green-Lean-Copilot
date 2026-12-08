@@ -1,0 +1,33 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A2 'annualised scrap-rate gap to close (per year)' = 301.6 % (call_id T33) is meaningless: a percentage-per-week gap annualised to 301.6% of a year is not a coherent KPI. This figure should be removed (the same gap is already covered by A2's weekly 5.8% figure and by A3).",
+    "A2 and A3 are effectively the same action (re-qualify tool T3 / re-set CNC-1 to the CNC-2 baseline) and both report the identical 5.8% gap (T33) and the identical root cause. This double-counting should be merged into a single action to avoid presenting one fix as two savings items.",
+    "A3 lists 'CNC-1 weekly quality rate 92.4%' (T5) and 'CNC-2 benchmark 98.2%' (T6) under 'savings', but these are baseline/benchmark values, not savings. Only the 5.8% gap should be framed as the improvement; the others belong in context.",
+    "The 5.8% gap (T33) is a quality-rate difference, not a verified saving in cost/kWh — the savings framing is acceptable only if labelled explicitly as a quality-rate gap to close, not as a cost saving."
+   ],
+   "feedback_for_planner": "Good plan overall: root causes are specific and the actions are doable for a small factory, and the automatic number check passed. Two cleanups are needed before a human sees it. (1) Remove the 'annualised scrap-rate gap 301.6%/year' figure from A2 — annualising a per-week percentage gap into 301.6% of a year is not a meaningful KPI; keep only the weekly 5.8% gap. (2) A2 and A3 are the same physical fix (re-qualify tool T3 / align CNC-1 to the CNC-2 baseline) and both cite the identical 5.8% (T33) and root cause — merge them into one action to avoid double-counting one improvement as two. In the merged action, present 92.4% (T5) and 98.2% (T6) as context/benchmarks, not as savings, and frame the 5.8% (T33) strictly as a quality-rate gap to close, not as a cost or kWh saving. Keep A1 as is — the 421.2 min (T7) and 21902.4 min/yr (T36) are consistent, correctly scoped, and properly labelled as availability (not energy). No CO2 figures are reported, which is correct given no CO2 data."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 7,
+   "problems": []
+  }
+ },
+ {
+  "round": 2,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": ""
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 3,
+   "problems": []
+  }
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "issues": [
+  {
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "PRESS-1 unknown stops tripled after supplier material change (Wed 06:00)",
+   "root_cause": "5 Whys: (1) Why did OEE drop to 74.2-76.7% Wed-Fri? -> Availability fell from 93.6% to 79.2% after Wed 06:00, with UNKNOWN stops jumping from 0.22 to 4.19 per hour (421.2 min of unknown stops for the week, 75% of it after Wed). (2) Why so many unexplained stops? -> Operators note sheets 'sticking to the die' and 'frequent jams' needing manual clearing. (3) Why do sheets jam? -> Material behaviour changed exactly at the batch switch. (4) Why did material behaviour change? -> Batch B-17 from a different supplier (Supplier B) started Wed 2026-11-25 06:00, replacing Supplier A's identical DC01 1.5mm spec. (5) Why was it accepted? -> No incoming material/die-compatibility check on new-supplier sheet. Root cause: unqualified Supplier B material causing die sticking/jams on the press.",
+   "action": "Qualify and verify Supplier B's DC01 sheet before release (surface finish, thickness, coating/die-release); inspect and, if needed, coat the die for sticking, and add an incoming-material check on new supplier batches. Log stop reason properly instead of 'UNKNOWN'.",
+   "savings": [
+    {
+     "label": "PRESS-1 availability loss (post-change availability)",
+     "value": 79.2,
+     "unit": "%",
+     "call_id": "T16"
+    },
+    {
+     "label": "UNKNOWN stop minutes in the week",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T8"
+    },
+    {
+     "label": "UNKNOWN stops per hour after change",
+     "value": 4.19,
+     "unit": "stops/h",
+     "call_id": "T16"
+    },
+    {
+     "label": "Weekly production rate before change",
+     "value": 105.9,
+     "unit": "units/h",
+     "call_id": "T16"
+    },
+    {
+     "label": "Weekly production rate after change",
+     "value": 89.7,
+     "unit": "units/h",
+     "call_id": "T16"
+    },
+    {
+     "label": "Weekly OEE",
+     "value": 81.3,
+     "unit": "%",
+     "call_id": "T5"
+    }
+   ]
+  },
+  {
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Air compressor running constantly off-hours due to an air leak (press line)",
+   "root_cause": "5 Whys: (1) Why is COMP-1 using 1264 kWh/week, 377.9 kWh of it off-hours, at a median 4.3 kW (rated off 0.3 kW) 100% of the 88 off-hours? -> It is in RUN state all night and weekend, cycling. (2) Why is it running when the plant is closed? -> It is compensating for a continuous air loss to keep pressure. (3) Why is air being lost? -> Maintenance 1 heard a hissing sound near the air hose connection at the press line on Saturday while all machines were off. (4) Why does air escape there? -> A leak at the air hose connection. (5) Why was it not found earlier? -> No off-hours pressure/compliance check. Root cause: an air-hose leak at the press line forces the compressor to cycle non-stop, wasting 351.5 kWh of off-hours energy per week.",
+   "action": "Fix the air-hose connection leak at the press line (re-seat/seal or replace the fitting), then add the compressor to the nightly switch-off routine and introduce an off-hours pressure-drop / cycle-count alarm to catch future leaks.",
+   "savings": [
+    {
+     "label": "Excess off-hours energy (per week)",
+     "value": 351.5,
+     "unit": "kWh",
+     "call_id": "T17"
+    },
+    {
+     "label": "Excess off-hours cost (per week)",
+     "value": 38.53,
+     "unit": "EUR",
+     "call_id": "T17"
+    },
+    {
+     "label": "Excess off-hours energy (per year)",
+     "value": 18278.0,
+     "unit": "kWh",
+     "call_id": "T17"
+    },
+    {
+     "label": "Excess off-hours cost (per year)",
+     "value": 2003.56,
+     "unit": "EUR",
+     "call_id": "T17"
+    },
+    {
+     "label": "Median power while in excess off-hours",
+     "value": 4.3,
+     "unit": "kW",
+     "call_id": "T6"
+    }
+   ]
+  },
+  {
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Oven batch runs at 08:00 (price peak) instead of the cheapest window",
+   "root_cause": "5 Whys: (1) Why is the oven expensive? -> It always starts at 08:00, when day-ahead prices are highest. (2) Why at 08:00? -> It is scheduled at the start of the shift out of habit, not on price. (3) Can it move? -> Yes: the oven is a batch process and parts only need curing before the next morning shift, so the batch can run any time the same day. (4) When is it cheapest? -> The same-length window at 03:00-04:00 / 00:00-22:00 slots cuts daily cost sharply (e.g. Wed 28.84->13.38 EUR, Thu 44.93->12.43 EUR). (5) Why not done? -> No price-aware scheduling for the batch. Root cause: fixed 08:00 batch start ignores the electricity price curve, paying peak prices for a movable load.",
+   "action": "Schedule the oven batch in the cheapest same-day window (early morning / pre-dawn) before the next shift, instead of fixed 08:00. This saves cost without changing kWh.",
+   "savings": [
+    {
+     "label": "Oven scheduling saving per week",
+     "value": 82.57,
+     "unit": "EUR",
+     "call_id": "T15"
+    },
+    {
+     "label": "Oven scheduling saving per year",
+     "value": 4293.64,
+     "unit": "EUR",
+     "call_id": "T15"
+    }
+   ]
+  }
+ ],
+ "report": "Weekly lean & energy analysis (23-29 Nov 2026, Demo Factory).\n\nTop production loss - PRESS-1 (worst OEE at 81.3% of the 3 production machines): its availability collapsed from 93.6% to 79.2% from Wednesday 06:00, when batch B-17 from a new supplier (Supplier B) replaced Supplier A's identical DC01 1.5mm sheet. Unknown stops jumped from 0.22 to 4.19 per hour (421.2 min of unlabelled stops for the week, ~75% after Wed) and output rate fell from 105.9 to 89.7 units/h. Operators independently report sheets sticking to the die and frequent jams. Root cause: unqualified new-supplier material causing die sticking/jams. Action: qualify Supplier B's sheet (surface/thickness/die-release), inspect or coat the die, and add an incoming-material check on new supplier batches; also stop logging all stops as 'UNKNOWN'.\n\nTop energy waste - COMP-1 air compressor: it ran in RUN state at a median 4.3 kW (rated off 0.3 kW) for all 88 off-hours of the week, wasting 351.5 kWh (EUR 38.53) off-hours in the week = 18,278 kWh / EUR 2,003.56 per year. Root cause: an air-hose leak at the press line forces the compressor to cycle non-stop (confirmed by Maintenance 1 hearing a hiss near the hose on Saturday while all machines were off). Action: fix the hose leak, add the compressor to the nightly switch-off, and set an off-hours pressure-drop/cycle-count alarm to catch future leaks.\n\nTop energy cost - OVEN-1 batch timing: the curing batch always starts at 08:00 (price peak) even though parts only need curing before the next shift. Scheduling it in the cheapest same-day window saves EUR 82.57/week (EUR 4,293.64/year) at no change in kWh. Action: move the oven batch to the early-morning/pre-dawn low-price window.\n\nCombined actionable savings: roughly EUR 6,300/year (compressor leak EUR 2,003.56 + oven re-timing EUR 4,293.64) plus the PRESS-1 throughput recovery (≈16 units/h, ~7% of its rate) once the material/die sticking is fixed."
+}

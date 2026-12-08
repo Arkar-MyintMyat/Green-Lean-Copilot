@@ -1,0 +1,50 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Investigate rising scrap rate on CNC-1",
+   "why_it_matters": "The weekly scrap rate is 7.55% (T12), and the Friday scrap rate spiked to 16.67% (T12). This represents a direct loss of production value and quality degradation on a core asset.",
+   "question_for_investigation": "What process parameters, tool wear, or operator interventions changed on CNC-1 leading up to Friday to cause the scrap rate to spike to 16.67% (T12)?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Diagnose frequent unknown stop events on PRESS-1",
+   "why_it_matters": "PRESS-1 accumulated 421.2 min (T13) of downtime due to 208.0 UNKNOWN stops (T13). This unexplained availability loss directly reduces production capacity and likely incurs cost penalties or delayed orders.",
+   "question_for_investigation": "What specific fault, sensor error, or mechanical issue is causing the 208.0 UNKNOWN stop events (T13) on PRESS-1, and why are they not being logged with a specific code?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Stop air compressor running during off-hours",
+   "why_it_matters": "COMP-1 consumed 351.4 kWh (T4) costing 38.55 EUR (T4) during off-hours while in RUN state. This is a clear, recurring waste of energy and money for no productive output.",
+   "question_for_investigation": "Why is COMP-1 in a RUN state (T4) during off-hours, and what control setting or demand source keeps it operating instead of idling?"
+  },
+  {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "Turn off CNC-2 during off-hours",
+   "why_it_matters": "CNC-2 drew 131.9 kWh (T4) costing 17.29 EUR (T4) during off-hours in IDLE state. This is a quick-win fix (likely a shutdown procedure or auto-off timer issue) that saves money with minimal effort.",
+   "question_for_investigation": "Why does CNC-2 remain in an IDLE state drawing 6.01 kW (T4) instead of shutting down during the off-hours on nights 23.11, 24.11, and 26.11?"
+  },
+  {
+   "rank": 5,
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Shift OVEN-1 operation to cheaper hours",
+   "why_it_matters": "Shifting OVEN-1 batches to cheaper hours offers a potential weekly saving of 82.24 EUR (T8). While not a 'waste' in the same sense as idle machines, it is a high-value efficiency optimization with a clear financial return.",
+   "question_for_investigation": "What operational or quality constraints prevent moving OVEN-1 batches from the 08:00 start to cheaper time slots like 03:00, 22:00, or 00:00 (T8)?"
+  }
+ ],
+ "not_prioritised": []
+}

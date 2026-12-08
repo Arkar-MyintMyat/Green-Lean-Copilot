@@ -1,0 +1,32 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A3 narrative claims 'a proper shutdown cuts the 31.6 kWh/week standby', but 31.6 kWh/week has no call_id and is not found in any tool result. The reliable switch-off calculation (T55) reports the oven's excess over rated off power as 601.0 kWh/week (cost 49.51 EUR/week, 31252.0 kWh/year). The 31.6 figure is unsupported and contradicts T55.",
+    "A3 states the batch should be moved 'into the daytime production window (or the cheapest tariff window)', but the data (T54) shows the cheapest windows on 4 of 5 days are themselves off-hours (03:00/04:00) and only Wed benefits from a move (00:00 -> 22:00). A3's stated 'daytime' lever is inconsistent with the tariff data; the supported lever is tariff-based (A4), which saves only cost, not kWh.",
+    "The shutdown (switch-off) saving is embedded only in A3's narrative with no call_id in the savings array. The reliable figure (T55: 601.0 kWh/week, 49.51 EUR/week, 31252.0 kWh/year) is not listed as a savings item for A3, so the quantified benefit of 'switching the oven fully off' is unattributed to a verified number."
+   ],
+   "feedback_for_planner": "Fix A3. (1) Remove or replace the unsupported '31.6 kWh/week standby' figure — the switch-off tool (T55) gives 601.0 kWh/week (49.51 EUR/week; 31252.0 kWh/year) as the excess over rated off power. If you want to claim a shutdown saving, add it as a savings item with call_id T55 using these numbers. (2) Do not say the batch should move 'into the daytime production window'; per T54 the cheapest windows are mostly off-hours (03:00/04:00) and only Wed moves (to 22:00). Reword A3's lever to 'move the batch to the cheapest tariff window (tariff-based), not simply daytime', and keep kWh framing to 'moving off-hours load into a cheaper window' only where the data supports it — a pure time shift saves cost, not kWh (T54: kwh saving 0.0). (3) Make sure every numeric claim has a matching call_id; the auto check only validated the three listed A3 figures (618.7, 32172.4, 51.44 via T3/T51), not the 31.6."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 9,
+   "problems": []
+  }
+ },
+ {
+  "round": 2,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": "Approved. All 12 figures carry call_ids and the automatic check passed. I independently recomputed the two energy actions and they match: A3 switch-off (OVEN-1) = 601.0 kWh/week, 49.51 EUR/week, 31252.0 kWh/year, 2574.52 EUR/year (T61); A4 tariff shift = 3.29 EUR/week, 171.08 EUR/year with 0.0 kWh, correctly framed as a pure cost saving (T62). A2's annualisation is internally consistent (188.3 min/week -> 9791.6 min/year, T63). The framing is right throughout: a switch-off saves kWh and cost, a time-shift saves cost only. Each action addresses its stated root cause and is a low/medium-effort, factory-feasible kaizen fix. No overstated environmental claims and no CO2 claim is made (the tool returns co2_kg=null, and the plan correctly makes none). One trivial, non-blocking note for tidiness (does not affect any verified figure): in A4's KPI line, Thursday's current/cheapest start per the tariff data (T62) is 00:00, so the grouping \"03:00/04:00 Mon-Tue/Thu/Fri\" mislabels Thursday — only Wednesday actually moves (00:00 -> 22:00)."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 12,
+   "problems": []
+  }
+ }
+]

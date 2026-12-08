@@ -1,0 +1,25 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "High scrap rate on CNC-1",
+   "why_it_matters": "CNC-1 scrap rate is 9.02% for the week, spiking to 15.15% on Thursday. This is a significant quality loss compared to CNC-2 which maintains a quality level of 99.3%.",
+   "question_for_investigation": "What specific process, tooling, or operator error caused the scrap rate on CNC-1 to spike to 15.15% on Thursday 2026-11-26?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Excessive unknown stops on PRESS-1",
+   "why_it_matters": "PRESS-1 accumulated 421.2 minutes of 'UNKNOWN' stop time during the week, with 75 such stops occurring on Wednesday. This uncertainty negatively impacts the machine's 87.2% availability rate.",
+   "question_for_investigation": "What caused the 75 unclassified stops on PRESS-1 on Wednesday 2026-11-25, and how can these events be properly categorized to prevent future unknown downtime?"
+  }
+ ],
+ "not_prioritised": [
+  "F3"
+ ]
+}

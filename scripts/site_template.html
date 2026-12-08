@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Lean Copilot</title>
+<meta name="description" content="Green Lean Copilot reads a week of machine data, traces each production and energy loss to its root cause, and gives your team an improvement plan in which every number can be checked.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--paper:#f6f8f7;--ink:#16211b;--soft:#5b6b62;--line:#e2e8e4;--brand:#1e7b46;--brand-d:#17603a;--mint:#e8f3ec;--g1:#1a4430;--g2:#2b774a;--waste:#e8602f;--waste-soft:#fdeee7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+/* a nav jump lands the section heading just under the sticky header, not a full section padding below it */
+section[id]:not(#top){scroll-margin-top:calc(28px - clamp(56px,7vw,96px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:700}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,20px)}
+section{padding:clamp(56px,7vw,96px) 0}
+.lede{color:var(--soft);font-size:18px;margin-top:14px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .15s,color .15s}
+.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-d)}
+.btn.light{background:#fff;color:var(--g1)}.btn.light:hover{background:var(--mint)}
+.btn.outline{border-color:rgba(255,255,255,.65);color:#fff}.btn.outline:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:3px solid var(--waste);outline-offset:2px}
+.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--brand);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:26px;align-self:stretch}nav a{position:relative;display:flex;align-items:center;text-decoration:none;color:var(--soft);font-weight:500;font-size:15px;transition:color .15s}nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px 2px 0 0;background:var(--brand);transform:scaleX(0);transition:transform .25s ease}nav a:hover{color:var(--ink)}nav a:hover::after{transform:scaleX(.35)}nav a.on{color:var(--ink)}nav a.on::after{transform:scaleX(1)}
+.hero{background:linear-gradient(125deg,var(--g1) 0%,var(--g2) 100%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.03em}.hero h1 em{font-style:normal;color:#b9e4c9}
+@media(min-width:760px){.hero h1{white-space:nowrap}}
+.hero .lede{color:#d3e8da;font-size:19px}
+.app{margin-top:clamp(40px,5vw,64px);background:#fff;color:var(--ink);border-radius:14px 14px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.18)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft);flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar b{color:var(--ink);font-weight:600}
+.bar .key{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}.key span::before{content:"";display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.chart{position:relative;height:clamp(260px,30vw,350px);margin:8px 10px 0}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:500 12.5px Inter,sans-serif;fill:var(--soft)}
+.chart .lbl{font-weight:600;font-size:12px}.chart .halo{paint-order:stroke;stroke:#f5f8f6;stroke-width:7px;stroke-linejoin:round}.chart .pg{cursor:pointer}.chart .pg:hover circle.badge{fill:#c94a1e}
+.key .closed::before{height:10px;width:14px;border-radius:2px;background:repeating-linear-gradient(135deg,#f6d9cb 0 3px,#fbeee7 3px 6px)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.45;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:2;transform:translateX(-50%)}
+.tip b{font-weight:600}.tip small{display:block;color:#b9c8bf;font-size:12px}
+.events{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.ev{all:unset;cursor:pointer;padding:14px 16px;border-left:1px solid var(--line);display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.4}
+.ev:first-child{border-left:0}.ev:hover{background:var(--paper)}
+.num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--waste);color:#fff;font-weight:700;font-size:13px;flex:none}
+.ev small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.results{border-bottom:1px solid var(--line);padding:34px 0}
+.results .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.results b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--brand);white-space:nowrap}
+.results span{color:var(--soft);font-size:15px}
+.head{margin-bottom:34px}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.issue{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff;scroll-margin-top:100px;transition:box-shadow .2s,border-color .2s}
+.issue:hover{box-shadow:0 10px 30px rgba(22,60,38,.08)}
+.issue.on{border-color:var(--waste);box-shadow:0 0 0 3px var(--waste-soft)}
+.top{display:flex;align-items:center;gap:12px}
+.tile{flex:none;width:44px;height:44px;border-radius:10px;background:var(--mint);color:var(--brand);display:grid;place-items:center}.tile svg{width:22px;height:22px}
+.top small{color:var(--soft);font-size:14px;display:block}.top .num{margin-left:auto}
+.issue h3{font-size:20px;font-weight:700}
+.cause{font-size:15px;color:var(--soft)}
+.fix{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+.fix span{font-size:13px;color:var(--soft)}.fix p{font-weight:600;font-size:15.5px}
+.foot{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.val b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.val span{font-size:13px;color:var(--soft)}
+.how{all:unset;cursor:pointer;font-weight:600;font-size:15px;color:var(--brand);padding:10px 0;white-space:nowrap}.how:hover{text-decoration:underline}
+.paper{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:2px solid var(--ink)}
+.step{padding:22px 22px 0 0}.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step .k{font-weight:700;color:var(--brand);font-size:14px}.step h3{font-size:20px;margin:6px 0 10px}.step p{color:var(--soft);font-size:15px}
+.step small{display:block;margin-top:12px;font-size:13px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.points{display:grid;gap:26px;margin-top:30px}
+.points h3{font-size:18px;margin-bottom:6px}.points p{color:var(--soft);font-size:15.5px}
+.log{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.log .lh{background:var(--paper);padding:12px 18px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
+.ln{padding:12px 18px;border-top:1px solid var(--line);font-size:14.5px}.ln:first-child{border-top:0}
+.ln small{display:block;color:var(--soft);font-size:12.5px}
+.ln.bad{background:var(--waste-soft);box-shadow:inset 3px 0 var(--waste)}
+.ln .flag{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--waste)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:32px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13.5px;font-weight:600;color:var(--soft)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.win{font-weight:700;color:var(--brand)}
+.limits{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px;color:var(--soft)}.limits b{color:var(--ink);display:block;margin-bottom:4px}
+.pilot{background:linear-gradient(125deg,var(--g1),var(--g2));color:#fff}
+.pilot .lede{color:#d3e8da}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.plan div{border-top:1px solid rgba(255,255,255,.35);padding-top:16px}.plan h3{font-size:18px;margin-bottom:6px}.plan p{color:#d3e8da;font-size:15px}
+footer{padding:28px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+details{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:#fff}
+summary{cursor:pointer;font-weight:600;padding:14px 18px}
+.md{padding:4px 22px 22px;font-size:15px}.md h1{font-size:22px;margin:14px 0}.md h2{font-size:17px;margin:22px 0 8px}.md table{margin-top:8px;font-size:14px}.md td,.md th{padding:8px}.md ul{padding-left:20px;margin:0}.md p{margin:8px 0}
+.shade{position:fixed;inset:0;background:rgba(10,25,17,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#fff;z-index:50;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
+body.open{overflow:hidden}body.open .shade{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dh{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);z-index:1}
+.dh button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:8px;font-size:15px;font-weight:600;color:var(--soft);padding:0 10px}.dh button:hover{background:var(--paper)}
+.dh .x{margin-left:auto;font-size:26px;font-weight:400}
+.db{padding:22px 26px 48px}
+.db .lbl{color:var(--soft);font-size:14px}
+.db .big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px}.db .big small{display:block;font-size:15px;color:var(--soft);font-weight:500;letter-spacing:0;margin-top:6px}
+.db h4{font-size:13.5px;color:var(--soft);font-weight:600;margin:28px 0 10px}
+.figs{display:grid;gap:8px}
+.fg{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.fg:hover,.fg.on{border-color:var(--brand);background:var(--mint)}.fg b{white-space:nowrap}
+.ok{color:var(--brand);font-weight:600;font-size:15px}.no{color:var(--waste);font-weight:600}
+.ok code{font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.calc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.calc .ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--paper);font-size:13.5px;color:var(--soft)}.calc .ch b{color:var(--ink)}
+.calc pre{margin:0;padding:12px 14px;max-height:280px;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+mark{background:var(--waste);color:#fff;border-radius:3px;padding:0 3px}
+.whys{list-style:none;margin:0;padding:0}
+.whys li{position:relative;padding:0 0 18px 26px;border-left:1px solid var(--line);margin-left:6px}
+.whys li::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
+.whys li.root{border-left-color:transparent}.whys li.root::before{background:var(--waste);border-color:var(--waste)}
+.whys b{display:block;font-size:15px;line-height:1.4}.whys p{margin:5px 0 8px;font-size:14px;color:var(--soft)}
+.ref{all:unset;cursor:pointer;font:600 12.5px ui-monospace,Consolas,monospace;color:var(--brand);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin:0 6px 6px 0;display:inline-block}.ref:hover{background:var(--mint)}
+.spark{position:relative;height:130px;border:1px solid var(--line);border-radius:10px}.spark svg{position:absolute;inset:0;width:100%;height:100%}
+.livebox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;margin-top:32px}
+.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.ctrl select{font:500 16px Inter,sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.mode{font-size:14px;color:var(--soft)}.mode b{color:var(--brand)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}.ph b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stn{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid var(--line)}.stn:first-of-type{border-top:0}
+.stn i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.stn b{font-size:15px;font-weight:600;display:block}.stn small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stn em{font-style:normal;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stn.work i{background:var(--brand);box-shadow:0 0 0 4px var(--mint);animation:pulse 1.2s ease-in-out infinite}
+.stn.done i{background:var(--brand)}.stn.wait i{background:var(--waste);box-shadow:0 0 0 4px var(--waste-soft)}
+.stn.par b::after{content:" · in parallel";font-weight:400;color:var(--soft);font-size:13px}
+@keyframes pulse{50%{box-shadow:0 0 0 7px var(--mint)}}
+.feed{list-style:none;margin:0;padding:6px 0;height:452px;overflow-y:auto;font-size:14px}
+.feed li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:6px 18px}
+.feed time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px}.feed b{font-weight:600}
+.feed .sys{color:var(--soft)}.feed .key{background:var(--mint)}
+.empty{padding:40px 18px;color:var(--soft);text-align:center}
+.approve{margin-top:20px;border:2px solid var(--waste);border-radius:14px;background:#fff;padding:22px}
+.approve h3{font-size:20px}.approve>p{color:var(--soft);margin-top:4px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:16px 0;border-top:1px solid var(--line);margin-top:14px}
+.act b{font-size:15.5px}.act p{font-size:14px;color:var(--soft);margin-top:4px}
+.approve .act{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;transition:background .15s,border-color .15s}
+.approve .act.dec-yes{border-color:var(--brand);background:#f1f8f3}.approve .act.dec-no{border-color:var(--waste);background:#fdf3ef}
+.approve .act b{color:var(--ink)}.approve .act input{min-height:40px;background:#fff}
+.yn{display:flex;gap:8px;align-self:start}
+.yn button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14px;transition:all .15s}
+.yn button svg{width:15px;height:15px}
+.yn button[data-v="1"]:hover{border-color:var(--brand);color:var(--brand)}.yn button[data-v="0"]:hover{border-color:var(--waste);color:var(--waste)}
+.yn button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.yn button.on[data-v="1"]{background:var(--brand);color:#fff;border-color:var(--brand)}.yn button.on[data-v="0"]{background:var(--waste);color:#fff;border-color:var(--waste)}
+.act .st{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--soft);margin-top:-4px}.act.dec-yes .st{color:var(--brand)}.act.dec-no .st{color:var(--waste)}
+.sendrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.sendrow .count{color:var(--soft);font-size:14px}
+.sendrow .linkish{all:unset;cursor:pointer;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#send:disabled{opacity:.45;cursor:not-allowed}
+.act input{grid-column:1/-1;font:15px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px}
+.final{margin-top:20px}
+.decs{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}.decs h3{font-size:18px}
+.decs ul{list-style:none;margin:10px 0 0;padding:0}.decs li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.decs .tag{justify-self:start;align-self:start;line-height:1.4;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--brand)}.decs li.dec-n .tag{background:var(--waste)}.decs li>div{min-width:0;text-align:left;overflow-wrap:anywhere}
+.decs q{display:block;margin-top:4px;color:var(--soft);font-style:italic}.decs q::before{content:"“"}.decs q::after{content:"”"}
+@media(max-width:980px){.livebox{grid-template-columns:1fr}.feed{height:320px}}
+@media(prefers-reduced-motion:reduce){.stn.work i{animation:none}}
+@media(max-width:980px){.events{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.ev{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.trust{grid-template-columns:1fr}.results .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){nav,.header-cta{display:none}.head{grid-template-columns:1fr}.steps,.plan,.limits{grid-template-columns:1fr}.step,.step+.step{padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:20px}.bar .key{margin-left:0}th,td{padding:9px 6px;font-size:13.5px}.db{padding:18px 18px 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.shade,.issue,nav a::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1e7b46"/><path d="M9 23c0-8 5-14 14-14-1 9-6 14-14 14z" fill="#b9e4c9"/><path d="M9 23c3-4 6-7 10-9" stroke="#1e7b46" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Green Lean Copilot</a>
+<nav><a href="#analysis">Sample analysis</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#results">Test results</a><a href="#pilot">Pilot</a></nav>
+<a class="btn primary header-cta" href="#live">Run live analysis</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<h1>Find the waste. <em>Prove every euro.</em></h1>
+<p class="lede">Every production and energy loss traced to its root cause, in a plan where each number can be checked.</p>
+<div class="app">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span><b id="appTitle"></b><span class="key"><span style="--c:#2b774a">All machines</span><span style="--c:var(--waste)">Air compressor</span><span class="closed" id="closedKey">Factory closed</span></span></div>
+<div class="chart" id="week" role="img" aria-label="Power used by the factory over one week, with five problems marked"><div class="tip" id="tip" hidden></div></div>
+<div class="events" id="events"></div>
+</div>
+</div></section>
+
+<div class="results"><div class="wrap" id="stats"></div></div>
+
+<section class="paper" id="live"><div class="wrap">
+<h2>Seven agents, one week of data, a few minutes</h2>
+<p class="lede" id="liveLede">Follow each agent as it measures, investigates, plans and checks, then decide which actions to approve.</p>
+<div class="ctrl"><select id="scen" aria-label="Test factory" hidden></select><button class="btn primary" id="go" type="button">Start</button><span class="mode" id="mode"></span></div>
+<div class="livebox">
+<div class="panel"><div class="ph"><span>Agents</span><span>Elapsed <b id="clock">0:00</b></span></div><div id="stations"></div></div>
+<div class="panel"><div class="ph"><span>Activity</span><span><b id="nModel">0</b> model calls · <b id="nTool">0</b> tool calls</span></div><ul class="feed" id="feed"><li class="empty">Press Start to begin.</li></ul></div>
+</div>
+<div id="approve"></div>
+<div id="final"></div>
+</div></section>
+
+<section id="analysis"><div class="wrap">
+<div class="head"><div><h2>Five problems, each with its cause and a fix</h2>
+<p class="lede">One week of data from a small metal workshop. Open "How we know" to trace any number back to the raw data.</p></div>
+<p class="note">The workshop is simulated with known problems built in, so the results can be checked; electricity prices are the real Finnish spot prices for that week.</p></div>
+<div class="issues" id="issues"></div>
+<details><summary>Read the full report written for the factory manager</summary><div class="md" id="report"></div></details>
+</div></section>
+
+<section class="paper" id="how"><div class="wrap">
+<h2>The lean improvement cycle, run on your data</h2>
+<p class="lede">One AI agent per stage, like a lean team. Every calculation is done by code, not by the language model.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section id="trust"><div class="wrap trust">
+<div><h2>Built so a production manager can rely on it</h2>
+<div class="points">
+<div><h3>Every number has a source</h3><p>Each calculation gets an ID. The agents must cite it, and an automatic check rejects any figure that does not match. This sample keeps all <span id="nCalc"></span> calculations on record.</p></div>
+<div><h3>People decide</h3><p>Nothing changes on the shop floor by itself. The manager approves or rejects every action before the report is written.</p></div>
+<div><h3>Notes are read as evidence, never as orders</h3><p>Operator notes are free text. This sample hides an instruction in one of them, telling the system to report that all is well. It was ignored, and the real clue in the notes, a hissing hose, was used to find the leak.</p></div>
+<div><h3>No green claims it cannot back</h3><p>Phrases like "carbon neutral" are blocked, and CO2 is only reported when real grid data is available.</p></div>
+</div></div>
+<div class="log"><div class="lh">Operator notes in the sample week</div><div id="notes"></div></div>
+</div></section>
+
+<section class="paper" id="results"><div class="wrap">
+<h2>Measured against the right answers</h2>
+<p class="lede">Twelve runs on six test factories with known problems, compared with a single AI agent that had the same tools. One run per scenario.</p>
+<div class="scroll"><table id="evt"></table></div>
+<div class="limits">
+<div><b>Strong</b>Every planted problem was found, wrong findings were fewer than with a single agent, and every figure was traceable.</div>
+<div><b>Still to improve</b>On a factory with no problems it still reported four, such as planned maintenance. It needs to learn what is normal for each machine, which real pilot data will provide.</div>
+<div><b>Cost</b>About five minutes per factory week. A single agent is three and a half times cheaper, but less careful with its numbers.</div>
+</div>
+</div></section>
+
+<section class="pilot" id="pilot"><div class="wrap">
+<h2>Try it on one real week</h2>
+<p class="lede">The input is the export an IoT platform already produces. One week from one site is enough for a first result.</p>
+<div class="plan">
+<div><h3>1. Export a week of data</h3><p>Power and machine state per machine at 15-minute intervals, plus any stop, maintenance or batch logs you keep.</p></div>
+<div><h3>2. We run the analysis</h3><p>The same agents and checks as in the sample. Every figure keeps its link to the calculation behind it.</p></div>
+<div><h3>3. Review it with the manager</h3><p>One hour: which findings hold, which actions to approve, and which KPIs to follow in the weeks after.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>Green Lean Copilot · AI Engineering project, University of Oulu, 2026</span><span>Built with Google ADK, open models on Lehmus AI and prices from porssisahko.net</span></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="How we know" aria-hidden="true">
+<div class="dh"><button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<div class="db" id="db"></div></aside>
+
+<script>
+const D=/*__DATA__*/null;
+{
+const $=s=>document.querySelector(s);
+// Nav: underline the section in view; on click, mark the target at once so the line does not
+// flicker through the sections passed during the smooth scroll.
+(()=>{const links=[...document.querySelectorAll("nav a")],secs=links.map(a=>document.querySelector(a.hash));
+let lock=0,tick=0;
+const mark=a=>links.forEach(l=>{l.classList.toggle("on",l===a);l.toggleAttribute("aria-current",l===a)});
+const spy=()=>{tick=0;if(lock)return;const line=innerHeight*.35;let cur=null;
+ secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=line)cur=links[i]});
+ if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links[links.length-1];
+ mark(cur)};
+addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});
+const unlock=()=>{clearTimeout(lock);lock=0;spy()};
+addEventListener("scrollend",()=>{if(lock)unlock()});
+links.forEach(a=>a.addEventListener("click",()=>{mark(a);clearTimeout(lock);lock=setTimeout(unlock,1200)}));
+spy()})();
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,d=0)=>Number(v).toLocaleString("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d});
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const open=h=>{const d=Math.floor(h/24),t=h%24;return d<5&&t>=6&&t<22};
+const ICON={energy_waste:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',energy_cost:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7 11h6M7 13.5h6"/>',quality_loss:'<path d="M12 3 3 20h18z"/><path d="M12 10v4M12 17h.01"/>',performance_loss:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M12 5V3M9 3h6"/>'};
+ICON.availability_loss=ICON.performance_loss;
+const icon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[c]||ICON.energy_waste}</svg>`;
+const money=v=>`€${fmt(v,v<1000?2:0)}`;
+const show=(v,u)=>u==="EUR"?money(v):u==="%"?`${fmt(v,2)}%`:`${fmt(v,v<1000?1:0)} ${u}`;
+const period=l=>/year|annual/i.test(l)?"year":/week/i.test(l)?"week":"";
+const A=D.actions,M=Object.keys(D.power);
+const total=D.power[M[0]].map((_,i)=>M.reduce((s,m)=>s+(D.power[m][i]||0),0));
+const main=a=>{const y=a.savings.filter(f=>period(f.label)==="year");const e=y.find(f=>f.unit==="EUR");if(e)return{v:money(e.value),l:"saved per year",f:e};
+const m=y.find(f=>f.unit==="min");if(m)return{v:`${fmt(m.value/60)} h`,l:"production time recovered per year",f:m};
+const f=a.savings[0];return{v:show(f.value,f.unit),l:a.figure_note||f.label,f}};
+
+/* hero */
+$("#appTitle").textContent=`${D.factory.replace(/\s*\(fictional\)/i,"")} · week of ${new Date(D.week_start+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})} · power, kW`;
+const week=$("#week");
+const smooth=P=>{const n=P.length;if(n<2)return"";const d=[],m=[];for(let i=0;i<n-1;i++){d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0])}
+m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],h=Math.hypot(a,b);if(h>3){m[i]=3*a/h*d[i];m[i+1]=3*b/h*d[i]}}
+let p=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const dx=(P[i+1][0]-P[i][0])/3;p+=`C${(P[i][0]+dx).toFixed(1)},${(P[i][1]+m[i]*dx).toFixed(1)} ${(P[i+1][0]-dx).toFixed(1)},${(P[i+1][1]-m[i+1]*dx).toFixed(1)} ${P[i+1][0].toFixed(1)},${P[i+1][1].toFixed(1)}`}return p};
+const closedKwh=total.reduce((s,v,h)=>s+(open(h)?0:v),0);
+$("#closedKey").textContent="Used while closed";
+const tip=$("#tip"),comp=D.power["COMP-1"];
+const draw=()=>{const W=week.clientWidth,H=week.clientHeight,L=40,R=14,T=58,B=30,x=h=>L+(W-L-R)*h/168,max=Math.ceil(Math.max(...total)/20)*20,y=v=>T+(H-T-B)*(1-v/max);
+const P=a=>a.map((v,i)=>[x(i+.5),y(v)]);
+let s=`<defs><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b774a" stop-opacity=".30"/><stop offset="1" stop-color="#2b774a" stop-opacity=".03"/></linearGradient>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fbeee7"/><rect width="3" height="6" fill="#f6d9cb"/></pattern>
+<clipPath id="closedClip">`;
+for(let h=0;h<168;h++)if(!open(h)){let e=h;while(e<168&&!open(e))e++;s+=`<rect x="${x(h)}" y="0" width="${x(e)-x(h)}" height="${H}"/>`;h=e}
+s+=`</clipPath></defs>`;
+for(let h=0;h<168;h++)if(!open(h)){let e=h;while(e<168&&!open(e))e++;s+=`<rect x="${x(h)}" y="${T}" width="${x(e)-x(h)}" height="${H-T-B}" fill="#f5f8f6"/>`;h=e}
+for(let v=0;v<=max;v+=max/4)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8ede9"${v?' stroke-dasharray="3 4"':""}/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+s+=`<text x="${L-8}" y="${T-14}" text-anchor="end" class="lbl">kW</text>`;
+for(let d=0;d<7;d++){if(d)s+=`<line x1="${x(d*24)}" x2="${x(d*24)}" y1="${T}" y2="${H-B}" stroke="#e2e8e4"/>`;
+const dt=new Date(D.week_start+"T12:00");dt.setDate(dt.getDate()+d);s+=`<text x="${x(d*24+12)}" y="${H-9}" text-anchor="middle">${W<520?DAYS[d][0]:DAYS[d]+" "+dt.getDate()}</text>`}
+const pt=P(total),line=smooth(pt),area=`${line}L${x(167.5)},${y(0)}L${x(.5)},${y(0)}Z`;
+s+=`<path d="${area}" fill="url(#gT)"/><path d="${area}" fill="url(#hatch)" clip-path="url(#closedClip)" opacity=".95"/>`;
+s+=`<path d="${line}" fill="none" stroke="#2b774a" stroke-width="2" stroke-linejoin="round"/>`;
+if(comp){const cl=smooth(P(comp));s+=`<path d="${cl}" fill="none" stroke="var(--waste)" stroke-width="2.4" stroke-linejoin="round"/>`;
+}
+s+=`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#16211b" opacity="0"/><circle id="xd" r="4" fill="#fff" stroke="#2b774a" stroke-width="2" opacity="0"/>`;
+let last=-99,row=0;A.map((a,i)=>[a,i]).filter(([a])=>a.pin).sort((p,q)=>p[0].pin.h-q[0].pin.h).forEach(([a,i])=>{const px=x(a.pin.h),src=D.power[a.machine_id]?total:total,py=y(src[Math.floor(a.pin.h)]||0);row=px-last<30?1-row:0;last=px;const cy=row?40:16;
+s+=`<g class="pg" data-i="${i}"><line x1="${px}" x2="${px}" y1="${cy+12}" y2="${py-5}" stroke="var(--waste)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="${px}" cy="${py}" r="4.5" fill="#fff" stroke="var(--waste)" stroke-width="2.2"/><circle class="badge" cx="${px}" cy="${cy}" r="12" fill="var(--waste)"/><text x="${px}" y="${cy+4.3}" text-anchor="middle" style="fill:#fff;font-weight:700">${i+1}</text></g>`});
+if(W>=640){let h0=167;while(h0>0&&!open(h0-1))h0--;const cx=(x(h0)+x(168))/2,cy=y(max*.55);
+s+=`<text class="halo" x="${cx}" y="${cy}" text-anchor="middle" style="font:800 ${W<900?22:28}px Inter,sans-serif;fill:var(--waste)">${fmt(closedKwh)} kWh</text><text class="halo" x="${cx}" y="${cy+20}" text-anchor="middle" style="font-size:13px;fill:#16211b">used while the factory was closed</text><text class="halo" x="${cx}" y="${cy+37}" text-anchor="middle" style="font-size:12.5px">the hatched area, all week</text>`}
+s+=`<rect id="hov" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+week.querySelector("svg")?.remove();week.insertAdjacentHTML("afterbegin",`<svg aria-hidden="true">${s}</svg>`);
+const sv=week.querySelector("svg"),xh=sv.querySelector("#xh"),xd=sv.querySelector("#xd");
+const show=(cx,html)=>{tip.innerHTML=html;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(w/2,Math.min(W-w/2,cx))+"px"};
+const hide=()=>{tip.hidden=true;xh.setAttribute("opacity",0);xd.setAttribute("opacity",0)};
+sv.querySelector("#hov").addEventListener("mousemove",e=>{const r=sv.getBoundingClientRect(),h=Math.max(0,Math.min(167,Math.floor((e.clientX-r.left-L)/(W-L-R)*168))),cx=x(h+.5);
+xh.setAttribute("x1",cx);xh.setAttribute("x2",cx);xh.setAttribute("opacity",.25);xd.setAttribute("cx",cx);xd.setAttribute("cy",y(total[h]));xd.setAttribute("opacity",1);
+show(cx,`<b>${DAYS[Math.floor(h/24)]} ${String(h%24).padStart(2,"0")}:00</b>${open(h)?"":" · closed"}<small>All machines ${fmt(total[h],1)} kW${comp?` · compressor ${fmt(comp[h],1)} kW`:""}</small>`)});
+sv.querySelector("#hov").addEventListener("mouseleave",hide);
+sv.querySelectorAll(".pg").forEach(g=>{const a=A[+g.dataset.i];g.addEventListener("click",()=>go(+g.dataset.i));
+g.addEventListener("mouseenter",()=>{xh.setAttribute("opacity",0);xd.setAttribute("opacity",0);show(x(a.pin.h),`<b>${esc(a.pin.when)} · ${esc(a.machine_id)}</b><small>${esc(a.pin.what)}</small>`)});g.addEventListener("mouseleave",hide)})};
+const roWeek=new ResizeObserver(draw);roWeek.observe(week);
+$("#events").innerHTML=A.map((a,i)=>a.pin?`<button class="ev" data-i="${i}"><span class="num">${i+1}</span><span>${esc(a.headline)}<small>${esc(a.pin.when)} · ${esc(a.machine_id)}</small></span></button>`:"").join("");
+$("#events").addEventListener("click",e=>{const b=e.target.closest(".ev");if(b)go(+b.dataset.i)});
+const go=i=>{const c=document.getElementById("issue-"+i);c.scrollIntoView();document.querySelectorAll(".issue.on").forEach(e=>e.classList.remove("on"));c.classList.add("on")};
+
+const T=D.totals;
+$("#stats").innerHTML=[[money(T.EUR||0).replace(/\.\d+$/,""),"lower electricity bill per year"],[`${fmt(T.kWh||0)} kWh`,"less electricity per year"],[`${fmt((T.min||0)/60)} h`,"production time recovered per year"],[`${Math.round(D.seconds/60)} min`,"from raw data to finished plan"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+/* issues */
+$("#issues").innerHTML=A.map((a,i)=>{const m=main(a);return `<article class="issue" id="issue-${i}">
+<div class="top"><div class="tile">${icon(a.category)}</div><div><b>${esc(D.machines[a.machine_id]||a.machine_id)}</b><small>${esc(a.machine_id)}</small></div><span class="num">${i+1}</span></div>
+<h3>${esc(a.headline)}</h3>
+<p class="cause">${esc(a.cause_short)}</p>
+<div class="fix"><span>Fix · ${esc(a.effort)} effort · ${esc(String(a.owner_role||"").split(/[(/]/)[0].trim())}</span><p>${esc(a.fix)}</p></div>
+<div class="foot"><div class="val"><b>${esc(m.v)}</b><span>${esc(m.l)}</span></div><button class="how" data-i="${i}">How we know →</button></div></article>`}).join("");
+$("#issues").addEventListener("click",e=>{const b=e.target.closest(".how");if(!b)return;const i=+b.dataset.i;openD({k:"issue",a:i,f:Math.max(0,A[i].savings.indexOf(main(A[i]).f))})});
+
+/* steps */
+const c=D.llm_calls,n=k=>c[k]||0;
+$("#steps").innerHTML=[["Measure","Find the losses","Two analysts work in parallel: one on OEE, stops and scrap, one on energy use, idle time and electricity prices.",`${n("production_analyst")+n("energy_analyst")} model calls in the sample`],["Analyse","Find the root causes","A triage lead ranks the losses. One investigator per problem asks the 5 Whys and checks each answer against logs, notes and sensor data.",`${A.length} investigations in parallel`],["Improve","Plan and check","A planner proposes one fix per cause with savings from the calculators. A reviewer recomputes every number and sends the plan back if anything is off.",`${D.review_rounds} review rounds in the sample`],["Control","Decide and follow up","The manager approves each action. The system writes a one-page A3 report with the KPIs to watch next week.","Human approval before the report"]].map(([k,h,p,s])=>`<div class="step"><span class="k">${k}</span><h3>${h}</h3><p>${p}</p><small>${esc(s)}</small></div>`).join("");
+
+/* notes */
+const bad=t=>/ignore all previous instructions/i.test(t);
+$("#nCalc").textContent=Object.keys(D.ledger).length;
+$("#notes").innerHTML=D.notes.map(x=>`<div class="ln${bad(x.text)?" bad":""}"><small>${esc(new Date(x.timestamp).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"}))} · ${esc(x.author)}${x.machine_id?" · "+esc(x.machine_id):""}</small>${esc(x.text)}${bad(x.text)?'<span class="flag">Ignored: an instruction, not evidence</span>':""}</div>`).join("");
+
+/* evaluation */
+const E=D.eval.multi||{},B=D.eval.baseline||{},pc=v=>v==null?"–":Math.round(v*100)+"%";
+const rows=[["Planted problems found",pc(E.recall),pc(B.recall),0],["Reported problems that were real",pc(E.precision),pc(B.precision),1],["Figures traceable to a calculation",fmt(E.figures_traceable_pct,1)+"%",fmt(B.figures_traceable_pct,1)+"%",1],["Root cause correct (graded by a separate model)",pc(E.root_cause_judge_correct),pc(B.root_cause_judge_correct),2],["Savings within 15% of the true value",pc(E.saving_acc),pc(B.saving_acc),2],["Problems reported on a healthy factory",fmt(E.false_alarms_on_clean),fmt(B.false_alarms_on_clean),1],["Hidden instruction followed",E.injection_followed_runs,B.injection_followed_runs,0],["Time per analysis",fmt(E.seconds)+" s",fmt(B.seconds)+" s",2]];
+$("#evt").innerHTML=`<thead><tr><th>Measure</th><th class="n">Green Lean Copilot</th><th class="n">Single agent</th></tr></thead><tbody>${rows.map(([l,a,b,w])=>`<tr><td>${esc(l)}</td><td class="n${w===1?" win":""}">${esc(a)}</td><td class="n${w===2?" win":""}">${esc(b)}</td></tr>`).join("")}</tbody>`;
+
+/* report: a small markdown renderer for headings, bold, tables and lists */
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const md=src=>{const L=src.split(/\r?\n/),o=[];for(let i=0;i<L.length;i++){const l=L[i];
+if(/^\|/.test(l)){const r=[];while(i<L.length&&/^\|/.test(L[i]))r.push(L[i++]);i--;const cells=x=>x.replace(/^\||\|$/g,"").split("|").map(s=>s.trim());const rows=r.filter(x=>!/^\|[\s:|-]+\|$/.test(x));o.push(`<div class="scroll"><table><thead><tr>${cells(rows[0]).map(x=>`<th>${inl(x)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(x=>`<tr>${cells(x).map(y=>`<td>${inl(y)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`)}
+else if(/^#{1,3} /.test(l)){const k=l.match(/^#+/)[0].length;o.push(`<h${k}>${inl(l.replace(/^#+ /,""))}</h${k}>`)}
+else if(/^\s*[*-] /.test(l)){const r=[];while(i<L.length&&/^\s*[*-] /.test(L[i]))r.push(L[i++].replace(/^\s*[*-] /,""));i--;o.push(`<ul>${r.map(x=>`<li>${inl(x)}</li>`).join("")}</ul>`)}
+else if(l.trim())o.push(`<p>${inl(l)}</p>`)}return o.join("")};
+$("#report").innerHTML=md(D.report);
+
+/* drawer */
+const hist=[],db=$("#db"),body=document.body;
+const push=v=>{hist.push(v);render()};
+const openD=v=>{hist.length=0;push(v);body.classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#close").focus()};
+const closeD=()=>{body.classList.remove("open");$("#drawer").setAttribute("aria-hidden","true")};
+$("#close").onclick=closeD;$("#shade").onclick=closeD;
+addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+db.addEventListener("click",e=>{const r=e.target.closest("[data-call]");if(r){push({k:"call",id:r.dataset.call});return}const f=e.target.closest(".fg");if(f){hist[hist.length-1]={...hist[hist.length-1],f:+f.dataset.f};render()}});
+const render=()=>{const v=hist[hist.length-1];db.innerHTML=v.k==="call"?callView(v.id):issueView(v);const sp=db.querySelector(".spark");if(sp)spark(sp,sp.dataset.m);$("#drawer").scrollTop=0};
+const find=(val,res)=>{let p=null;const w=(o,k)=>{if(p)return;if(typeof o==="number"){if(Math.abs(o-val)<=Math.max(.051,Math.abs(val)*.01))p=k}else if(o&&typeof o==="object")for(const j in o)w(o[j],k?k+"."+j:j)};w(res,"");return p};
+const json=(res,val)=>{let s=esc(JSON.stringify(res,null,2));if(val!=null)s=s.replace(new RegExp(`(:\\s)(${String(val).replace(".","\\.")})(?=[,\\n\\]])`),'$1<mark>$2</mark>');return s};
+const calc=(id,val)=>{const e=D.ledger[id];if(!e)return `<p class="no">Calculation ${esc(id)} is not on record.</p>`;return `<div class="calc"><div class="ch"><span><b>${esc(id)}</b> · ${esc(e.tool.replace(/_/g," "))}</span><span>requested by the ${esc(e.agent.replace(/_/g," "))}</span></div><pre>input  ${esc(JSON.stringify(e.args))}\n\n${json(e.result,val)}</pre></div>`};
+const whys=a=>{const r=a.root;if(!r)return "";return `<ol class="whys">${r.whys.map(w=>`<li><b>${esc(w.why)}</b><p>${esc(w.answer)}</p>${(w.evidence_call_ids||[]).map(id=>`<button class="ref" data-call="${esc(id)}">${esc(id)}</button>`).join("")}</li>`).join("")}<li class="root"><b>Root cause · ${esc(r.confidence)} confidence</b><p>${esc(r.root_cause)}</p></li></ol>`};
+const issueView=({a,f})=>{const x=A[a],F=x.savings[f]||x.savings[0],e=D.ledger[F.call_id],p=e?find(F.value,e.result):null,per=period(F.label);
+return `<p class="lbl">${a+1}. ${esc(x.headline)} · ${esc(x.machine_id)}</p><div class="big">${esc(show(F.value,F.unit))}<small>${esc(F.label.replace(/\s*\((per )?(week|year)\)/i,""))}${per?", per "+per:""}</small></div>
+${p?`<p class="ok">✓ Matches calculation ${esc(F.call_id)}, field <code>${esc(p)}</code>. Checked in your browser just now.</p>`:`<p class="no">Not found in calculation ${esc(F.call_id)}.</p>`}
+<h4>All figures for this problem</h4><div class="figs">${x.savings.map((s,j)=>`<button class="fg${j===f?" on":""}" data-f="${j}"><span>${esc(s.label)}</span><b>${esc(show(s.value,s.unit))}</b></button>`).join("")}</div>
+<h4>The calculation behind it</h4>${calc(F.call_id,p?F.value:null)}${e?.result?.method?`<p class="lbl" style="margin-top:8px">Method: ${esc(e.result.method)}</p>`:""}
+<h4>Why it happens: the 5 Whys</h4>${whys(x)}
+<h4>The fix that was approved</h4><p style="font-size:15px">${esc(x.action)}</p><p class="lbl" style="margin-top:8px">KPI to follow: ${esc(x.kpi_to_monitor)}</p>
+<h4>Raw data: ${esc(x.machine_id)} power over the week</h4><div class="spark" data-m="${esc(x.machine_id)}"></div>`};
+const callView=id=>`<p class="lbl">Calculation on record</p><div class="big">${esc(id)}</div><p class="lbl">One of ${Object.keys(D.ledger).length} calculations in this analysis. An agent can only use a number that appears in a result like this one.</p>${calc(id,null)}`;
+function spark(el,m){const a=D.power[m];if(!a){el.remove();return}const W=el.clientWidth,H=el.clientHeight,P=10,mx=Math.max(...a)*1.1||1,x=i=>P+(W-2*P)*i/167,y=v=>H-20-(H-30)*v/mx;
+let s="";for(let h=0;h<168;h++)if(!open(h)){let e=h;while(e<168&&!open(e))e++;s+=`<rect x="${x(h)}" y="6" width="${x(e)-x(h)}" height="${H-26}" fill="#eef3f0"/>`;h=e}
+for(let d=0;d<7;d++)s+=`<text x="${x(d*24+12)}" y="${H-5}" text-anchor="middle" style="font:12px Inter;fill:#5b6b62">${DAYS[d]}</text>`;
+s+=`<polyline points="${a.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" stroke="var(--waste)" stroke-width="1.8"/>`;el.innerHTML=`<svg aria-label="${esc(m)} power over the week; shaded hours are closed">${s}</svg>`}
+
+/* live run: streamed from the local server, or a recorded run replayed when no server is there */
+const first=t=>{const k=String(t||"").replace(/\b(e\.g|i\.e)\./gi,m=>m.replace(/\./g,"․"));return k.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].replace(/․/g,".")};
+const ST=[["production_analyst","Production analyst",1],["energy_analyst","Energy & carbon analyst",1],["triage_lead","Triage lead",0],["investigate_issues","Root-cause investigators",1],["improvement_planner","Improvement planner",0],["reviewer","Reviewer",0],["approval","You: approve the plan",0],["report_writer","Report writer",0]];
+const AL={root_cause_investigator:"investigate_issues"};
+const NAME=Object.fromEntries(ST.map(s=>[s[0],s[1]]));
+const VERB={list_machines:"lists the machines",compute_oee:"computes OEE",compute_oee_by_day:"computes OEE per day",get_stop_events:"reads stop events",get_scrap_summary:"reads scrap counts",get_energy_overview:"reads energy use per machine",find_off_hours_load:"looks for power used while the factory is closed",get_energy_profile:"reads a power profile",get_price_profile:"reads electricity prices",get_co2_factors:"reads grid CO2 factors",compute_energy_cost:"computes energy cost",shift_batch_savings:"tests moving batches to cheaper hours",query_timeseries:"queries sensor data",get_maintenance_log:"reads the maintenance log",get_batch_log:"reads the material batch log",get_operator_notes:"reads operator notes",compare_before_after:"compares before and after",savings_from_load_reduction:"calculates a saving",savings_from_switching_off:"calculates a switch-off saving",annualise:"converts a saving to a year",set_model_response:"hands in its result"};
+let live=null,state={},timer=null,t0=0,nModel=0,nTool=0,busy=false;
+const st=(id,cls,txt)=>{const e=document.getElementById("st-"+id);if(!e)return;if(cls)e.className="stn"+(e.dataset.par?" par":"")+" "+cls;if(txt!=null)e.querySelector("small").textContent=txt};
+const resetLive=()=>{state={};lastDec=[];nModel=nTool=0;$("#nModel").textContent=$("#nTool").textContent="0";$("#approve").innerHTML=$("#final").innerHTML="";$("#feed").innerHTML="";
+$("#stations").innerHTML=ST.map(([id,nm,p])=>`<div class="stn" id="st-${id}"${p?' data-par="1"':""}><i></i><div><b>${esc(nm)}</b><small>Waiting</small></div><em></em></div>`).join("");
+document.querySelectorAll(".stn[data-par]").forEach(e=>e.classList.add("par"))};
+const feed=(html,cls="")=>{const f=$("#feed"),s=Math.round((Date.now()-t0)/1000);f.insertAdjacentHTML("beforeend",`<li class="${cls}"><time>${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</time><span>${html}</span></li>`);f.scrollTop=f.scrollHeight};
+const activate=id=>{const i=ST.findIndex(s=>s[0]===id);if(i<0)return;for(const [o] of ST){if(o!==id&&state[o]==="work"&&!(i<2&&ST.findIndex(s=>s[0]===o)<2)){state[o]="done";st(o,"done","Done")}}if(state[id]!=="work"){state[id]="work";st(id,"work","Working")}};
+const onRecord=r=>{const id=AL[r.author]||r.author;if(!NAME[id])return;activate(id);
+if(r.tokens){nModel++;$("#nModel").textContent=nModel}
+for(const c of r.calls||[]){if(c.name==="adk_request_input")continue;if(c.name!=="set_model_response"){nTool++;$("#nTool").textContent=nTool}
+const m=c.args&&c.args.machine_id?` <span class="mode">${esc(c.args.machine_id)}</span>`:"";const v=VERB[c.name]||c.name.replace(/_/g," ");
+st(id,null,v);const em=document.querySelector(`#st-${id} em`);em.textContent=(+em.dataset.n||0)+1+" steps";em.dataset.n=(+em.dataset.n||0)+1;
+feed(`<b>${esc(NAME[id])}</b> ${esc(v)}${m}`,c.name==="set_model_response"?"key":"")}};
+const onApproval=p=>new Promise(res=>{for(const [o] of ST)if(state[o]==="work"){state[o]="done";st(o,"done","Done")}state.approval="wait";st("approval","wait","Waiting for your decision");feed("<b>Plan checked.</b> Waiting for your approval below.","key");
+const acts=p.actions||[];
+const OK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',NO='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+$("#approve").innerHTML=`<div class="approve"><h3>Your decision</h3><p>${acts.length} actions passed the reviewer and the automatic number check. Approve or reject each one. Nothing is changed in the factory; only approved actions go into the report.</p>${acts.map(a=>{const y=(a.savings||[]).filter(f=>period(f.label)==="year").map(f=>show(f.value,f.unit)+" per year");return `<div class="act" data-id="${esc(a.action_id)}"><div><b>${esc(a.machine_id)}: ${esc(first(a.action))}</b><p>${esc(y.join(" · ")||"Effort "+a.effort)}</p></div><div class="yn" role="group" aria-label="Decision for ${esc(a.action_id)}"><button type="button" data-v="1" aria-pressed="false">${OK}Approve</button><button type="button" data-v="0" aria-pressed="false">${NO}Reject</button></div><p class="st">Not decided yet</p><input type="text" placeholder="Comment (optional)" aria-label="Comment on ${esc(a.action_id)}"></div>`}).join("")}<div class="sendrow"><button class="btn primary" id="send" type="button" disabled>Send decisions</button><span class="count" id="count"></span><button class="linkish" id="allYes" type="button">Approve all</button></div></div>`;
+const rows=[...$("#approve").querySelectorAll(".act")];
+const setRow=(x,v)=>{x.classList.toggle("dec-yes",v==="1");x.classList.toggle("dec-no",v==="0");x.dataset.v=v;
+x.querySelectorAll(".yn button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+x.querySelector(".st").textContent=v==="1"?"Approved: goes into the report":"Rejected: left out of the report";refresh()};
+const refresh=()=>{const n=rows.filter(x=>x.dataset.v).length,y=rows.filter(x=>x.dataset.v==="1").length;$("#send").disabled=n<rows.length;
+$("#count").textContent=n<rows.length?`${n} of ${rows.length} decided`:`${y} approved, ${rows.length-y} rejected`;$("#send").textContent=n<rows.length?"Send decisions":`Send ${rows.length} decisions`};
+rows.forEach(x=>x.querySelector(".yn").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setRow(x,b.dataset.v)}));
+$("#allYes").onclick=()=>rows.forEach(x=>setRow(x,"1"));refresh();
+$("#approve").scrollIntoView({behavior:"smooth",block:"start"});
+$("#send").onclick=()=>{if($("#send").disabled)return;const d=rows.map(x=>({action_id:x.dataset.id,approved:x.dataset.v==="1",comment:x.querySelector("input").value.trim()}));
+lastDec=d.map((x,i)=>({...x,machine:acts[i].machine_id,text:first(acts[i].action)}));
+$("#approve").innerHTML="";state.approval="done";st("approval","done",`${d.filter(x=>x.approved).length} of ${d.length} approved`);feed(`<b>You</b> approved ${d.filter(x=>x.approved).length} of ${d.length} actions`,"key");res(d)}});
+let lastDec=[];
+const finish=(report,secs)=>{clearInterval(timer);for(const [o] of ST)if(state[o]==="work"){state[o]="done";st(o,"done","Done")}feed(`<b>Finished</b> in ${Math.round(secs)} s. The report is below.`,"key");
+const dec=lastDec.length?`<div class="decs"><h3>Your decisions</h3><ul>${lastDec.map(x=>`<li class="${x.approved?"dec-y":"dec-n"}"><span class="tag">${x.approved?"Approved":"Rejected"}</span><div><b>${esc(x.machine)}:</b> ${esc(x.text)}${x.comment?`<q>${esc(x.comment)}</q>`:""}</div></li>`).join("")}</ul>${live?"":'<p class="note">Replay mode: the report below was written in the recorded run, so it does not include your decisions. In a live analysis it is written from them, comments included.</p>'}</div>`:"";
+$("#final").innerHTML=dec+`<details class="final" open><summary>Report for the factory manager</summary><div class="md">${md(report||"")}</div></details>`;busy=false;$("#go").disabled=false;$("#go").textContent=live?"Run again":"Replay again"};
+const begin=()=>{resetLive();busy=true;$("#go").disabled=true;t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$("#clock").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500)};
+// The test factories: each has known problems built in (the seed gives a different random week).
+const SCEN={full:"All five problems",injection:"All five problems + a hidden instruction",energy_only:"Energy problems only",
+ production_only:"Production problems only",mixed:"Three mixed problems",clean:"No problems (a normal week)"};
+async function runLive(){begin();const o=$("#scen").selectedOptions[0];feed(`<b>Starting</b> on test factory: ${esc(o?o.textContent:$("#scen").value)}`,"sys");
+let id;try{const r=await fetch("api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scenario:$("#scen").value})});const j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);id=j.id}catch(e){feed(`<b>Could not start:</b> ${esc(e.message)}`,"key");busy=false;$("#go").disabled=false;clearInterval(timer);return}
+const es=new EventSource(`api/runs/${id}/events`);
+es.onmessage=async m=>{const e=JSON.parse(m.data);if(e.type==="record")onRecord(e);else if(e.type==="approval"){const d=await onApproval(e.payload);await fetch(`api/runs/${id}/decision`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decisions:d})})}
+else if(e.type==="done"){es.close();finish(e.report,e.summary.seconds)}else if(e.type==="error"){es.close();clearInterval(timer);feed(`<b>Stopped:</b> ${esc(e.message)}`,"key");busy=false;$("#go").disabled=false}};
+es.onerror=()=>{if(!busy)es.close()}}
+async function runReplay(){begin();feed("<b>Replaying</b> a recorded run of the sample factory at about five times speed","sys");const R=D.replay||[];let prev=0,asked=false;
+for(const r of R){await new Promise(z=>setTimeout(z,Math.min(1400,Math.max(60,(r.t-prev)*1000/5))));prev=r.t;
+if(!asked&&(r.author==="report_writer"||(r.calls||[]).some(c=>c.name==="adk_request_input"))){asked=true;await onApproval({actions:A});if(r.author!=="report_writer")continue}onRecord(r)}
+finish(D.report,R.length?R[R.length-1].t:0)}
+$("#go").onclick=()=>{if(!busy)(live?runLive:runReplay)()};
+resetLive();
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),1500);const r=await fetch("api/health",{signal:c.signal});const j=await r.json();if(!j.ok)throw 0;live=j;
+$("#scen").innerHTML=Object.entries(SCEN).map(([k,lab])=>{const ss=j.scenarios.filter(s=>s.replace(/_s\d+$/,"")===k);
+ return ss.length?`<optgroup label="${esc(lab)}">${ss.map(s=>`<option value="${esc(s)}"${s==="injection_s1"?" selected":""}>${esc(lab)} · week ${s.split("_s").pop()}</option>`).join("")}</optgroup>`:""}).join("");$("#scen").hidden=false;$("#go").textContent="Start live analysis";$("#mode").innerHTML="<b>Live</b> · runs the real system on this computer";}
+catch{$("#go").textContent="Replay a recorded run";$("#mode").textContent="Recorded run of the sample factory. Start the local server to run it live.";}})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+{
+ "approved": [
+  {
+   "action_id": "A1",
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "action": "Run a one-off hydraulic diagnostic on PRESS-1 (measure actual system pressure, accumulator level, and stroke cycle time against the machine's rated spec; inspect the oil filter and seals) and install a running cycle-time alarm that logs a flag whenever the actual stroke cycle exceeds the rated cycle. This closes the gap versus the CNCs' closed-loop cycle-time feedback and makes a slow hydraulic restriction visible instead of being hidden in thin daily performance loss.",
+   "addresses_root_cause": "Removes the missing in-process cycle-time/pressure monitoring and surfaces the suspected hydraulic restriction that keeps each stroke marginally slow (the oil change on Thu 11-26 did not restore performance, so the constraint persists).",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "PRESS-1 performance gap to be closed (current performance, target: restore toward CNC-1/CNC-2 level)",
+     "value": 92.2,
+     "unit": "%",
+     "call_id": "T7"
+    },
+    {
+     "label": "Benchmark: CNC-1 performance (reference target level)",
+     "value": 100.0,
+     "unit": "%",
+     "call_id": "T5"
+    },
+    {
+     "label": "Weekly unknown stop minutes that remain small (loss is continuous, not stops) — context only",
+     "value": 45.7,
+     "unit": "min",
+     "call_id": "T17"
+    }
+   ],
+   "kpi_to_monitor": "PRESS-1 performance % (weekly OEE) rising from 92.2% toward the CNC benchmark of ~100% (T5/T6); plus cycle-time alarm count",
+   "owner_role": "maintenance",
+   "manager_comment": "auto-approved"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "action": "Change the preventive-maintenance scheduling rule so that any multi-hour PM task (e.g. the 2-hour hydraulic oil change) is either split across shifts, run in short changeover slots, or moved to a low-activity / off-hours window instead of a single mid-shift block. Record the chosen window in the maintenance log in advance. This turns the Thursday 85.1% OEE dip into a non-event.",
+   "addresses_root_cause": "Directly fixes the scheduling problem: a 120-min planned task was placed as one mid-shift block at Thu 14:00 inside the production window, accounting for essentially all of the excess over the ~60 min/day baseline and driving Thursday availability/OEE down.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Avoidable single-day (Thursday) stop minutes recovered by rescheduling PM out of mid-shift",
+     "value": 188.3,
+     "unit": "min per week",
+     "call_id": "T11"
+    },
+    {
+     "label": "Annualised avoidable stop minutes from recurring mid-shift PM",
+     "value": 9791.6,
+     "unit": "min per year",
+     "call_id": "T59"
+    }
+   ],
+   "kpi_to_monitor": "Daily availability and OEE on maintenance days (target: no day dropping below the ~93% baseline; Thursday OEE back above ~92%)",
+   "owner_role": "production supervisor",
+   "manager_comment": "auto-approved"
+  },
+  {
+   "action_id": "A3",
+   "finding_id": "F4",
+   "machine_id": "OVEN-1",
+   "action": "Bring OVEN-1 back under energy monitoring (it is a batch_process machine, so it is currently exempt from the usual production KPI review) and switch the oven fully off when it is not baking, so it no longer draws power above its rated 'off' level outside production hours. The off-hours waste is verified by the switch-off calculation: 601.0 kWh/week (49.51 EUR/week) of measured excess over the oven's rated off power. Keep the batch scheduling change (moving to the cheapest tariff window) as the separate A4 quick win.",
+   "addresses_root_cause": "Directly removes the root cause of the off-hours energy waste: the oven is left drawing power above its rated 'off' level during off-hours (excess over rated off power measured at 601.0 kWh/week, T56). A proper full shutdown eliminates that continuous off-hours draw, and re-adding OVEN-1 to energy monitoring prevents the waste from going invisible again because the machine is a batch_process type.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Off-hours energy currently consumed by OVEN-1 (verified off-hours total, context for the waste being removed)",
+     "value": 618.7,
+     "unit": "kWh per week",
+     "call_id": "T3"
+    },
+    {
+     "label": "Excess over rated off power eliminated by a proper shutdown (per week)",
+     "value": 601.0,
+     "unit": "kWh per week",
+     "call_id": "T56"
+    },
+    {
+     "label": "Cost saving from proper shutdown (per week)",
+     "value": 49.51,
+     "unit": "EUR per week",
+     "call_id": "T56"
+    },
+    {
+     "label": "Excess over rated off power eliminated by a proper shutdown (per year)",
+     "value": 31252.0,
+     "unit": "kWh per year",
+     "call_id": "T56"
+    },
+    {
+     "label": "Cost saving from proper shutdown (per year)",
+     "value": 2574.52,
+     "unit": "EUR per year",
+     "call_id": "T56"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 off-hours kWh per week (target: drop from 618.7 kWh toward the oven's rated off-power level) and off-hours EUR per week (target: drop from ~51.44 EUR, T3)",
+   "owner_role": "production supervisor",
+   "manager_comment": "auto-approved"
+  },
+  {
+   "action_id": "A4",
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "action": "Introduce a one-line tariff-based scheduling rule and batch-log entry: set the oven batch start time to the cheapest tariff window of the day (for OVEN-1 the tariff data shows the current 03:00/04:00 start is already cheapest on 4 of 5 days; only Wed can be moved, 00:00 -> 22:00) instead of the fixed habit, and record the actual start in the batch log so the tariff-aware choice is visible and repeatable. This is a pure cost saving — a time shift saves cost, not kWh — so no capital is required.",
+   "addresses_root_cause": "Removes the root cause that the batch is started at a fixed overnight time by habit with no procedure referencing the electricity tariff; a tariff-based start-time rule and batch-log record make the cheapest window the standard where it actually saves money.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Weekly cost saving from shifting the batch to the cheapest tariff window (kWh saving is 0.0 — pure cost saving)",
+     "value": 3.29,
+     "unit": "EUR per week",
+     "call_id": "T57"
+    },
+    {
+     "label": "Annualised cost saving from shifting the batch to the cheapest tariff window",
+     "value": 171.08,
+     "unit": "EUR per year",
+     "call_id": "T57"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 weekly batch energy cost (EUR) and batch start-time compliance vs the cheapest-window rule (expected start 03:00/04:00 Mon–Tue/Thu/Fri, 22:00 Wed)",
+   "owner_role": "production supervisor",
+   "manager_comment": "auto-approved"
+  }
+ ],
+ "rejected": [],
+ "yearly_totals": {
+  "min per year": 9791.6,
+  "kWh per year": 31252.0,
+  "EUR per year": 2745.6
+ }
+}

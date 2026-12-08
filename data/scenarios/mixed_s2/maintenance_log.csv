@@ -1,0 +1,4 @@
+timestamp,machine_id,text
+2026-11-23T07:00:00+02:00,COMP-1,"Weekly check: oil level OK, filters OK."
+2026-11-26T14:00:00+02:00,PRESS-1,"Planned maintenance: hydraulic oil change, 2 h, completed as scheduled."
+2026-11-25T13:00:00+02:00,CNC-1,"Replaced worn cutting tool T3, tool offset measured and recalibrated. Returned to production at 13:40."

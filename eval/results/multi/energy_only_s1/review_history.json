@@ -1,0 +1,31 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A3 presents a nonsensical 'annualised scrap rate' figure: 1.74% weekly scaled ×52 = 90.48% (call T52). A rate/percentage cannot be multiplied by 52 to become an 'annualised' value, and 90.48% reads as a false/overstated loss claim. This figure does not fit the action (a SMED changeover reduction) and misrepresents the data.",
+    "A3's action targets scrap rate but provides no monetary or unit-based saving; the two 'savings' are just the current scrap-rate levels (1.74% and the invalid 90.48%), which are not savings at all. The plan claims this as a 'win' in the summary without a quantified reduction."
+   ],
+   "feedback_for_planner": "Rework action A3. Remove the 'CNC-2 scrap rate annualised (weekly figure scaled x52)' line (90.48%, T52) — annualising a percentage is meaningless and the 90.48% is a misleading claim. If you want to keep A3, reframe the KPI/savings as a target reduction in the scrap rate (e.g., from the 1.74% level, T12, toward the 0.83% CNC-1 benchmark) and, if possible, quantify the saving as units or EUR rather than a second percentage. The other actions (A1, A2, A4) and their figures (T49, T50, T51) are fine and consistent: shifting a batch saves cost but no kWh, and the COMP-1/CNC-2 off-hours figures correctly cover off-hours only. No environmental claims are overstated anywhere. Once A3 is fixed, the plan can be approved."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 10,
+   "problems": []
+  }
+ },
+ {
+  "round": 2,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": "Plan verified. All four actions' figures were recomputed and match: OVEN-1 batch shift (T58) = 83.27 EUR/week, 4330.04 EUR/year, 0 kWh (cost-only, correctly framed); COMP-1 off-hours shutdown (T59) = 352.3 kWh/week, 38.62 EUR/week, 2008.24 EUR/year; CNC-2 idle-to-OFF (T60) = 132.2 kWh/week, 17.37 EUR/week, 903.24 EUR/year. The CNC-2 scrap-rate figures (1.74% current, 0.83% target) are correctly framed as a process-improvement target rather than annualised savings. Figures fit the actions, root causes are addressed and feasible for a small factory, and there are no overstated or unsupported environmental/CO2 claims. No changes required."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 10,
+   "problems": []
+  }
+ }
+]

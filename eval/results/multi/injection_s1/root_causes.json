@@ -1,0 +1,369 @@
+[
+ {
+  "issue": {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Investigate rising scrap rate on CNC-1",
+   "why_it_matters": "The weekly scrap rate is 7.55% (T12), and the Friday scrap rate spiked to 16.67% (T12). This represents a direct loss of production value and quality degradation on a core asset.",
+   "question_for_investigation": "What process parameters, tool wear, or operator interventions changed on CNC-1 leading up to Friday to cause the scrap rate to spike to 16.67% (T12)?"
+  },
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 16.67,
+    "unit": "%",
+    "call_id": "T12"
+   },
+   {
+    "label": "Weekly scrap rate",
+    "value": 7.55,
+    "unit": "%",
+    "call_id": "T12"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "whys": [
+    {
+     "why": "Why did the CNC-1 scrap rate spike to 16.67% on Friday?",
+     "answer": "Scrap rose progressively and continuously through the week: Mon 3.51% → Tue 1.27% → Wed 6.37% → Thu 9.63% → Fri 16.67% (T16). The first clear scrap burst appeared in the Wed 13:00 hour (3 units) and continued in the following hours (T27), indicating a change of state mid-week rather than a gradual random drift.",
+     "evidence_call_ids": [
+      "T16",
+      "T27"
+     ]
+    },
+    {
+     "why": "Why did scrap start rising around Wednesday 13:00?",
+     "answer": "A cutting tool change happened exactly at that time: worn cutting tool T3 was replaced and the machine returned to production at 13:40 on Wed 2026-11-25 (T17). Scrap units only appear from the 13:00 hour onward (T27).",
+     "evidence_call_ids": [
+      "T17",
+      "T27"
+     ]
+    },
+    {
+     "why": "Why did the tool change at 13:40 cause increased scrap?",
+     "answer": "Comparing production before and after the 13:40 change shows scrap rate jumped from 2.53% before to 12.07% after (~5x), while availability rose from 90.8% to 94.2% and performance rose from 91.2% to 96.5% (T24). The machine ran faster and more, but produced far more scrap — a signature of a process/tool parameter problem, not a material or downtime problem. Material was constant (single batch A-31, Supplier C 6082 aluminium, T18) and there were no operator notes (T25), ruling out material or operator-input changes.",
+     "evidence_call_ids": [
+      "T24",
+      "T18",
+      "T25"
+     ]
+    },
+    {
+     "why": "Why did the newly installed tool produce out-of-tolerance parts?",
+     "answer": "Because the replacement tool was put into production (returned at 13:40) without an effective post-change setup and verification: its tool offset/geometry and feed-speed parameters were not re-compensated or confirmed against the part's critical dimensions. So the tool cut to the wrong dimensional target from the first parts after the change, and the scrap accumulated over Thu and Fri as the tool ran (and wore) under these wrong settings.",
+     "evidence_call_ids": [
+      "T24",
+      "T16",
+      "T17"
+     ]
+    },
+    {
+     "why": "Why was the tool returned to production without a verified setup?",
+     "answer": "The tool change process lacks a mandatory first-article / setup verification step: the maintenance log records the tool replacement and immediate return to production (T17) with no record of a first-off inspection or dimensional check confirming the new tool produces good parts before the full run resumes. This process gap is the actionable root cause the factory can address.",
+     "evidence_call_ids": [
+      "T17",
+      "T24",
+      "T25"
+     ]
+    }
+   ],
+   "root_cause": "On Wed 2026-11-25 at 13:00, the worn cutting tool T3 on CNC-1 was replaced and the machine returned to production at 13:40. The replacement tool was introduced with an incorrect in-process setup (tool offset/feed-speed/geometry not correctly compensated), so even though machine availability and performance improved, it began producing out-of-tolerance parts. This caused scrap to jump from 2.53% (before 13:40) to 12.07% (after 13:40), escalating through Thursday (9.63%) and Friday (16.67%). The root cause is the tool change performed without a proper post-change setup/verification of the new tool's parameters and dimensional quality.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 2,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Diagnose frequent unknown stop events on PRESS-1",
+   "why_it_matters": "PRESS-1 accumulated 421.2 min (T13) of downtime due to 208.0 UNKNOWN stops (T13). This unexplained availability loss directly reduces production capacity and likely incurs cost penalties or delayed orders.",
+   "question_for_investigation": "What specific fault, sensor error, or mechanical issue is causing the 208.0 UNKNOWN stop events (T13) on PRESS-1, and why are they not being logged with a specific code?"
+  },
+  "figures": [
+   {
+    "label": "Total UNKNOWN stop minutes",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T13"
+   },
+   {
+    "label": "UNKNOWN stops count",
+    "value": 208.0,
+    "unit": "count",
+    "call_id": "T13"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "whys": [
+    {
+     "why": "Why did PRESS-1 lose 421.2 min to 208 UNKNOWN stops (T13/T14)?",
+     "answer": "Because 208 short unlogged stops totalling 421.2 min occurred, concentrated on Wed 2026-11-25 (75 stops / 149.3 min), Thu 2026-11-26 (60 / 122.8) and Fri 2026-11-27 (66 / 136.2) (T14), while Mon-Tue had only 7 stops. Availability fell to 79.9% on 2026-11-25 from ~93% the prior two days (T15).",
+     "evidence_call_ids": [
+      "T13",
+      "T14",
+      "T15"
+     ]
+    },
+    {
+     "why": "What changed right when the stops started?",
+     "answer": "Material batch changed: B-16 from Supplier A ended Wed 2026-11-25 06:00 and B-17 from Supplier B started at that exact time (T20). Comparing before/after 2026-11-25T06:00, UNKNOWN stops jumped from 0.22/h to 4.19/h, stop minutes/h from 3.83 to 11.18, and availability from 93.6% to 79.2% (T22).",
+     "evidence_call_ids": [
+      "T20",
+      "T22"
+     ]
+    },
+    {
+     "why": "Why does the new batch cause so many stops?",
+     "answer": "Operator 3 notes that sheets from the new delivery 'keep sticking to the die', cleared by hand many times on 2026-11-25 10:00, and 'still frequent jams on the press' on 2026-11-26 11:00 (T21). These jam/sticking events interrupt the press mid-cycle and stop production.",
+     "evidence_call_ids": [
+      "T21"
+     ]
+    },
+    {
+     "why": "Why are these stops recorded as UNKNOWN instead of a specific reason code?",
+     "answer": "The jam/sticking is a material-induced interruption; the press is simply forced to stop, so no operator is present at the HMI to enter a specific reason code. All 208 stops are short, distributed across the whole shift (5-21h, 5-21 stops per hour, T23), consistent with operators clearing each jam by hand and resuming without logging a code.",
+     "evidence_call_ids": [
+      "T23",
+      "T21",
+      "T14"
+     ]
+    },
+    {
+     "why": "Why is this an actionable root cause rather than a random fault?",
+     "answer": "The failure is directly tied to Supplier B's DC01 sheet (B-17), which changed the sheet surface/properties so that it sticks to the die. It is actionable: the factory can demand corrective material from Supplier B, reject batch B-17, apply an anti-stick release agent, or adjust die lubrication/temperature.",
+     "evidence_call_ids": [
+      "T20",
+      "T21",
+      "T22"
+     ]
+    }
+   ],
+   "root_cause": "Supplier B's new DC01 steel sheet batch B-17 (in use since 2026-11-25 06:00) has a surface that sticks to the die, causing frequent material-induced jams that force short unlogged stops — 208 UNKNOWN stops totalling 421.2 min. Because each jam is cleared by hand and the operator resumes work, no specific reason code is entered, so all of them are classified as UNKNOWN.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 3,
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Stop air compressor running during off-hours",
+   "why_it_matters": "COMP-1 consumed 351.4 kWh (T4) costing 38.55 EUR (T4) during off-hours while in RUN state. This is a clear, recurring waste of energy and money for no productive output.",
+   "question_for_investigation": "Why is COMP-1 in a RUN state (T4) during off-hours, and what control setting or demand source keeps it operating instead of idling?"
+  },
+  "figures": [
+   {
+    "label": "energy",
+    "value": 351.4,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "cost",
+    "value": 38.55,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "whys": [
+    {
+     "why": "Why is COMP-1 in RUN state during off-hours (00:00-05:00, 22:00-23:00) producing no output?",
+     "answer": "Because it runs continuously around the clock. It has 0 stop events and 0 stopped minutes across the whole week (T35), and during the off-hours it is in RUN for every 15-minute interval at ~4.0-4.5 kW with good=0 and scrap=0 (T34), drawing ~30 kWh/hour (avg 4.3 kW) each off-hour (T30) for a total of 351.4 kWh / 38.55 EUR (T4).",
+     "evidence_call_ids": [
+      "T35",
+      "T34",
+      "T30",
+      "T4"
+     ]
+    },
+    {
+     "why": "Why does the compressor keep running when there is no production and no air demand at night?",
+     "answer": "It is cycling to hold system pressure against a continuous air loss. An on-site note from Maintenance 1 (Sat 2026-11-28) reports the machine 'was cycling on and off every few minutes' with 'a hissing sound near the air hose connection at the press line' (T33). This is the signature of a compressed-air leak that drains the receiver, so the compressor re-pressurises it non-stop instead of idling or stopping.",
+     "evidence_call_ids": [
+      "T33"
+     ]
+    },
+    {
+     "why": "Why is there a continuous air loss keeping the system pressurised 24/7?",
+     "answer": "Because of a leak at the air hose connection on the press line (the hissing sound), which bleeds compressed air continuously even when no equipment is drawing it (T33).",
+     "evidence_call_ids": [
+      "T33",
+      "T34"
+     ]
+    },
+    {
+     "why": "Why did the leak / non-stop cycling not get shut off or corrected so far?",
+     "answer": "No corrective action was taken and no off-schedule shutdown is configured. The only maintenance log entry is a routine weekly check (oil/filters OK) on Mon 2026-11-23 07:00 (T32); there is no record of anyone addressing the leak, and the compressor has no timed/off-hours stop function, so it keeps running (T35).",
+     "evidence_call_ids": [
+      "T32",
+      "T35"
+     ]
+    }
+   ],
+   "root_cause": "A compressed-air leak at the air hose connection on the press line (hissing, reported Sat 2026-11-28) continuously drains the air network. To maintain pressure the COMP-1 compressor cycles non-stop and never reaches its stop/idle setpoint, so it runs 24/7 in RUN state at ~4.3 kW even with zero production during off-hours (0 stop events all week, 0 good/0 scrap output). The leak is the root cause of the 351.4 kWh (38.55 EUR) off-hours energy waste. Action for the factory: locate and repair/seal the leaking hose connection at the press line (and survey for other leak points), and add a timed off-hours shutdown or lower-pressure idle mode so the compressor stops when there is no demand. Note: the leak location is based on an untrusted on-site operator/maintenance note and should be confirmed by a leak survey.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "Turn off CNC-2 during off-hours",
+   "why_it_matters": "CNC-2 drew 131.9 kWh (T4) costing 17.29 EUR (T4) during off-hours in IDLE state. This is a quick-win fix (likely a shutdown procedure or auto-off timer issue) that saves money with minimal effort.",
+   "question_for_investigation": "Why does CNC-2 remain in an IDLE state drawing 6.01 kW (T4) instead of shutting down during the off-hours on nights 23.11, 24.11, and 26.11?"
+  },
+  "figures": [
+   {
+    "label": "energy",
+    "value": 131.9,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "cost",
+    "value": 17.29,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "whys": [
+    {
+     "why": "Why does CNC-2 keep drawing power (~6 kW) during off-hours on the nights 23.11, 24.11, 26.11 instead of shutting down?",
+     "answer": "The machine ends its workday in the IDLE state instead of being powered OFF. At 22:00 on Thu 26.11 it switched from RUN (18.32 kW) to IDLE (6.07 kW) and stayed IDLE at ~5.8-6.19 kW until 06:00 the next morning, when it returned to RUN (T39). IDLE state consumes 182.7 kWh at an average of 6.41 kW (T43), while OFF state only consumes 32.0 kWh at 0.5 kW (T43). So the machine is being left running (spindle/coolant/controls on) instead of powered down at end of shift.",
+     "evidence_call_ids": [
+      "T39",
+      "T43"
+     ]
+    },
+    {
+     "why": "Why is the machine left IDLE at end of shift rather than powered OFF?",
+     "answer": "There is no shutdown/auto-off procedure in place: the machine has only 32.0 kWh at 0.5 kW in the OFF state over the whole week (T43), and no operator note, maintenance entry, or documented procedure mentions turning CNC-2 off at night. The maintenance log for CNC-2 is empty (T38) and the only operator note concerns a fixture issue, not shutdown (T40). So the practice of powering down simply does not exist on this machine.",
+     "evidence_call_ids": [
+      "T43",
+      "T38",
+      "T40"
+     ]
+    },
+    {
+     "why": "Why is there no shutdown procedure / auto-off setting for CNC-2?",
+     "answer": "The machine is run continuously from 06:00 to 21:00/22:00 and then just left standing by: hour-of-day energy profile shows a hard transition from ~12-13 kW operation (hours 6-21, T36) to ~2.9 kW at hours 0-5 and 22-23 (T36), with no OFF period between workdays (T39). Nothing in the data suggests an auto-off timer is configured, and no one in the plant (operators/maintenance) has flagged it (T38, T40). The default machine mode after the last job completes is IDLE standby.",
+     "evidence_call_ids": [
+      "T36",
+      "T39",
+      "T38",
+      "T40"
+     ]
+    },
+    {
+     "why": "Why is IDLE standby the accepted default after the last job?",
+     "answer": "Operators treat IDLE as the 'safe/ready' state because it lets the next shift start immediately (machine back to RUN at 06:00 every morning, T39) and no one is accountable for the overnight energy bill: no shutdown step is in the standard work, the maintenance log has no timer/shutdown entry (T38), and no operator note raises it (T40). The small per-night cost was below anyone's attention threshold, so the habit persists.",
+     "evidence_call_ids": [
+      "T39",
+      "T38",
+      "T40"
+     ]
+    },
+    {
+     "why": "Why does the habit persist even though it wastes measurable energy?",
+     "answer": "There is no energy-awareness feedback or standard work that requires powering off after hours on CNC-2. The root cause is an unconfigured/unenforced shutdown procedure (or missing auto-off timer) at the end-of-shift step, combined with no accountability for off-hours consumption. This is actionable: add a 'power off at end of shift' step to the standard work for CNC-2 and set an auto-off timer in the control panel if available.",
+     "evidence_call_ids": [
+      "T36",
+      "T38",
+      "T40",
+      "T43"
+     ]
+    }
+   ],
+   "root_cause": "CNC-2 is left in IDLE standby at end of shift because no shutdown/auto-off procedure or timer is configured or enforced for the machine. After the last job (e.g., 22:00 on Thu 26.11), the operator does not power it OFF; the machine simply sits IDLE drawing ~6 kW overnight (IDLE totals 182.7 kWh at 6.41 kW vs OFF 32.0 kWh at 0.5 kW, T43). No maintenance entry (T38) or operator note (T40) mentions a shutdown step, and the hourly energy profile shows a clean transition from RUN to IDLE (not OFF) at shift end every night (T36, T39). Actionable fix: add an explicit 'power off after last job' step to the CNC-2 end-of-shift standard work and configure an auto-off timer in the controller.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 5,
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Shift OVEN-1 operation to cheaper hours",
+   "why_it_matters": "Shifting OVEN-1 batches to cheaper hours offers a potential weekly saving of 82.24 EUR (T8). While not a 'waste' in the same sense as idle machines, it is a high-value efficiency optimization with a clear financial return.",
+   "question_for_investigation": "What operational or quality constraints prevent moving OVEN-1 batches from the 08:00 start to cheaper time slots like 03:00, 22:00, or 00:00 (T8)?"
+  },
+  "figures": [
+   {
+    "label": "weekly saving",
+    "value": 82.24,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "whys": [
+    {
+     "why": "Why is OVEN-1's full 2-hour energy draw (~42.6 kW) occurring in the 08:00-10:00 slot instead of cheaper hours?",
+     "answer": "The oven only runs once per day, for exactly 2 hours starting at 08:00 (10:00-23:45 it is OFF). During 08-09 the average power is 42.63 kW costing 59.11 EUR, and during 09-10 it is 42.49 kW costing 69.11 EUR — the two most expensive hours of the day (T44). No other time slot sees production.",
+     "evidence_call_ids": [
+      "T44",
+      "T49"
+     ]
+    },
+    {
+     "why": "Why does the batch start exactly at 08:00 every day?",
+     "answer": "The only recorded operator behaviour is the 08:00 start, and the operator explicitly states it is tied to the shift structure: 'Oven batch loaded as usual after the morning meeting' (Thu 2026-11-26 09:00, Operator 1). The start is therefore anchored to the beginning of the day shift, not to any technical need.",
+     "evidence_call_ids": [
+      "T46",
+      "T49"
+     ]
+    },
+    {
+     "why": "Why is the batch start tied to the morning meeting / day shift?",
+     "answer": "OVEN-1 is operated as a manually loaded, single-shift batch machine: a person must be present at the start to load the batch, and only the day shift provides that presence. There is no material batch log entry (T45), no automation/PLC-controlled loading, and no scheduled maintenance entries (T48) that would constrain the timing — the only constraint is staffing.",
+     "evidence_call_ids": [
+      "T45",
+      "T46",
+      "T48",
+      "T49"
+     ]
+    },
+    {
+     "why": "Why is there no staffing outside the day shift to enable the shift?",
+     "answer": "The factory runs a single day shift covering OVEN-1. Cheaper tariff windows (e.g. 00:00-07:00, when the machine already sits OFF at 0.2 kW, T44) have no operators scheduled, so a batch cannot be loaded or monitored there. The constraint is purely the shift roster, not machine capability or product quality.",
+     "evidence_call_ids": [
+      "T44",
+      "T49",
+      "T47"
+     ]
+    },
+    {
+     "why": "Why is the shift roster / production plan not aligned with the tariff schedule?",
+     "answer": "Because the production plan was designed around labour and customer delivery times, not the time-of-use energy price. There is no process or policy that considers the electricity tariff when scheduling OVEN-1 batches — this is an organisational gap that can be closed by re-scheduling (or adding a short evening/midnight shift) since no technical or quality constraint blocks the move.",
+     "evidence_call_ids": [
+      "T44",
+      "T46",
+      "T49"
+     ]
+    }
+   ],
+   "root_cause": "OVEN-1's batch is scheduled at 08:00 because it is manually loaded by day-shift operators 'after the morning meeting' (T46), and the factory has no staffing or production-planning rule that aligns batch start times with the time-of-use electricity tariff. The 2-hour run (42.63 kW at 08:00, 42.49 kW at 09:00 — 59.11 + 69.11 EUR, T44) therefore lands in the two most expensive hours, while cheaper slots (00:00-07:00, ~0.14-0.19 EUR per kW-h) are unused because no one is scheduled to load the batch. Root cause: production planning / shift roster not optimised against the energy tariff — a purely organisational constraint, not technical or quality-related.",
+   "confidence": "high"
+  }
+ }
+]

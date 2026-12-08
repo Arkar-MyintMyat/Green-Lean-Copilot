@@ -1,0 +1,73 @@
+{
+ "analysis_id": "20261207-200006-7e86b1",
+ "dataset": "D:\\Downloads\\AI Engineering Final Project\\green-lean-copilot\\data\\scenarios\\mixed_s1",
+ "seconds": 172.2,
+ "llm_calls": {
+  "production_analyst": 7,
+  "energy_analyst": 8,
+  "triage_lead": 1,
+  "investigate_issues": 18,
+  "improvement_planner": 2,
+  "reviewer": 3,
+  "report_writer": 1
+ },
+ "llm_calls_total": 40,
+ "tokens": {
+  "production_analyst": {
+   "prompt": 18022,
+   "output": 792
+  },
+  "energy_analyst": {
+   "prompt": 23978,
+   "output": 842
+  },
+  "triage_lead": {
+   "prompt": 962,
+   "output": 711
+  },
+  "investigate_issues": {
+   "prompt": 77422,
+   "output": 4537
+  },
+  "improvement_planner": {
+   "prompt": 12744,
+   "output": 1560
+  },
+  "reviewer": {
+   "prompt": 10344,
+   "output": 1192
+  },
+  "report_writer": {
+   "prompt": 5925,
+   "output": 760
+  }
+ },
+ "tokens_total": 159791,
+ "tool_calls": {
+  "list_machines": 2,
+  "get_energy_overview": 1,
+  "find_off_hours_load": 1,
+  "compute_oee": 3,
+  "shift_batch_savings": 3,
+  "get_co2_factors": 1,
+  "compute_oee_by_day": 3,
+  "get_stop_events": 8,
+  "set_model_response": 11,
+  "get_energy_profile": 3,
+  "get_batch_log": 3,
+  "get_operator_notes": 5,
+  "get_maintenance_log": 5,
+  "query_timeseries": 4,
+  "compare_before_after": 1,
+  "get_scrap_summary": 1,
+  "savings_from_switching_off": 2,
+  "annualise": 1,
+  "savings_from_load_reduction": 1
+ },
+ "tool_calls_total": 59,
+ "review_rounds": 1,
+ "plan_warnings": null,
+ "finding_figure_problems": [],
+ "report_problems": [],
+ "out_dir": "D:\\Downloads\\AI Engineering Final Project\\green-lean-copilot\\eval\\results\\multi\\mixed_s1"
+}

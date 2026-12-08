@@ -1,0 +1,221 @@
+[
+ {
+  "issue": {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Frequent unknown stops on PRESS-1",
+   "why_it_matters": "Total weekly UNKNOWN stop minutes of 421.2 min (T7) represent a significant and unexplained loss of production time. Availability on Wednesday alone was 79.9% (T10), and UNKNOWN stops accounted for 149.3 min (T11) that day. The high volume of unclassified stops indicates a systematic availability issue that requires root cause analysis to restore production capacity.",
+   "question_for_investigation": "What are the root causes of the 421.2 min of unclassified (UNKNOWN) stops on PRESS-1 during the week, and why are they not being captured under specific failure codes?"
+  },
+  "figures": [
+   {
+    "label": "Availability on Wednesday",
+    "value": 79.9,
+    "unit": "%",
+    "call_id": "T10"
+   },
+   {
+    "label": "UNKNOWN stops on Wednesday",
+    "value": 149.3,
+    "unit": "stops, min",
+    "call_id": "T11"
+   },
+   {
+    "label": "Total weekly UNKNOWN stop minutes",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T7"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "whys": [
+    {
+     "why": "Why is availability lost on PRESS-1 (the finding: 421.2 min of UNKNOWN stops, 208 events in one week)?",
+     "answer": "Because nearly all stops (208 of 221 total) are coded as UNKNOWN, at 421.2 min weekly — far above CHANGEOVER (213.5 min), MATERIAL_WAIT (24.4 min) and PLANNED_MAINTENANCE (120.0 min). These stops are not machine faults: 2026-11-23 and 2026-11-24 had only 2 and 5 UNKNOWN stops (3.9 and 9.0 min).",
+     "evidence_call_ids": [
+      "T13",
+      "T17"
+     ]
+    },
+    {
+     "why": "Why are the UNKNOWN stops concentrated in a specific period?",
+     "answer": "They are sharply concentrated from Wednesday onward: Mon 3.9 min, Tue 9.0 min, then Wed 149.3 min (75 stops), Thu 122.8 min (60), Fri 136.2 min (66). The problem started on Wednesday 2026-11-25, and the UNKNOWN stops recur through the whole operating day (06:00-21:00, 5-21 events/hour), not as a single failure.",
+     "evidence_call_ids": [
+      "T17",
+      "T14"
+     ]
+    },
+    {
+     "why": "Why did the stop frequency jump from Wednesday 2026-11-25?",
+     "answer": "Because a material batch change happened at exactly that time: batch B-16 (Supplier A) ended Wed 2026-11-25 06:00 and batch B-17 from Supplier B started. A before/after comparison at that split shows UNKNOWN stops/hour jumped from 0.22 to 4.19, stop minutes/hour from 3.83 to 11.18, availability from 93.6% to 79.2% and units/hour from 105.9 to 89.7, while performance (94.3%) and scrap rate (1.06% vs 1.07%) were unchanged — i.e., availability loss only.",
+     "evidence_call_ids": [
+      "T23",
+      "T26"
+     ]
+    },
+    {
+     "why": "Why does the new batch of material from Supplier B cause the press to stop so often?",
+     "answer": "Because the sheets in the new delivery keep sticking to the die and jam the press. Operator 3 logged this on Wed 2026-11-25 10:00 ('Sheets from the new delivery keep sticking to the die. Cleared them by hand many times this morning') and again Thu 2026-11-26 11:00 ('Still frequent jams on the press today'). The per-hour data confirms repeated short interruptions: e.g. on Wed the machine ran only 36.5-54.0 of each hour while still in RUN state. Scrap did not rise (weekly 1.07%, 1.11% on Wed), so the sheets stop the press rather than break into scrap.",
+     "evidence_call_ids": [
+      "T18",
+      "T24",
+      "T29"
+     ]
+    },
+    {
+     "why": "Why are these material jams recorded as UNKNOWN instead of under a specific failure code?",
+     "answer": "Because operators clear the jams manually and restart the press without recording a specific stop code — the 'cleared by hand' workaround is the routine practice, so the MES never sees a classified stop event and every jam defaults to UNKNOWN.",
+     "evidence_call_ids": [
+      "T18",
+      "T13"
+     ]
+    }
+   ],
+   "root_cause": "The 421.2 min of UNKNOWN stops on PRESS-1 are recurring jams caused by the DC01 steel sheet delivery from Supplier B (batch B-17, from Wed 2026-11-25 06:00), whose sheets stick to the die. Operators clear the sheets by hand and restart without logging a stop code, so every jam is captured as UNKNOWN. Actionable items: (1) address the sheet-to-die sticking with the Supplier B material (surface/coil condition) or adjust die/surface treatment; (2) add a stop-reason code (e.g. MATERIAL-JAM) and require operators to log it when clearing jams, so the loss is visible and classified.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 2,
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Load shifting potential for curing oven batches",
+   "why_it_matters": "Shifting flexible curing oven batches to cheaper hours yields a verified weekly saving of 82.57 EUR (T8). This is a pure cost-avoidance opportunity with no impact on production output or quality, representing a high-value, moderate-effort improvement.",
+   "question_for_investigation": "What are the operational and technical constraints preventing the shifting of flexible curing oven batches to off-peak electricity tariff hours, and how can the scheduling system be adjusted to capture the 82.57 EUR weekly saving?"
+  },
+  "figures": [
+   {
+    "label": "weekly saving",
+    "value": 82.57,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "whys": [
+    {
+     "why": "Why is the curing oven's energy cost so high / not captured?",
+     "answer": "The 2-hour curing cycle always starts at 08:00: RUN at 08:00 (59.7 kW, 60 min) and 09:00 (58.69 kW, 60 min), OFF at all other hours (T22). Weekly cost at 08:00 is 59.68 EUR and at 09:00 is 68.97 EUR, vs 0.14–0.27 EUR in every other hour of the day (T12). So the full load sits in the two most expensive hours.",
+     "evidence_call_ids": [
+      "T12",
+      "T22"
+     ]
+    },
+    {
+     "why": "Why does the 2-hour curing cycle always fall in the 08:00–09:00 premium-tariff window instead of cheaper hours?",
+     "answer": "The 08:00 start is set by shift practice, not by process need: the only operator note on OVEN-1 says the batch was 'loaded as usual after the morning meeting' (Operator 1, Thu 2026-11-26 09:00). OVEN-1 is a flexible batch machine with zero recorded stop events (T21, T28) and no maintenance entries, so nothing technically prevents starting earlier; the start time is a scheduling convention, not a constraint.",
+     "evidence_call_ids": [
+      "T16",
+      "T27",
+      "T21",
+      "T28",
+      "T20"
+     ]
+    },
+    {
+     "why": "Why does the 08:00 start persist even though the oven is technically flexible?",
+     "answer": "OVEN-1 has no batch log entries (T15 empty), unlike the production machines (T25), so batches are not planned through any system that could weigh energy price into the start time. The oven is treated as 'always on at shift start' rather than as a flexible load, so tariff-aware scheduling never enters the decision.",
+     "evidence_call_ids": [
+      "T15",
+      "T25"
+     ]
+    },
+    {
+     "why": "Why isn't tariff-aware scheduling applied to the oven?",
+     "answer": "The scheduling process does not include the electricity tariff as a decision variable. With the curing window being ~2 h (T22) and cheaper hours (00:00–07:00 at 0.14–0.19 EUR/h, T12) fully available, there is a 2 h shift to off-peak hours worth 82.57 EUR/week (T8) — but no rule or plan assigns batches to those hours, so the saving is simply not captured.",
+     "evidence_call_ids": [
+      "T8",
+      "T12",
+      "T22"
+     ]
+    }
+   ],
+   "root_cause": "Oven batch start is rigidly tied to the daily morning meeting/first-shift handover, and no scheduling process considers the electricity tariff. Because batches always load at 08:00, the full 2-hour curing cycle (59.7 kW at 08:00 and 58.69 kW at 09:00, T22; ~59.68 EUR + 68.97 EUR per weekly cycle, T12) lands entirely in premium-tariff hours while all cheaper off-peak hours (e.g., 05:00–07:00 at 0.14–0.19 EUR/h vs. 0.99–0.98 EUR/h, T12) stay empty. There is no batch log (T15 empty) or scheduling rule that would allow moving the load, so the 82.57 EUR/week saving (T8) is not captured.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "issue": {
+   "rank": 3,
+   "finding_id": "F2",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Excess load on air compressor during off-hours",
+   "why_it_matters": "The air compressor is drawing power during all off-hours (nights and weekends), resulting in an excess energy usage of 351.5 kWh and an excess cost of 38.53 EUR (T4). This is a clear case of energy waste due to a machine being left running when not required. It qualifies as a 'quick win' because the fix (stopping the machine or scheduling it off) is low-effort and the savings are immediate, even though the absolute monetary impact is smaller than other issues.",
+   "question_for_investigation": "Why is COMP-1 running during off-hours when there is no production demand, and what control or scheduling mechanism can be implemented to automatically stop it and recover the 38.53 EUR weekly excess cost?"
+  },
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 351.5,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 38.53,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F2",
+   "machine_id": "COMP-1",
+   "whys": [
+    {
+     "why": "Why is COMP-1 wasting 351.5 kWh / 38.53 EUR per week (T4)?",
+     "answer": "Because it draws power continuously during all off-hours (nights 0–5 and 22–23, and weekends) at a steady ~4.29–4.36 kW average, all week long (T31), and on Sat 2026-11-28 it was in RUN state 60/60 min for every hour with 0 good / 0 scrap output (T37) — running with zero production demand.",
+     "evidence_call_ids": [
+      "T4",
+      "T31",
+      "T37"
+     ]
+    },
+    {
+     "why": "Why is it running continuously with no production demand?",
+     "answer": "Because it is never switched off: COMP-1 has 0 total stop events (T30, T34) and 100% of its 1264.0 kWh sits in the RUN state with no IDLE/OFF at all (T38). It therefore has no off-hours schedule or demand-linked start/stop — it simply runs 24/7.",
+     "evidence_call_ids": [
+      "T30",
+      "T34",
+      "T38"
+     ]
+    },
+    {
+     "why": "Why does it keep cycling/run even when no machine is drawing air?",
+     "answer": "Because the compressed-air system is leaking, so the compressor is held in continuous operation to hold pressure. Maintenance 1's note on Sat 2026-11-28 10:00 says: 'all machines off, but the compressor was cycling on and off every few minutes. Heard a hissing sound near the air hose connection at the press line.' (T32/T35, untrusted text used only as evidence).",
+     "evidence_call_ids": [
+      "T32",
+      "T35"
+     ]
+    },
+    {
+     "why": "Why did this waste persist long enough to be captured in the week's data?",
+     "answer": "Because nothing in the process stops it: maintenance on COMP-1 was only a routine weekly check ('oil level OK, filters OK') (T33/T36), which neither addresses off-hours operation nor the air leak, so the always-on condition went uncorrected.",
+     "evidence_call_ids": [
+      "T33",
+      "T36"
+     ]
+    },
+    {
+     "why": "What is the controllable root cause the factory can act on?",
+     "answer": "Root cause is the absence of demand-based/scheduled shutdown for COMP-1 (it runs 24/7 with no OFF state) combined with a system air leak at the press line that keeps it cycling. Corrective actions: install off-hours scheduling or tie the compressor to real air demand so it stops when the hall is idle, and repair the leaking air-hose connection at the press line.",
+     "evidence_call_ids": [
+      "T38",
+      "T30",
+      "T35"
+     ]
+    }
+   ],
+   "root_cause": "The air compressor COMP-1 has no demand-based control or off-hours scheduling — it runs 24/7 (0 stops logged, 100% of its energy is in RUN state) — and because the plant air system has a leak at the air-hose connection on the press line, it is driven into continuous cycling even when no machine draws compressed air. Together these leave it on overnight and on weekends, wasting 351.5 kWh / 38.53 EUR per week. Action: (1) schedule COMP-1 off outside production hours (or tie its start to actual demand), and (2) repair the air-hose leak at the press line so it is not held in continuous operation.",
+   "confidence": "high"
+  }
+ }
+]

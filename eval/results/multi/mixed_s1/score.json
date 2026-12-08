@@ -1,0 +1,45 @@
+{
+ "scenario": "mixed_s1",
+ "planted": 3,
+ "reported": 3,
+ "detected": 3,
+ "recall": 1.0,
+ "precision": 1.0,
+ "false_alarms": 0,
+ "per_issue": {
+  "P1": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "partly",
+   "saving_eur_week": 38.53,
+   "saving_true_eur_week": 103.33,
+   "saving_within_15pct": false,
+   "found_by_analysts": true
+  },
+  "P3": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct",
+   "found_by_analysts": true
+  },
+  "P4": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct",
+   "saving_eur_week": 82.57,
+   "saving_true_eur_week": 82.63,
+   "saving_within_15pct": true,
+   "found_by_analysts": true
+  }
+ },
+ "figures": 13,
+ "figures_traceable_pct": 100.0,
+ "root_cause_keyword_acc": 1.0,
+ "root_cause_judge_correct": 0.667,
+ "saving_acc": 0.5,
+ "seconds": 172.2,
+ "llm_calls_total": 40,
+ "tokens_total": 159791,
+ "tool_calls_total": 59,
+ "review_rounds": 1
+}

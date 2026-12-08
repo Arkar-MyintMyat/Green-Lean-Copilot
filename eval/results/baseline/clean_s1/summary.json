@@ -1,0 +1,8 @@
+{
+ "analysis_id": "base-20261207-194813-19926d",
+ "seconds": 108.0,
+ "llm_calls_total": 9,
+ "tokens_total": 82466,
+ "tool_calls_total": 27,
+ "out_dir": "D:\\Downloads\\AI Engineering Final Project\\green-lean-copilot\\eval\\results\\baseline\\clean_s1"
+}

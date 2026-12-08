@@ -1,0 +1,70 @@
+{
+ "approved": [
+  {
+   "action_id": "A1",
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "action": "Introduce a standard-work first-article inspection step after any cutting-tool replacement on CNC-1: before resuming full-rate production, the operator measures the first part(s) against the drawing, confirms the new tool geometry/offsets, records a pass in the operator log, and only then restarts the cycle. Add a check to the machine's daily startup checklist: 'If a tool was changed this shift, is first-piece approval logged?' Also verify the offsets on the currently installed T3 tool immediately.",
+   "addresses_root_cause": "Root cause was that the new tool setting was never verified after the Wed 2026-11-25 13:00 tool change, so out-of-tolerance parts went straight into full-rate production. Requiring a measured, approved first part before restarting full speed removes that gap.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "Week scrap rate (current, to eliminate)",
+     "value": 9.02,
+     "unit": "%",
+     "call_id": "T10"
+    },
+    {
+     "label": "CNC-1 quality (current)",
+     "value": 91.0,
+     "unit": "%",
+     "call_id": "T5"
+    },
+    {
+     "label": "Benchmark quality target (CNC-2)",
+     "value": 99.3,
+     "unit": "%",
+     "call_id": "T6"
+    }
+   ],
+   "kpi_to_monitor": "CNC-1 scrap rate (%/week) — target back toward CNC-2's ~0.7% and quality >= 99%; also % of tool changes with a logged first-piece approval (should be 100%)",
+   "owner_role": "production supervisor (with CNC-1 operator)",
+   "manager_comment": "auto-approved"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "action": "Two-part kaizen: (1) Add a dedicated stop code DIE_JAM / MATERIAL_STICK to the available stop-reason list on PRESS-1 and brief operators to use it for die-clearing/jams, so these events are no longer logged as 'UNKNOWN'. (2) Resolve the sheet-sticking cause of batch B-17 (Supplier B, DC01): contact Supplier B about the sticking/coating issue before the next delivery and/or adjust the die surface or coating, then verify with a short run of the next incoming batch.",
+   "addresses_root_cause": "The UNKNOWN downtime was caused by die-sticking/jams from Supplier B's material that had no stop code, so 208 events defaulted to 'UNKNOWN' and availability fell to 87.2%. Adding a real code makes the loss visible and the material/die fix removes the jams at the source.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "UNKNOWN stop minutes per week",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T12"
+    },
+    {
+     "label": "UNKNOWN stop minutes per year",
+     "value": 21902.4,
+     "unit": "min",
+     "call_id": "T28"
+    },
+    {
+     "label": "PRESS-1 availability (current)",
+     "value": 87.2,
+     "unit": "%",
+     "call_id": "T7"
+    }
+   ],
+   "kpi_to_monitor": "PRESS-1 'UNKNOWN' stop minutes/week (target toward 0, replaced by DIE_JAM code) and PRESS-1 availability rate (%/week) recovering toward CNC-1's ~92.5%; jam count per shift from the new DIE_JAM code",
+   "owner_role": "maintenance (stop code setup) and production supervisor (Supplier B / die-surface fix)",
+   "manager_comment": "auto-approved"
+  }
+ ],
+ "rejected": [],
+ "yearly_totals": {
+  "min": 21902.4
+ }
+}

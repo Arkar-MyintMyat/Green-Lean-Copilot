@@ -1,0 +1,106 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "quality_loss",
+  "title": "Increasing scrap rate on CNC-1",
+  "observation": "Increasing scrap rate on CNC-1",
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 16.67,
+    "unit": "%",
+    "call_id": "T12"
+   },
+   {
+    "label": "Weekly scrap rate",
+    "value": 7.55,
+    "unit": "%",
+    "call_id": "T12"
+   }
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "High frequency of unknown stop events on PRESS-1",
+  "observation": "High frequency of unknown stop events on PRESS-1",
+  "figures": [
+   {
+    "label": "Total UNKNOWN stop minutes",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T13"
+   },
+   {
+    "label": "UNKNOWN stops count",
+    "value": 208.0,
+    "unit": "count",
+    "call_id": "T13"
+   }
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "energy_analyst",
+  "machine_id": "CNC-2",
+  "category": "energy_waste",
+  "title": "CNC-2 idling during off-hours",
+  "observation": "CNC-2 draws excess power (median 6.01 kW vs rated 0.5 kW) during off-hours, appearing in IDLE state. This happened on nights starting 23.11, 24.11, and 26.11.",
+  "figures": [
+   {
+    "label": "energy",
+    "value": 131.9,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "cost",
+    "value": 17.29,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F4",
+  "source": "energy_analyst",
+  "machine_id": "COMP-1",
+  "category": "energy_waste",
+  "title": "Air compressor running during off-hours",
+  "observation": "COMP-1 draws excess power (median 4.29 kW vs rated 0.3 kW) all through the off-hours period, appearing in RUN state. This happened every night/day from Sun 22.11 to Sun 29.11.",
+  "figures": [
+   {
+    "label": "energy",
+    "value": 351.4,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "cost",
+    "value": 38.55,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F5",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_cost",
+  "title": "Load shifting potential for OVEN-1",
+  "observation": "OVEN-1 batches are currently running at 08:00, but could be shifted to cheaper hours (e.g. 03:00, 22:00, 00:00, 04:00) on the same day to reduce costs.",
+  "figures": [
+   {
+    "label": "weekly saving",
+    "value": 82.24,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ]
+ }
+]

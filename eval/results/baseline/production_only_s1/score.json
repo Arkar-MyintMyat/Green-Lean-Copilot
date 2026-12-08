@@ -1,0 +1,29 @@
+{
+ "scenario": "production_only_s1",
+ "planted": 2,
+ "reported": 4,
+ "detected": 2,
+ "recall": 1.0,
+ "precision": 0.5,
+ "false_alarms": 2,
+ "per_issue": {
+  "P3": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct"
+  },
+  "P5": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct"
+  }
+ },
+ "figures": 6,
+ "figures_traceable_pct": 100.0,
+ "root_cause_keyword_acc": 1.0,
+ "root_cause_judge_correct": 1.0,
+ "seconds": 85.0,
+ "llm_calls_total": 8,
+ "tokens_total": 65210,
+ "tool_calls_total": 25
+}

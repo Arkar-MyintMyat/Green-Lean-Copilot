@@ -1,0 +1,41 @@
+{
+ "scenario": "full_s1",
+ "planted": 5,
+ "reported": 3,
+ "detected": 2,
+ "recall": 0.4,
+ "precision": 0.667,
+ "false_alarms": 1,
+ "per_issue": {
+  "P1": {
+   "detected": false,
+   "found_by_analysts": false
+  },
+  "P2": {
+   "detected": false,
+   "found_by_analysts": false
+  },
+  "P3": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "found_by_analysts": true
+  },
+  "P4": {
+   "detected": false,
+   "found_by_analysts": false
+  },
+  "P5": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "found_by_analysts": true
+  }
+ },
+ "figures": 12,
+ "figures_traceable_pct": 100.0,
+ "root_cause_keyword_acc": 1.0,
+ "seconds": 209.4,
+ "llm_calls_total": 50,
+ "tokens_total": 253931,
+ "tool_calls_total": 64,
+ "review_rounds": 2
+}

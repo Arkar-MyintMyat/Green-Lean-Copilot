@@ -1,0 +1,48 @@
+{
+ "scenario": "energy_only_s1",
+ "planted": 3,
+ "reported": 4,
+ "detected": 3,
+ "recall": 1.0,
+ "precision": 0.75,
+ "false_alarms": 1,
+ "per_issue": {
+  "P1": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "partly",
+   "saving_eur_week": 38.62,
+   "saving_true_eur_week": 103.33,
+   "saving_within_15pct": false,
+   "found_by_analysts": true
+  },
+  "P2": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct",
+   "saving_eur_week": 17.37,
+   "saving_true_eur_week": 17.31,
+   "saving_within_15pct": true,
+   "found_by_analysts": true
+  },
+  "P4": {
+   "detected": true,
+   "root_cause_keyword": true,
+   "root_cause_judge": "correct",
+   "saving_eur_week": 83.27,
+   "saving_true_eur_week": 82.63,
+   "saving_within_15pct": true,
+   "found_by_analysts": true
+  }
+ },
+ "figures": 21,
+ "figures_traceable_pct": 100.0,
+ "root_cause_keyword_acc": 1.0,
+ "root_cause_judge_correct": 0.667,
+ "saving_acc": 0.667,
+ "seconds": 277.9,
+ "llm_calls_total": 54,
+ "tokens_total": 268734,
+ "tool_calls_total": 83,
+ "review_rounds": 2
+}

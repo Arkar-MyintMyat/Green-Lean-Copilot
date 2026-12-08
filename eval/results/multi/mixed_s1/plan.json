@@ -1,0 +1,83 @@
+{
+ "actions": [
+  {
+   "action_id": "A1",
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "action": "Two-part kaizen to stop the recurring material jams and make the loss visible: (1) open a supplier non-conformance report on DC01 sheet delivery batch B-17 (Supplier B) and request corrective surface/coil treatment, and in the meantime adjust the die/surface treatment (e.g. anti-stick lubricant or die cleaning routine) so sheets stop sticking to the die and jamming the press; (2) add a MATERIAL-JAM stop-reason code to the MES and add it to the operator standard work so that every time an operator clears a sheet jam by hand they log the code before restarting — this removes the UNKNOWN default and exposes the true loss for tracking.",
+   "addresses_root_cause": "Directly targets the root cause: the jamming caused by the Supplier B material that sticks to the die, and the missing stop-reason code that currently masks these stops as UNKNOWN.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "recovered weekly UNKNOWN stop minutes",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T7"
+    },
+    {
+     "label": "recovered annual UNKNOWN stop minutes",
+     "value": 21902.4,
+     "unit": "min",
+     "call_id": "T42"
+    }
+   ],
+   "kpi_to_monitor": "Weekly UNKNOWN stop minutes on PRESS-1 (target: return to baseline <10 min/week) and share of stops logged with a MATERIAL-JAM code",
+   "owner_role": "Production supervisor (with procurement for the supplier report and quality for die-surface change)"
+  },
+  {
+   "action_id": "A2",
+   "finding_id": "F2",
+   "machine_id": "COMP-1",
+   "action": "Two-part fix for the always-on compressor: (1) install off-hours demand-based control so COMP-1 automatically switches off when no machine is drawing compressed air (night 0-5 and 22-23, and weekends), or at minimum add a scheduled off-hours shutoff to its control; (2) repair the leaking air-hose connection at the press line so the compressor is not held in continuous cycling to hold pressure. Add both checks to the maintenance routine so the always-on condition and leak do not recur.",
+   "addresses_root_cause": "Directly targets the root cause: the absence of demand-based / scheduled shutdown for COMP-1 combined with the air-system leak at the press line that keeps it cycling 24/7.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "excess off-hours cost per week",
+     "value": 38.53,
+     "unit": "EUR",
+     "call_id": "T40"
+    },
+    {
+     "label": "excess off-hours cost per year",
+     "value": 2003.56,
+     "unit": "EUR",
+     "call_id": "T40"
+    },
+    {
+     "label": "excess off-hours energy per year",
+     "value": 18278.0,
+     "unit": "kWh",
+     "call_id": "T40"
+    }
+   ],
+   "kpi_to_monitor": "COMP-1 energy consumed during off-hours (kWh/week, target ~0) and compressor cycling frequency with the hall idle",
+   "owner_role": "Maintenance"
+  },
+  {
+   "action_id": "A3",
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "action": "Introduce a tariff-aware batch schedule for OVEN-1 so the ~2-hour curing cycle no longer always starts at 08:00 premium hours. Create a batch log / scheduling rule that assigns the daily curing cycle to the cheapest same-length off-peak window of the day (e.g. 00:00-07:00 where the tariff is 0.14-0.19 EUR/h), breaking the 'loaded as usual after the morning meeting' convention. Start by instructing the shift to load the batch in the off-peak window and record it in the batch log.",
+   "addresses_root_cause": "Directly targets the root cause: the oven batch start is rigidly tied to the morning meeting/first-shift handover and no scheduling process considers the electricity tariff, so the full load lands in premium hours.",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "weekly cost saving from load shifting",
+     "value": 82.57,
+     "unit": "EUR",
+     "call_id": "T41"
+    },
+    {
+     "label": "annual cost saving from load shifting",
+     "value": 4293.64,
+     "unit": "EUR",
+     "call_id": "T41"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 start time vs tariff (share of batches started in off-peak hours) and weekly oven energy cost in EUR",
+   "owner_role": "Production supervisor"
+  }
+ ],
+ "summary": "Three improvement actions address the root causes behind the prioritised losses. The biggest availability loss on PRESS-1 (421.2 min/week of UNKNOWN stops) comes from Supplier B's new steel sheets sticking to the die and from operators clearing jams without logging a stop code, so the fix is a supplier/die-surface remedy plus a mandatory MATERIAL-JAM stop code. COMP-1 is wasting 38.53 EUR/week by running 24/7 with an air leak, so it needs a demand-linked off-hours shutoff and a hose repair. OVEN-1's curing batches always start at the 08:00 premium tariff, so a tariff-aware batch schedule recovers 82.57 EUR/week."
+}

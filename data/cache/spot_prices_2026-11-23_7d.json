@@ -1,0 +1,681 @@
+{
+ "meta": {
+  "source": "https://api.porssisahko.net (Nord Pool day-ahead, FI area, c/kWh incl. VAT)",
+  "resolution": "1h (price of the first 15-min slot of each hour)",
+  "fetched": "2026-12-07T17:20:29+00:00"
+ },
+ "prices": [
+  {
+   "start": "2026-11-22T22:00:00Z",
+   "price_c_per_kwh": 1.004
+  },
+  {
+   "start": "2026-11-22T23:00:00Z",
+   "price_c_per_kwh": 0.502
+  },
+  {
+   "start": "2026-11-23T00:00:00Z",
+   "price_c_per_kwh": 0.507
+  },
+  {
+   "start": "2026-11-23T01:00:00Z",
+   "price_c_per_kwh": 0.487
+  },
+  {
+   "start": "2026-11-23T02:00:00Z",
+   "price_c_per_kwh": 0.438
+  },
+  {
+   "start": "2026-11-23T03:00:00Z",
+   "price_c_per_kwh": 0.535
+  },
+  {
+   "start": "2026-11-23T04:00:00Z",
+   "price_c_per_kwh": 0.636
+  },
+  {
+   "start": "2026-11-23T05:00:00Z",
+   "price_c_per_kwh": 1.017
+  },
+  {
+   "start": "2026-11-23T06:00:00Z",
+   "price_c_per_kwh": 1.255
+  },
+  {
+   "start": "2026-11-23T07:00:00Z",
+   "price_c_per_kwh": 1.481
+  },
+  {
+   "start": "2026-11-23T08:00:00Z",
+   "price_c_per_kwh": 1.585
+  },
+  {
+   "start": "2026-11-23T09:00:00Z",
+   "price_c_per_kwh": 1.439
+  },
+  {
+   "start": "2026-11-23T10:00:00Z",
+   "price_c_per_kwh": 2.032
+  },
+  {
+   "start": "2026-11-23T11:00:00Z",
+   "price_c_per_kwh": 2.351
+  },
+  {
+   "start": "2026-11-23T12:00:00Z",
+   "price_c_per_kwh": 2.446
+  },
+  {
+   "start": "2026-11-23T13:00:00Z",
+   "price_c_per_kwh": 2.652
+  },
+  {
+   "start": "2026-11-23T14:00:00Z",
+   "price_c_per_kwh": 1.882
+  },
+  {
+   "start": "2026-11-23T15:00:00Z",
+   "price_c_per_kwh": 2.339
+  },
+  {
+   "start": "2026-11-23T16:00:00Z",
+   "price_c_per_kwh": 2.297
+  },
+  {
+   "start": "2026-11-23T17:00:00Z",
+   "price_c_per_kwh": 2.169
+  },
+  {
+   "start": "2026-11-23T18:00:00Z",
+   "price_c_per_kwh": 2.332
+  },
+  {
+   "start": "2026-11-23T19:00:00Z",
+   "price_c_per_kwh": 2.441
+  },
+  {
+   "start": "2026-11-23T20:00:00Z",
+   "price_c_per_kwh": 1.928
+  },
+  {
+   "start": "2026-11-23T21:00:00Z",
+   "price_c_per_kwh": 2.441
+  },
+  {
+   "start": "2026-11-23T22:00:00Z",
+   "price_c_per_kwh": 2.141
+  },
+  {
+   "start": "2026-11-23T23:00:00Z",
+   "price_c_per_kwh": 1.778
+  },
+  {
+   "start": "2026-11-24T00:00:00Z",
+   "price_c_per_kwh": 1.69
+  },
+  {
+   "start": "2026-11-24T01:00:00Z",
+   "price_c_per_kwh": 1.505
+  },
+  {
+   "start": "2026-11-24T02:00:00Z",
+   "price_c_per_kwh": 1.585
+  },
+  {
+   "start": "2026-11-24T03:00:00Z",
+   "price_c_per_kwh": 1.637
+  },
+  {
+   "start": "2026-11-24T04:00:00Z",
+   "price_c_per_kwh": 3.09
+  },
+  {
+   "start": "2026-11-24T05:00:00Z",
+   "price_c_per_kwh": 3.136
+  },
+  {
+   "start": "2026-11-24T06:00:00Z",
+   "price_c_per_kwh": 4.393
+  },
+  {
+   "start": "2026-11-24T07:00:00Z",
+   "price_c_per_kwh": 12.806
+  },
+  {
+   "start": "2026-11-24T08:00:00Z",
+   "price_c_per_kwh": 15.258
+  },
+  {
+   "start": "2026-11-24T09:00:00Z",
+   "price_c_per_kwh": 12.625
+  },
+  {
+   "start": "2026-11-24T10:00:00Z",
+   "price_c_per_kwh": 12.236
+  },
+  {
+   "start": "2026-11-24T11:00:00Z",
+   "price_c_per_kwh": 18.461
+  },
+  {
+   "start": "2026-11-24T12:00:00Z",
+   "price_c_per_kwh": 15.057
+  },
+  {
+   "start": "2026-11-24T13:00:00Z",
+   "price_c_per_kwh": 14.562
+  },
+  {
+   "start": "2026-11-24T14:00:00Z",
+   "price_c_per_kwh": 14.784
+  },
+  {
+   "start": "2026-11-24T15:00:00Z",
+   "price_c_per_kwh": 19.33
+  },
+  {
+   "start": "2026-11-24T16:00:00Z",
+   "price_c_per_kwh": 15.754
+  },
+  {
+   "start": "2026-11-24T17:00:00Z",
+   "price_c_per_kwh": 12.925
+  },
+  {
+   "start": "2026-11-24T18:00:00Z",
+   "price_c_per_kwh": 15.054
+  },
+  {
+   "start": "2026-11-24T19:00:00Z",
+   "price_c_per_kwh": 15.591
+  },
+  {
+   "start": "2026-11-24T20:00:00Z",
+   "price_c_per_kwh": 12.925
+  },
+  {
+   "start": "2026-11-24T21:00:00Z",
+   "price_c_per_kwh": 18.825
+  },
+  {
+   "start": "2026-11-24T22:00:00Z",
+   "price_c_per_kwh": 13.843
+  },
+  {
+   "start": "2026-11-24T23:00:00Z",
+   "price_c_per_kwh": 14.257
+  },
+  {
+   "start": "2026-11-25T00:00:00Z",
+   "price_c_per_kwh": 18.825
+  },
+  {
+   "start": "2026-11-25T01:00:00Z",
+   "price_c_per_kwh": 17.761
+  },
+  {
+   "start": "2026-11-25T02:00:00Z",
+   "price_c_per_kwh": 17.487
+  },
+  {
+   "start": "2026-11-25T03:00:00Z",
+   "price_c_per_kwh": 15.744
+  },
+  {
+   "start": "2026-11-25T04:00:00Z",
+   "price_c_per_kwh": 15.257
+  },
+  {
+   "start": "2026-11-25T05:00:00Z",
+   "price_c_per_kwh": 24.022
+  },
+  {
+   "start": "2026-11-25T06:00:00Z",
+   "price_c_per_kwh": 24.16
+  },
+  {
+   "start": "2026-11-25T07:00:00Z",
+   "price_c_per_kwh": 24.56
+  },
+  {
+   "start": "2026-11-25T08:00:00Z",
+   "price_c_per_kwh": 21.422
+  },
+  {
+   "start": "2026-11-25T09:00:00Z",
+   "price_c_per_kwh": 18.825
+  },
+  {
+   "start": "2026-11-25T10:00:00Z",
+   "price_c_per_kwh": 23.137
+  },
+  {
+   "start": "2026-11-25T11:00:00Z",
+   "price_c_per_kwh": 23.534
+  },
+  {
+   "start": "2026-11-25T12:00:00Z",
+   "price_c_per_kwh": 20.271
+  },
+  {
+   "start": "2026-11-25T13:00:00Z",
+   "price_c_per_kwh": 22.667
+  },
+  {
+   "start": "2026-11-25T14:00:00Z",
+   "price_c_per_kwh": 22.028
+  },
+  {
+   "start": "2026-11-25T15:00:00Z",
+   "price_c_per_kwh": 17.895
+  },
+  {
+   "start": "2026-11-25T16:00:00Z",
+   "price_c_per_kwh": 15.667
+  },
+  {
+   "start": "2026-11-25T17:00:00Z",
+   "price_c_per_kwh": 15.534
+  },
+  {
+   "start": "2026-11-25T18:00:00Z",
+   "price_c_per_kwh": 12.18
+  },
+  {
+   "start": "2026-11-25T19:00:00Z",
+   "price_c_per_kwh": 13.393
+  },
+  {
+   "start": "2026-11-25T20:00:00Z",
+   "price_c_per_kwh": 10.976
+  },
+  {
+   "start": "2026-11-25T21:00:00Z",
+   "price_c_per_kwh": 11.62
+  },
+  {
+   "start": "2026-11-25T22:00:00Z",
+   "price_c_per_kwh": 9.305
+  },
+  {
+   "start": "2026-11-25T23:00:00Z",
+   "price_c_per_kwh": 11.429
+  },
+  {
+   "start": "2026-11-26T00:00:00Z",
+   "price_c_per_kwh": 18.229
+  },
+  {
+   "start": "2026-11-26T01:00:00Z",
+   "price_c_per_kwh": 18.233
+  },
+  {
+   "start": "2026-11-26T02:00:00Z",
+   "price_c_per_kwh": 18.824
+  },
+  {
+   "start": "2026-11-26T03:00:00Z",
+   "price_c_per_kwh": 15.05
+  },
+  {
+   "start": "2026-11-26T04:00:00Z",
+   "price_c_per_kwh": 20.386
+  },
+  {
+   "start": "2026-11-26T05:00:00Z",
+   "price_c_per_kwh": 24.659
+  },
+  {
+   "start": "2026-11-26T06:00:00Z",
+   "price_c_per_kwh": 34.77
+  },
+  {
+   "start": "2026-11-26T07:00:00Z",
+   "price_c_per_kwh": 40.161
+  },
+  {
+   "start": "2026-11-26T08:00:00Z",
+   "price_c_per_kwh": 42.723
+  },
+  {
+   "start": "2026-11-26T09:00:00Z",
+   "price_c_per_kwh": 42.929
+  },
+  {
+   "start": "2026-11-26T10:00:00Z",
+   "price_c_per_kwh": 42.025
+  },
+  {
+   "start": "2026-11-26T11:00:00Z",
+   "price_c_per_kwh": 40.58
+  },
+  {
+   "start": "2026-11-26T12:00:00Z",
+   "price_c_per_kwh": 40.913
+  },
+  {
+   "start": "2026-11-26T13:00:00Z",
+   "price_c_per_kwh": 41.042
+  },
+  {
+   "start": "2026-11-26T14:00:00Z",
+   "price_c_per_kwh": 39.437
+  },
+  {
+   "start": "2026-11-26T15:00:00Z",
+   "price_c_per_kwh": 38.709
+  },
+  {
+   "start": "2026-11-26T16:00:00Z",
+   "price_c_per_kwh": 43.172
+  },
+  {
+   "start": "2026-11-26T17:00:00Z",
+   "price_c_per_kwh": 43.172
+  },
+  {
+   "start": "2026-11-26T18:00:00Z",
+   "price_c_per_kwh": 40.432
+  },
+  {
+   "start": "2026-11-26T19:00:00Z",
+   "price_c_per_kwh": 34.209
+  },
+  {
+   "start": "2026-11-26T20:00:00Z",
+   "price_c_per_kwh": 34.753
+  },
+  {
+   "start": "2026-11-26T21:00:00Z",
+   "price_c_per_kwh": 31.375
+  },
+  {
+   "start": "2026-11-26T22:00:00Z",
+   "price_c_per_kwh": 26.132
+  },
+  {
+   "start": "2026-11-26T23:00:00Z",
+   "price_c_per_kwh": 17.714
+  },
+  {
+   "start": "2026-11-27T00:00:00Z",
+   "price_c_per_kwh": 15.262
+  },
+  {
+   "start": "2026-11-27T01:00:00Z",
+   "price_c_per_kwh": 15.488
+  },
+  {
+   "start": "2026-11-27T02:00:00Z",
+   "price_c_per_kwh": 14.554
+  },
+  {
+   "start": "2026-11-27T03:00:00Z",
+   "price_c_per_kwh": 15.017
+  },
+  {
+   "start": "2026-11-27T04:00:00Z",
+   "price_c_per_kwh": 17.186
+  },
+  {
+   "start": "2026-11-27T05:00:00Z",
+   "price_c_per_kwh": 21.946
+  },
+  {
+   "start": "2026-11-27T06:00:00Z",
+   "price_c_per_kwh": 34.464
+  },
+  {
+   "start": "2026-11-27T07:00:00Z",
+   "price_c_per_kwh": 36.585
+  },
+  {
+   "start": "2026-11-27T08:00:00Z",
+   "price_c_per_kwh": 31.375
+  },
+  {
+   "start": "2026-11-27T09:00:00Z",
+   "price_c_per_kwh": 31.375
+  },
+  {
+   "start": "2026-11-27T10:00:00Z",
+   "price_c_per_kwh": 31.375
+  },
+  {
+   "start": "2026-11-27T11:00:00Z",
+   "price_c_per_kwh": 31.099
+  },
+  {
+   "start": "2026-11-27T12:00:00Z",
+   "price_c_per_kwh": 31.099
+  },
+  {
+   "start": "2026-11-27T13:00:00Z",
+   "price_c_per_kwh": 27.409
+  },
+  {
+   "start": "2026-11-27T14:00:00Z",
+   "price_c_per_kwh": 22.951
+  },
+  {
+   "start": "2026-11-27T15:00:00Z",
+   "price_c_per_kwh": 31.098
+  },
+  {
+   "start": "2026-11-27T16:00:00Z",
+   "price_c_per_kwh": 29.303
+  },
+  {
+   "start": "2026-11-27T17:00:00Z",
+   "price_c_per_kwh": 31.375
+  },
+  {
+   "start": "2026-11-27T18:00:00Z",
+   "price_c_per_kwh": 28.112
+  },
+  {
+   "start": "2026-11-27T19:00:00Z",
+   "price_c_per_kwh": 22.864
+  },
+  {
+   "start": "2026-11-27T20:00:00Z",
+   "price_c_per_kwh": 19.854
+  },
+  {
+   "start": "2026-11-27T21:00:00Z",
+   "price_c_per_kwh": 25.603
+  },
+  {
+   "start": "2026-11-27T22:00:00Z",
+   "price_c_per_kwh": 18.824
+  },
+  {
+   "start": "2026-11-27T23:00:00Z",
+   "price_c_per_kwh": 18.807
+  },
+  {
+   "start": "2026-11-28T00:00:00Z",
+   "price_c_per_kwh": 18.824
+  },
+  {
+   "start": "2026-11-28T01:00:00Z",
+   "price_c_per_kwh": 15.679
+  },
+  {
+   "start": "2026-11-28T02:00:00Z",
+   "price_c_per_kwh": 15.642
+  },
+  {
+   "start": "2026-11-28T03:00:00Z",
+   "price_c_per_kwh": 15.3
+  },
+  {
+   "start": "2026-11-28T04:00:00Z",
+   "price_c_per_kwh": 13.702
+  },
+  {
+   "start": "2026-11-28T05:00:00Z",
+   "price_c_per_kwh": 12.424
+  },
+  {
+   "start": "2026-11-28T06:00:00Z",
+   "price_c_per_kwh": 11.926
+  },
+  {
+   "start": "2026-11-28T07:00:00Z",
+   "price_c_per_kwh": 8.659
+  },
+  {
+   "start": "2026-11-28T08:00:00Z",
+   "price_c_per_kwh": 9.397
+  },
+  {
+   "start": "2026-11-28T09:00:00Z",
+   "price_c_per_kwh": 12.2
+  },
+  {
+   "start": "2026-11-28T10:00:00Z",
+   "price_c_per_kwh": 12.568
+  },
+  {
+   "start": "2026-11-28T11:00:00Z",
+   "price_c_per_kwh": 9.473
+  },
+  {
+   "start": "2026-11-28T12:00:00Z",
+   "price_c_per_kwh": 9.356
+  },
+  {
+   "start": "2026-11-28T13:00:00Z",
+   "price_c_per_kwh": 9.444
+  },
+  {
+   "start": "2026-11-28T14:00:00Z",
+   "price_c_per_kwh": 9.936
+  },
+  {
+   "start": "2026-11-28T15:00:00Z",
+   "price_c_per_kwh": 12.555
+  },
+  {
+   "start": "2026-11-28T16:00:00Z",
+   "price_c_per_kwh": 11.333
+  },
+  {
+   "start": "2026-11-28T17:00:00Z",
+   "price_c_per_kwh": 17.214
+  },
+  {
+   "start": "2026-11-28T18:00:00Z",
+   "price_c_per_kwh": 16.227
+  },
+  {
+   "start": "2026-11-28T19:00:00Z",
+   "price_c_per_kwh": 15.705
+  },
+  {
+   "start": "2026-11-28T20:00:00Z",
+   "price_c_per_kwh": 10.932
+  },
+  {
+   "start": "2026-11-28T21:00:00Z",
+   "price_c_per_kwh": 12.23
+  },
+  {
+   "start": "2026-11-28T22:00:00Z",
+   "price_c_per_kwh": 10.979
+  },
+  {
+   "start": "2026-11-28T23:00:00Z",
+   "price_c_per_kwh": 6.274
+  },
+  {
+   "start": "2026-11-29T00:00:00Z",
+   "price_c_per_kwh": 6.645
+  },
+  {
+   "start": "2026-11-29T01:00:00Z",
+   "price_c_per_kwh": 6.274
+  },
+  {
+   "start": "2026-11-29T02:00:00Z",
+   "price_c_per_kwh": 6.274
+  },
+  {
+   "start": "2026-11-29T03:00:00Z",
+   "price_c_per_kwh": 6.023
+  },
+  {
+   "start": "2026-11-29T04:00:00Z",
+   "price_c_per_kwh": 5.7
+  },
+  {
+   "start": "2026-11-29T05:00:00Z",
+   "price_c_per_kwh": 6.275
+  },
+  {
+   "start": "2026-11-29T06:00:00Z",
+   "price_c_per_kwh": 6.275
+  },
+  {
+   "start": "2026-11-29T07:00:00Z",
+   "price_c_per_kwh": 6.224
+  },
+  {
+   "start": "2026-11-29T08:00:00Z",
+   "price_c_per_kwh": 6.275
+  },
+  {
+   "start": "2026-11-29T09:00:00Z",
+   "price_c_per_kwh": 6.815
+  },
+  {
+   "start": "2026-11-29T10:00:00Z",
+   "price_c_per_kwh": 6.958
+  },
+  {
+   "start": "2026-11-29T11:00:00Z",
+   "price_c_per_kwh": 7.628
+  },
+  {
+   "start": "2026-11-29T12:00:00Z",
+   "price_c_per_kwh": 8.007
+  },
+  {
+   "start": "2026-11-29T13:00:00Z",
+   "price_c_per_kwh": 8.628
+  },
+  {
+   "start": "2026-11-29T14:00:00Z",
+   "price_c_per_kwh": 7.529
+  },
+  {
+   "start": "2026-11-29T15:00:00Z",
+   "price_c_per_kwh": 9.576
+  },
+  {
+   "start": "2026-11-29T16:00:00Z",
+   "price_c_per_kwh": 8.334
+  },
+  {
+   "start": "2026-11-29T17:00:00Z",
+   "price_c_per_kwh": 6.929
+  },
+  {
+   "start": "2026-11-29T18:00:00Z",
+   "price_c_per_kwh": 7.1
+  },
+  {
+   "start": "2026-11-29T19:00:00Z",
+   "price_c_per_kwh": 6.274
+  },
+  {
+   "start": "2026-11-29T20:00:00Z",
+   "price_c_per_kwh": 5.497
+  },
+  {
+   "start": "2026-11-29T21:00:00Z",
+   "price_c_per_kwh": 6.274
+  }
+ ]
+}

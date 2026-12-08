@@ -1,0 +1,118 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "performance_loss",
+  "title": "Mid-week performance drop on CNC-1",
+  "observation": "CNC-1 experienced a significant drop in performance on Wednesday and Thursday compared to the rest of the week.",
+  "figures": [
+   {
+    "label": "Wednesday performance",
+    "value": 88.6,
+    "unit": "%",
+    "call_id": "T9"
+   },
+   {
+    "label": "Thursday performance",
+    "value": 89.5,
+    "unit": "%",
+    "call_id": "T9"
+   },
+   {
+    "label": "Weekly performance",
+    "value": 94.5,
+    "unit": "%",
+    "call_id": "T5"
+   }
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "production_analyst",
+  "machine_id": "CNC-2",
+  "category": "quality_loss",
+  "title": "High scrap rate on CNC-2",
+  "observation": "CNC-2 has a notably higher scrap rate than CNC-1, specifically showing a spike towards the end of the week.",
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 2.42,
+    "unit": "%",
+    "call_id": "T12"
+   },
+   {
+    "label": "CNC-1 weekly scrap rate",
+    "value": 0.83,
+    "unit": "%",
+    "call_id": "T14"
+   },
+   {
+    "label": "CNC-2 weekly scrap rate",
+    "value": 1.74,
+    "unit": "%",
+    "call_id": "T12"
+   }
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "energy_analyst",
+  "machine_id": "CNC-2",
+  "category": "energy_waste",
+  "title": "Excess idle power on CNC-2 during off-hours",
+  "observation": "CNC-2 is drawing excess power in IDLE state during off-hours. This occurred on nights/days starting Mon 23.11, Tue 24.11, and Thu 26.11.",
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 132.2,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 17.37,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F4",
+  "source": "energy_analyst",
+  "machine_id": "COMP-1",
+  "category": "energy_waste",
+  "title": "Continuous operation of air compressor during off-hours",
+  "observation": "COMP-1 is running continuously during all off-hours (100% of the week), drawing excess power.",
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 352.3,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 38.62,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ]
+ },
+ {
+  "finding_id": "F5",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_cost",
+  "title": "Avoidable energy cost: Batch process timing",
+  "observation": "OVEN-1 batches are being run during expensive production hours. Shifting these batches to cheaper times on the same day could save money.",
+  "figures": [
+   {
+    "label": "weekly savings",
+    "value": 82.19,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ]
+ }
+]

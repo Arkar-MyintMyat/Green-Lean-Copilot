@@ -1,0 +1,34 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "Frequent unknown stops on PRESS-1",
+   "why_it_matters": "Total weekly UNKNOWN stop minutes of 421.2 min (T7) represent a significant and unexplained loss of production time. Availability on Wednesday alone was 79.9% (T10), and UNKNOWN stops accounted for 149.3 min (T11) that day. The high volume of unclassified stops indicates a systematic availability issue that requires root cause analysis to restore production capacity.",
+   "question_for_investigation": "What are the root causes of the 421.2 min of unclassified (UNKNOWN) stops on PRESS-1 during the week, and why are they not being captured under specific failure codes?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Load shifting potential for curing oven batches",
+   "why_it_matters": "Shifting flexible curing oven batches to cheaper hours yields a verified weekly saving of 82.57 EUR (T8). This is a pure cost-avoidance opportunity with no impact on production output or quality, representing a high-value, moderate-effort improvement.",
+   "question_for_investigation": "What are the operational and technical constraints preventing the shifting of flexible curing oven batches to off-peak electricity tariff hours, and how can the scheduling system be adjusted to capture the 82.57 EUR weekly saving?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F2",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Excess load on air compressor during off-hours",
+   "why_it_matters": "The air compressor is drawing power during all off-hours (nights and weekends), resulting in an excess energy usage of 351.5 kWh and an excess cost of 38.53 EUR (T4). This is a clear case of energy waste due to a machine being left running when not required. It qualifies as a 'quick win' because the fix (stopping the machine or scheduling it off) is low-effort and the savings are immediate, even though the absolute monetary impact is smaller than other issues.",
+   "question_for_investigation": "Why is COMP-1 running during off-hours when there is no production demand, and what control or scheduling mechanism can be implemented to automatically stop it and recover the 38.53 EUR weekly excess cost?"
+  }
+ ],
+ "not_prioritised": [
+  "No findings were excluded for being normal operations (planned maintenance/changeovers) or for having weak evidence, as all three findings (F1, F2, F3) presented verified figures from tool results and described actionable inefficiencies. F1 was prioritised for production loss, F3 for cost saving, and F2 as a quick win."
+ ]
+}

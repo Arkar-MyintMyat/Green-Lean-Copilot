@@ -1,0 +1,41 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F1",
+   "machine_id": "PRESS-1",
+   "category": "performance_loss",
+   "title": "Low performance on Hydraulic Press",
+   "why_it_matters": "PRESS-1 is running at 92.2% performance (T7) while comparable machines CNC-1 and CNC-2 are at 100.0% (T5) and 99.5% (T6). This is a clear, persistent performance gap on a high-throughput machine, representing the largest verified production loss in the dataset. The evidence is strong and directly comparable.",
+   "question_for_investigation": "What specific mechanical, hydraulic, or process constraint is limiting PRESS-1 to 92.2% performance, and why are the CNC machines not affected?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F2",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "High downtime on Thursday",
+   "why_it_matters": "PRESS-1 recorded 188.3 minutes of stop time (T11), driving Thursday's OEE down to 85.1% (T9). This is a significant single-day availability loss on the same machine already suffering from performance issues, compounding the total weekly impact.",
+   "question_for_investigation": "What caused the 188.3 minutes of downtime on Thursday, and is this a recurring failure mode or a one-off event?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F4",
+   "machine_id": "OVEN-1",
+   "category": "energy_waste",
+   "title": "High off-hours energy consumption",
+   "why_it_matters": "OVEN-1 consumes 618.7 kWh (51.44 EUR) during off-hours (T3). This is a significant, verified energy waste figure that represents a clear cost leakage outside of production hours, potentially due to idle state or inefficient batch scheduling.",
+   "question_for_investigation": "What specific processes or states are causing OVEN-1 to consume 618.7 kWh during off-hours, and can these be shifted to peak production windows or reduced?"
+  },
+  {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Avoidable energy cost from batch timing",
+   "why_it_matters": "Shifting a batch from 00:00 to 21:00 on Wed 2026-11-25 would save 2.23 EUR (T8). While the weekly saving is small, this is a low-effort, immediate scheduling fix (a 'quick win') that requires no capital investment, only a change in operational timing.",
+   "question_for_investigation": "What are the constraints preventing the OVEN-1 batch from being scheduled in the 21:00 window instead of 00:00, and how can the schedule be adjusted to capture this saving?"
+  }
+ ],
+ "not_prioritised": []
+}

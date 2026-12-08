@@ -1,0 +1,98 @@
+{
+ "issues": [
+  {
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Oven batch runs during expensive night window instead of off-peak",
+   "root_cause": "Why: Wed 2026-11-25 batch started 00:00, landing in a high-price period. Why: Batch was scheduled from an old standard rather than the day's actual price curve. Why: Scheduling is done manually once a week without checking day-ahead prices. Why: No procedure ties oven scheduling to the Nord Pool day-ahead price curve.",
+   "action": "Re-schedule OVEN-1 batches each evening to the cheapest same-day window using the day-ahead price curve (parts are only needed before the morning shift, so this is feasible). For this week, only Wed moves 00:00 -> 22:00.",
+   "savings": [
+    {
+     "label": "weekly cost saving from re-timing oven batches",
+     "value": 3.29,
+     "unit": "EUR",
+     "call_id": "T8"
+    },
+    {
+     "label": "yearly cost saving (weekly x 52)",
+     "value": 171.08,
+     "unit": "EUR",
+     "call_id": "T8"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-1",
+   "category": "availability_loss",
+   "title": "Changeovers dominate CNC-1 downtime (236.8 min over 10 events)",
+   "root_cause": "Why: 10 changeovers took 236.8 min (~24 min avg each). Why: Tooling/fixture setup is done sequentially and parts are staged late. Why: No SMED / staged-parts routine in place. Why: Changeover is not a measured KPI at shift start.",
+   "action": "Adopt SMED: stage tooling and fixtures before the changeover, parallelise internal/external work, and target <=10 min average changeover; track changeover time per job as a KPI.",
+   "savings": [
+    {
+     "label": "weekly changeover minutes on CNC-1",
+     "value": 236.8,
+     "unit": "min",
+     "call_id": "T3"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-2",
+   "category": "availability_loss",
+   "title": "Changeovers dominate CNC-2 downtime (211.9 min over 10 events) with a Monday fixture miss",
+   "root_cause": "Why: 10 changeovers took 211.9 min. Why: Operator note Mon 2026-11-23 13:00: changeover to bracket order took longer than usual due to a missing fixture. Why: Fixtures are not checked/staged before the changeover begins. Why: No pre-changeover checklist exists.",
+   "action": "Add a pre-changeover checklist (fixtures, tooling, program, material) signed off by the operator before starting the changeover; combine with the same SMED routine as CNC-1.",
+   "savings": [
+    {
+     "label": "weekly changeover minutes on CNC-2",
+     "value": 211.9,
+     "unit": "min",
+     "call_id": "T4"
+    }
+   ]
+  },
+  {
+   "machine_id": "PRESS-1",
+   "category": "performance_loss",
+   "title": "Sustained performance loss on PRESS-1 (92.2% performance, all 5 days)",
+   "root_cause": "Why: OEE performance is 92.2% for the whole week (88.5% Mon, 91.7% Wed, 92.2% Fri). Why: UNKNOWN stops cluster at shift start (8.8+8.5 min in 06-07h; 22 UNKNOWN events = 45.7 min). Why: Press is not reaching its 2.0 u/min ideal rate at the start of each shift and during small unplanned events. Why: No ramp-up / warm-up procedure for the hydraulic press and no defined reason code for short stoppages.",
+   "action": "Introduce a standard hydraulic warm-up and pressure check at shift start, and add granular stop reason codes (e.g. 'dip/pressure check', 'minor fault') so the 22 UNKNOWN stops can be classified and attacked.",
+   "savings": [
+    {
+     "label": "weekly UNKNOWN stop minutes on PRESS-1",
+     "value": 45.7,
+     "unit": "min",
+     "call_id": "T14"
+    },
+    {
+     "label": "weekly changeover minutes on PRESS-1",
+     "value": 238.9,
+     "unit": "min",
+     "call_id": "T14"
+    },
+    {
+     "label": "weekly performance loss (100 - 92.2)",
+     "value": 7.8,
+     "unit": "%",
+     "call_id": "T5"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "CNC-1 scrap spike tied to the worn-tool replacement on Wed",
+   "root_cause": "Why: CNC-1 scrap 3.12% Mon and 1.80% Wed; Wed 15 scrap + Mon 5 = 10 of 11 weekly scrap units. Why: Maintenance log Wed 2026-11-25 13:00 records replacement of worn cutting tool T3. Why: Tool life limit is exceeded before replacement. Why: No in-process tool wear monitoring / tool-life counter alert.",
+   "action": "Add tool-life counters with an automatic alert 2 shifts before the limit, and scrap the first 3-5 pieces after any tool change as controlled requalification.",
+   "savings": [
+    {
+     "label": "CNC-1 weekly scrap units",
+     "value": 11.0,
+     "unit": "units",
+     "call_id": "T3"
+    }
+   ]
+  }
+ ],
+ "report": "Weekly lean & energy analysis (2026-11-23 to 2026-11-29, Demo Factory)\n\nTop issues found:\n1. OVEN-1 batch timing (energy cost): Wednesday batch ran at 00:00 and should have run at 22:00 on that day. Quantified saving 3.29 EUR/week = 171.08 EUR/year (kWh unchanged; pure price arbitrage). Action: schedule oven batches each evening to the cheapest same-day window using the day-ahead price curve.\n2. Changeovers on CNC-1 (236.8 min/10 events), CNC-2 (211.9 min/10) and PRESS-1 (238.9 min/10) are the largest single source of availability loss across the shop. CNC-2 operator note confirms a missed fixture on Monday. Action: SMED with staged tooling/fixtures plus a pre-changeover checklist; target average changeover <=10 min.\n3. PRESS-1 performance loss 92.2% across all 5 days. 22 UNKNOWN stops (45.7 min) cluster at shift start (06-07h). Action: standard hydraulic warm-up and granular stop-reason codes at shift start.\n4. CNC-1 quality: 11 scrap units/week, concentrated Mon and Wed, with Wed coinciding with the worn tool T3 replacement (maintenance log Wed 13:00). Action: tool-life counters with alerts and controlled first-piece requalification after any tool change.\n\nEnergy notes:\n- No machines draw more than their rated 'off' power outside production hours - no leak/standby switch-off action needed.\n- COMP-1 averages 7.16 kW in RUN vs 3.0 kW rated - typical for a compressor under load; no off-hours waste detected (0.3 kW off-hours only, consistent with spec).\n- OVEN-1 is the largest off-hours energy user (618.7 kWh, 51.44 EUR) but this is scheduled batch work, not waste; only the Wed timing is suboptimal (see issue 1).\n- CO2 factors were not available this week, so CO2 savings could not be quantified.\n\nPriority order for the manager:\n1) OVEN-1 re-timing (immediate, ~171 EUR/yr, no capital)\n2) SMED + changeover checklist on CNC-1, CNC-2, PRESS-1 (largest availability gain)\n3) PRESS-1 shift-start warm-up + stop codes\n4) CNC-1 tool-life management"
+}

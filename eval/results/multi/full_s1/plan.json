@@ -1,0 +1,149 @@
+{
+ "actions": [
+  {
+   "action_id": "A2",
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "action": "Introduce a mandatory first-piece inspection and verified re-setup (re-check offsets, feeds/speeds) as standard work after any cutting-tool change; add it to the maintenance close-out checklist so no tool swap returns the machine to production without a requalification record. Re-verify the current post-T3-swap setup parameters now.",
+   "addresses_root_cause": "Yes - adds the missing post-tool-change verification that let the scrap rate climb from 2.07% to 12.28% after the Wed 13:00 T3 tool swap and peak at 16.67% on Friday.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "CNC-1 weekly scrap rate to eliminate (quality loss), per week",
+     "value": 7.55,
+     "unit": "%",
+     "call_id": "T19"
+    },
+    {
+     "label": "CNC-1 Friday scrap-rate peak to eliminate (quality loss), per week",
+     "value": 16.67,
+     "unit": "%",
+     "call_id": "T19"
+    }
+   ],
+   "kpi_to_monitor": "CNC-1 daily scrap rate (target: hold below ~2% typical baseline; the 16.67% Friday peak should not recur); % of tool changes with a completed first-piece inspection record",
+   "owner_role": "maintenance (owns the re-setup procedure) / quality (owns first-piece inspection)"
+  },
+  {
+   "action_id": "A3",
+   "finding_id": "F7",
+   "machine_id": "OVEN-1",
+   "action": "Replace the fixed post-morning-meeting 08:00-10:00 start with a tariff-aware batch schedule: before each day, place the same 2-hour (~60 kW) run into the cheapest 2-hour window of that day (e.g. 00:00-07:00 or after 10:00). Make 'compare batch window vs hourly energy price' a standard step in the daily plan so the run no longer always lands in the two most expensive hours (8:00h and 9:00h).",
+   "addresses_root_cause": "Yes - removes the root cause (batch start anchored to a human routine / morning meeting with no rule linking start time to the energy tariff).",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "OVEN-1 energy-cost saving from shifting batch to cheap hours (cost only, 0.0 kWh saved), per week",
+     "value": 82.24,
+     "unit": "EUR",
+     "call_id": "T79"
+    },
+    {
+     "label": "OVEN-1 energy-cost saving from shifting batch to cheap hours (cost only, 0.0 kWh saved), per year",
+     "value": 4276.48,
+     "unit": "EUR",
+     "call_id": "T79"
+    }
+   ],
+   "kpi_to_monitor": "OVEN-1 daily energy cost (EUR) and batch start hour (should no longer fall at 08:00/09:00); weekly energy spend vs baseline",
+   "owner_role": "production planner / shift leader (owns the daily batch schedule)"
+  },
+  {
+   "action_id": "A4a",
+   "finding_id": "F6",
+   "machine_id": "COMP-1",
+   "action": "Install a time-based auto-shutdown/timer on COMP-1 so it powers off during off-hours (00:00-05:00, 22:00-23:00), and add a periodic compressed-air leak inspection to the maintenance schedule. The verified saving below comes from the load-reduction methodology over the 88.0 off-hours/week and covers the off-hours electrical draw only - the air-leak repair is handled separately in A4b and its saving is not double-counted here.",
+   "addresses_root_cause": "Partially - addresses the missing auto-shutdown control that leaves COMP-1 drawing ~4.3 kW through off-hours. (The separate air-leak root cause that keeps the tank below cut-off pressure is addressed in A4b.)",
+   "effort": "medium",
+   "savings": [
+    {
+     "label": "COMP-1 off-hours auto-shutdown energy saving (off-hours only, ~4.3 kW x 88 h), per week",
+     "value": 41.47,
+     "unit": "EUR",
+     "call_id": "T77"
+    },
+    {
+     "label": "COMP-1 off-hours auto-shutdown energy saving (off-hours only, ~4.3 kW x 88 h), per year",
+     "value": 2156.44,
+     "unit": "EUR",
+     "call_id": "T77"
+    }
+   ],
+   "kpi_to_monitor": "COMP-1 off-hours energy (kWh) and off-hours cost (EUR) per week (target: near zero, 88.0 excess off-hours -> 0)",
+   "owner_role": "maintenance (owns the timer install)"
+  },
+  {
+   "action_id": "A4b",
+   "finding_id": "F6",
+   "machine_id": "COMP-1",
+   "action": "Repair the identified air leak at the press-line hose connection (hissing heard Sat 2026-11-28) so the tank can reach its cut-off pressure and the compressor stops cycling continuously; add a periodic compressed-air distribution-network leak test to the maintenance schedule. The quantified saving below is a reference upper-bound estimate (4.0 kW removed over all 168 h of the week, T80) and is NOT double-counted with A4a's off-hours figure - it represents the full all-hours effect if the leak repair removes the compressor's cycling load; confirm the real saving by measuring COMP-1 kWh before and after the repair.",
+   "addresses_root_cause": "Yes - addresses the second root cause: the downstream air leak that keeps the tank below cut-off pressure and forces the compressor to cycle even when no machine is running.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "COMP-1 air-leak repair saving - reference upper bound (4.0 kW removed all hours, verify before/after), per week",
+     "value": 103.33,
+     "unit": "EUR",
+     "call_id": "T80"
+    },
+    {
+     "label": "COMP-1 air-leak repair saving - reference upper bound (4.0 kW removed all hours, verify before/after), per year",
+     "value": 5373.16,
+     "unit": "EUR",
+     "call_id": "T80"
+    }
+   ],
+   "kpi_to_monitor": "COMP-1 cycling behaviour (should reach cut-off pressure and stop at night after repair); COMP-1 on-hours and off-hours kWh before vs after repair; confirm the hose no longer hisses",
+   "owner_role": "maintenance (owns the leak repair and network leak-test routine)"
+  },
+  {
+   "action_id": "A5",
+   "finding_id": "F5",
+   "machine_id": "CNC-2",
+   "action": "Configure an automatic idle-timeout / power-down schedule on CNC-2 so that, after the last part is completed in the evening, the machine transitions IDLE -> OFF (0.5 kW) instead of staying energized at ~6 kW through the night. Add a short end-of-shift standard-work step to confirm the machine has powered down, matching the OFF behaviour it already shows on weekends / Monday night.",
+   "addresses_root_cause": "Yes - adds the missing automatic idle timeout that currently leaves CNC-2 in IDLE (~6 kW) all night when no one manually powers it off.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "CNC-2 off-hours idle energy saving (verified, 131.9 kWh / 24 h), per week",
+     "value": 17.29,
+     "unit": "EUR",
+     "call_id": "T78"
+    },
+    {
+     "label": "CNC-2 off-hours idle energy saving (verified, 131.9 kWh / 24 h), per year",
+     "value": 899.08,
+     "unit": "EUR",
+     "call_id": "T78"
+    }
+   ],
+   "kpi_to_monitor": "CNC-2 off-hours energy (kWh) and IDLE-state power (target: night state transitions to OFF at ~0.5 kW); weekly off-hours idle cost vs baseline",
+   "owner_role": "maintenance (owns the control configuration) / production supervisor (owns the end-of-shift check)"
+  },
+  {
+   "action_id": "A6",
+   "finding_id": "F7",
+   "machine_id": "OVEN-1",
+   "action": "Sustaining action that reinforces A3: document the tariff-aware scheduling rule as standard work and brief the team so the change sticks after the morning meeting, then monitor for two weeks to confirm the saving materialises in the metering. It delivers the same 82.24 EUR/week (4,276.48 EUR/year) saving as A3 and must NOT be added on top of A3 in any total.",
+   "addresses_root_cause": "Reinforces A3 by making the tariff-aware scheduling rule durable standard work so the batch does not drift back to the 08:00 peak slot. No separate root cause.",
+   "effort": "low",
+   "savings": [
+    {
+     "label": "OVEN-1 sustaining action - same cost saving as A3 (do NOT add to A3 in a total), per week",
+     "value": 82.24,
+     "unit": "EUR",
+     "call_id": "T79"
+    },
+    {
+     "label": "OVEN-1 sustaining action - same cost saving as A3 (do NOT add to A3 in a total), per year",
+     "value": 4276.48,
+     "unit": "EUR",
+     "call_id": "T79"
+    }
+   ],
+   "kpi_to_monitor": "Weekly OVEN-1 energy cost (EUR) and % of batches started in cheap hours (target 100%)",
+   "owner_role": "production planner / shift leader"
+  }
+ ],
+ "summary": "Five verified actions, one per issue. (1) PRESS-1: quarantine Supplier B batch B-17, revert to Supplier A, agree material specs/incoming inspection, and add a MATERIAL/JAM coded stop reason - the Wed 2026-11-25 batch change drove the UNKNOWN jam-stop surge (408.3 min/week, 21,231.6 min/year lost availability - a time loss, not a EUR figure). (2) CNC-1: add a mandatory first-piece inspection + verified re-setup after every tool change to stop the scrap surge (weekly 7.55%, Friday peak 16.67%). (3) OVEN-1: tariff-aware batch scheduling saves 82.24 EUR/week (4,276.48 EUR/year, cost-only / 0.0 kWh); A6 sustains it and must not be double-counted. (4a) COMP-1: auto-shutdown timer for off-hours saves 41.47 EUR/week (2,156.44 EUR/year). (4b) COMP-1: repair the press-line hose air leak - reference upper-bound saving 103.33 EUR/week (5,373.16 EUR/year, T80) to confirm by before/after measurement, separate from A4a. (5) CNC-2: idle power-down schedule eliminates 17.29 EUR/week (899.08 EUR/year) of night IDLE cost. No CO2 figures are claimed (not available)."
+}

@@ -1,0 +1,53 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F3",
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "High frequency of UNKNOWN stops from Wednesday onwards",
+   "why_it_matters": "The finding describes a massive surge in unknown stop events, which directly contributes to availability losses and lost production. While the specific time figures (e.g., 421.2 minutes) are unverified, the qualitative description of a 'massive surge' and its impact on availability is a critical production issue that requires investigation. The lack of verification on the figures suggests we must rely on the operational impact described.",
+   "question_for_investigation": "What are the root causes of the 'UNKNOWN' stop events on PRESS-1 that began on Wednesday, and how can they be identified and prevented?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F1",
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Significant scrap rate increase on Friday",
+   "why_it_matters": "F1 and F2 describe the same problem: a sharp increase in scrap rate on CNC-1, peaking on Friday. This is a high-impact quality issue (scrap rate peaking at 16.67% vs 7.55% average). Although the figures are unverified, the trend of significant quality loss is a critical concern that outweighs other issues due to direct material cost and quality risk.",
+   "question_for_investigation": "What process changes, tool wear, or operator actions led to the sharp increase in scrap rate on CNC-1, peaking on Friday?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F7",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Avoidable energy cost from batch scheduling",
+   "why_it_matters": "This finding identifies a clear, verified weekly savings of 82.24 EUR (T8) by shifting batches to cheaper hours. This is the highest verified financial impact among the energy findings and represents a straightforward scheduling optimization.",
+   "question_for_investigation": "How can the OVEN-1 batch schedule be adjusted to run during cheaper energy windows within the same day to capture the potential 82.24 EUR weekly savings?"
+  },
+  {
+   "rank": 4,
+   "finding_id": "F6",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Continuous air compressor running during off-hours",
+   "why_it_matters": "This is a clear quick win. The compressor runs for 88.0 hours during off-hours, costing 38.55 EUR (T4). The fix is likely simple (e.g., auto-shutdown timer or manual protocol), and the impact is verified and significant compared to F5.",
+   "question_for_investigation": "Why is the COMP-1 air compressor running continuously during off-hours, and what automatic shutdown or scheduling controls can be implemented to stop it when not in use?"
+  },
+  {
+   "rank": 5,
+   "finding_id": "F5",
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "Excess idle power on CNC-2 during off-hours",
+   "why_it_matters": "This is another quick win. CNC-2 draws 131.9 kWh (17.29 EUR, T4) in IDLE state during off-hours. Although the cost is lower than F6, it is a verified waste that can be addressed with a similar simple control measure (power-down schedule).",
+   "question_for_investigation": "Can CNC-2 be configured to enter a lower-power state or power off automatically during the identified 24.0 hours of off-hours to eliminate the 17.29 EUR weekly idle cost?"
+  }
+ ],
+ "not_prioritised": [
+  "F2: Merged into F1 as it describes the same CNC-1 scrap rate issue.",
+  "F4: Merged into F3 as it describes the same PRESS-1 unknown downtime issue, with unverified figures."
+ ]
+}

@@ -1,0 +1,96 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "performance_loss",
+  "title": "Low performance on Hydraulic Press",
+  "observation": "Low performance on PRESS-1 compared to similar production machines.",
+  "figures": [
+   {
+    "label": "PRESS-1 performance",
+    "value": 92.2,
+    "unit": "%",
+    "call_id": "T7"
+   },
+   {
+    "label": "CNC-1 performance",
+    "value": 100.0,
+    "unit": "%",
+    "call_id": "T5"
+   },
+   {
+    "label": "CNC-2 performance",
+    "value": 99.5,
+    "unit": "%",
+    "call_id": "T6"
+   }
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "High downtime on Thursday",
+  "observation": "Significant spike in downtime minutes on Thursday.",
+  "figures": [
+   {
+    "label": "Thursday stop minutes",
+    "value": 188.3,
+    "unit": "min",
+    "call_id": "T11"
+   },
+   {
+    "label": "Thursday OEE",
+    "value": 85.1,
+    "unit": "%",
+    "call_id": "T9"
+   }
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_cost",
+  "title": "Avoidable energy cost from batch timing",
+  "observation": "Running batches during expensive hours instead of cheaper windows within the same day. On Wed 2026-11-25, shifting the batch from 00:00 to 21:00 would save cost.",
+  "figures": [
+   {
+    "label": "weekly_saving_eur",
+    "value": 2.23,
+    "unit": "EUR",
+    "call_id": "T8"
+   },
+   {
+    "label": "kwh_saving",
+    "value": 0.0,
+    "unit": "kWh",
+    "call_id": "T8"
+   }
+  ]
+ },
+ {
+  "finding_id": "F4",
+  "source": "energy_analyst",
+  "machine_id": "OVEN-1",
+  "category": "energy_waste",
+  "title": "High off-hours energy consumption",
+  "observation": "OVEN-1 is consuming significant power during off-hours (618.7 kWh) primarily due to batch processes.",
+  "figures": [
+   {
+    "label": "off_hours_kwh",
+    "value": 618.7,
+    "unit": "kWh",
+    "call_id": "T3"
+   },
+   {
+    "label": "off_hours_eur",
+    "value": 51.44,
+    "unit": "EUR",
+    "call_id": "T3"
+   }
+  ]
+ }
+]

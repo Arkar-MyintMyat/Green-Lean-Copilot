@@ -1,0 +1,15 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": "All three actions check out. A2 (COMP-1) savings recomputed: 38.53 EUR/week, 2003.56 EUR/year, 18278 kWh/year off-hours excess (T43 matches T40) — figures fit the switch-off action and the automatic check passed. A3 (OVEN-1) recomputed: 82.57 EUR/week, 4293.64 EUR/year with 0 kWh (T44 matches T41) — correctly reports cost only, no kWh, consistent with load-shifting. A1 (PRESS-1) 421.2 min/week and 21902.4 min/year are internally consistent (421.2 x 52) and correctly reported as recovered downtime minutes rather than energy, appropriate for a stop-code/availability action. No CO2 or environmental claims are made without a supporting figure, and none are overstated. Each action targets its stated root cause and is feasible for a small factory."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 7,
+   "problems": []
+  }
+ }
+]

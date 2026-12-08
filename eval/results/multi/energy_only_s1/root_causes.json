@@ -1,0 +1,307 @@
+[
+ {
+  "issue": {
+   "rank": 1,
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Avoidable energy cost: Batch process timing",
+   "why_it_matters": "This is the largest verified financial saving opportunity identified in the findings, with a potential weekly saving of 82.19 EUR (T8). It represents direct money saved by optimizing the scheduling of existing production rather than stopping waste.",
+   "question_for_investigation": "Why are OVEN-1 batches currently scheduled to run during expensive production hours instead of the cheaper time slots available on the same day?"
+  },
+  "figures": [
+   {
+    "label": "weekly savings",
+    "value": 82.19,
+    "unit": "EUR",
+    "call_id": "T8"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "whys": [
+    {
+     "why": "Why does OVEN-1 cost avoidable energy money?",
+     "answer": "The entire production energy draw is concentrated in the two morning hours 8 and 9: hour 8 used 301.1 kWh (59.91 EUR) and hour 9 used 303.5 kWh (69.94 EUR), while all other hours only draw ~0.2 kW standby (1.4 kWh each). Total RUN consumption is 603.8 kWh at 129.79 EUR (T28). Because the batch runs only in hours 8-9, it pays the full peak-hour tariff for the whole cycle, hence the 82.19 EUR/week saving potential (T8).",
+     "evidence_call_ids": [
+      "T19",
+      "T28",
+      "T8"
+     ]
+    },
+    {
+     "why": "Why does the batch run only during hours 8-9?",
+     "answer": "OVEN-1 is a batch_process machine that is switched on (RUN) for its whole cycle and off (OFF, ~0.2 kW) the rest of the day. The energy-by-hour profile (T19) shows the batch cycle sits entirely in the 8-9 AM window; no other hour shows a production-level draw, so the batch is started in the morning and runs through the morning.",
+     "evidence_call_ids": [
+      "T19",
+      "T28"
+     ]
+    },
+    {
+     "why": "Why is the batch started in the 8-9 AM window?",
+     "answer": "The operator's own shift note explains it: at Thu 2026-11-26 09:00, Operator 1 wrote the batch was 'loaded as usual after the morning meeting.' This indicates the batch is not scheduled against the energy tariff, but is simply started as a fixed daily routine right after the morning meeting (08:00-09:00).",
+     "evidence_call_ids": [
+      "T23"
+     ]
+    },
+    {
+     "why": "Why is it started after the morning meeting instead of a cheaper time slot?",
+     "answer": "There is no deliberate energy-aware scheduling. The batch start is driven by the people's daily routine/shift rhythm (morning meeting), and no one is coordinating batch timing with the electricity price profile. Maintenance log (T22) and batch log (T24) are empty, so there is no planning record that considers tariff timing; the note (T23) frames the 09:00 start as the normal way of working.",
+     "evidence_call_ids": [
+      "T23",
+      "T22",
+      "T24"
+     ]
+    },
+    {
+     "why": "Why is there no energy-aware scheduling in place?",
+     "answer": "The factory has no process or rule that maps OVEN-1 batch starts to the (known, time-of-day) electricity tariff. Because the batch is a fixed-duration process that can be shifted within the same day, starting it in the cheaper night/early-morning slots (hours 0-7, which show far lower per-unit cost, e.g. hour 1 at 0.14 EUR vs hour 9 at 69.94 EUR for the batch) would capture the saving, but no one has introduced that scheduling step.",
+     "evidence_call_ids": [
+      "T19"
+     ]
+    }
+   ],
+   "root_cause": "OVEN-1 batches are started by a fixed daily routine — loaded right after the 08:00-09:00 morning meeting (per operator note T23) — rather than being deliberately scheduled against the time-of-day electricity tariff. Since the batch process consumes all its energy (603.8 kWh / 129.79 EUR, T28) in the two peak morning hours 8-9 (T19), this coincidental timing forces the full cycle to run at the expensive peak rate. The actionable root cause is the absence of energy-aware batch scheduling: the batch start time is set by shift routine instead of by the cheaper time slots available on the same day.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "issue": {
+   "rank": 2,
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Continuous operation of air compressor during off-hours",
+   "why_it_matters": "The air compressor is running 100% of off-hours, resulting in an excess cost of 38.62 EUR per week (T4). This is identified as a clear, low-effort 'quick win' because stopping a machine left running at night is a simple fix with significant, certain impact.",
+   "question_for_investigation": "Why is COMP-1 not being switched off or put into a low-power state during factory off-hours?"
+  },
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 352.3,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 38.62,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "whys": [
+    {
+     "why": "Why is COMP-1 drawing power during off-hours?",
+     "answer": "The compressor runs continuously (state RUN) with 60/60 run_min at ~4.3 kW through every off-hour (00:00-05:00 and 22:00-23:00). The state-by-state energy profile shows 100% of energy (1271.6 kWh, 222.26 EUR) in RUN state - no IDLE or OFF bucket exists (T21). Timeseries for Sat 2026-11-28 00:00-08:00 confirms state RUN all night (T20). Excess off-hours cost is 38.62 EUR/week, 352.3 kWh (T4).",
+     "evidence_call_ids": [
+      "T4",
+      "T20",
+      "T21"
+     ]
+    },
+    {
+     "why": "Why is the machine never switched off or put into a low-power state at night?",
+     "answer": "There is no OFF state or stop event recorded for COMP-1 at any time during the week: total_stops = 0, total_minutes = 0.0 (T25). The machine has no automatic off-hours cut-off in its control logic - it runs continuously with a flat ~4.3 kW baseline 24/7 (T16). Nothing (schedule, timer, or manual action) stops the compressor at night.",
+     "evidence_call_ids": [
+      "T16",
+      "T25"
+     ]
+    },
+    {
+     "why": "Why is there no off-hours switch-off rule in place for COMP-1?",
+     "answer": "The maintenance log shows only a weekly oil/filter check (Mon 2026-11-23 07:00) - no shutdown procedure, no auto-stop schedule, no interlock (T18). No operator note or procedure mentions turning the compressor off at end of shift. The only night-time human intervention on record is the reactive Saturday walk-by (T17), not part of any standard practice.",
+     "evidence_call_ids": [
+      "T17",
+      "T18"
+     ]
+    },
+    {
+     "why": "Why is there no documented off-hours shutdown procedure for the compressor?",
+     "answer": "The compressor is not treated as a production machine that should stop when production stops: operator log only records production shifts (e.g. 'Evening shift finished on time' 2026-11-24 21:00) and no operator is assigned to switch the compressor off (T26). It is a shared utility, assumed to 'just run', so no one owns the shutdown step.",
+     "evidence_call_ids": [
+      "T26"
+     ]
+    },
+    {
+     "why": "Why does no one own the shutdown step for the compressor?",
+     "answer": "Root cause: COMP-1 is a shared plant-air utility for the whole press line, but it has no assigned owner, no end-of-shift shutdown rule, and no automatic scheduling/interlock - it simply runs 24/7 by default. A Saturday walk-by revealed the compressor is cycling on/off every few minutes against a hissing air-hose connection at the press line (T17), meaning part of the off-hours draw is also being wasted through a leak rather than doing useful work.",
+     "evidence_call_ids": [
+      "T17"
+     ]
+    }
+   ],
+   "root_cause": "COMP-1 is a shared plant-air utility with no assigned owner, no documented end-of-shift shutdown procedure, and no automatic off-hours scheduling/interlock. It runs 24/7 by default (1271.6 kWh per week in RUN state, 0 recorded stops), so it wastes ~38.62 EUR/week (~352.3 kWh) keeping the compressor on during all factory off-hours. Secondary aggravator: a hissing air-hose connection at the press line makes the compressor cycle unnecessarily at night. Actionable fix: assign an owner and add an end-of-shift shutdown rule (or an off-hours auto-off / timer) for COMP-1, and repair the leaking air-hose connection at the press line.",
+   "confidence": "high"
+  }
+ },
+ {
+  "issue": {
+   "rank": 3,
+   "finding_id": "F2",
+   "machine_id": "CNC-2",
+   "category": "quality_loss",
+   "title": "High scrap rate on CNC-2",
+   "why_it_matters": "CNC-2 has a weekly scrap rate of 1.74% (T12), which is more than double the 0.83% rate of CNC-1 (T14). The finding notes a specific spike to 2.42% on Friday (T12). Quality loss directly impacts production value and is a significant performance indicator that needs root-cause analysis.",
+   "question_for_investigation": "What specific process parameters or maintenance issues are causing the scrap rate on CNC-2 to double that of CNC-1, particularly driving the spike observed towards the end of the week?"
+  },
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 2.42,
+    "unit": "%",
+    "call_id": "T12"
+   },
+   {
+    "label": "CNC-1 weekly scrap rate",
+    "value": 0.83,
+    "unit": "%",
+    "call_id": "T14"
+   },
+   {
+    "label": "CNC-2 weekly scrap rate",
+    "value": 1.74,
+    "unit": "%",
+    "call_id": "T12"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F2",
+   "machine_id": "CNC-2",
+   "whys": [
+    {
+     "why": "Why is CNC-2's scrap rate (1.74% weekly, 2.42% Friday) double CNC-1's (0.83%)?",
+     "answer": "Scrap does not climb steadily — it spikes on the days around changeovers: Mon 2.31%, Wed 2.25%, Fri 2.42%, while Tue (1.25%) and Thu (0.54%) are low (T29). CNC-1 stays flat and low all week, max 1.69% on Fri (T35). So the loss is tied to the changeover/setup cycle, not to a continuous process drift.",
+     "evidence_call_ids": [
+      "T29",
+      "T35"
+     ]
+    },
+    {
+     "why": "Why does scrap concentrate around changeovers rather than being uniform?",
+     "answer": "Changeover is by far the dominant activity on CNC-2: 10 CHANGEOVER stops totalling 211.9 minutes, which is ~72% of all 26 stops / 294.1 minutes of downtime (T34), occurring ~2 times per day across the whole week (T42). Each changeover produces a first-article/setup scrap event, which is why scrap recurs on the changeover days.",
+     "evidence_call_ids": [
+      "T34",
+      "T42"
+     ]
+    },
+    {
+     "why": "Why do the changeovers on CNC-2 generate scrap?",
+     "answer": "The operator note on Mon 2026-11-23 13:00 states the changeover 'to bracket order took longer than usual, missing fixture' (T33). A missing/mismatched fixture means the part is not correctly clamped and referenced during setup, producing out-of-tolerance first pieces that are scrapped before the setup is corrected. There is no maintenance event (T31 empty) and only a single material batch (A-32, 6082 aluminium, Supplier C) running all week (T32), so neither maintenance nor material explains it.",
+     "evidence_call_ids": [
+      "T33",
+      "T31",
+      "T32"
+     ]
+    },
+    {
+     "why": "Why is there a missing fixture and no standardized first-article check to catch it before running?",
+     "answer": "The evidence indicates changeover on CNC-2 is being run ad hoc without a validated fixture-kit/first-piece checklist: the setup is allowed to proceed and run (generating scrap) even when a fixture is missing, and the operator had to flag it manually in a free-text note rather than a controlled stop. No maintenance or standardized setup procedure is recorded (T31), and the same pattern repeats multiple days of the week (T42).",
+     "evidence_call_ids": [
+      "T33",
+      "T31",
+      "T42",
+      "T29"
+     ]
+    },
+    {
+     "why": "Why is CNC-1 not affected the same way?",
+     "answer": "CNC-1's scrap stays low and flat across the week (0.0%–1.69%, T35), showing its changeovers do not produce repeated setup scrap. This isolates the problem to a CNC-2-specific changeover/fixture and first-article setup practice rather than a plant-wide material or process issue.",
+     "evidence_call_ids": [
+      "T35",
+      "T29"
+     ]
+    }
+   ],
+   "root_cause": "Root cause: Changeover/setup on CNC-2 is performed without a controlled fixture-kit verification and first-article check, so when a fixture is missing or mismatched the machine starts running and scraps parts until the setup is corrected (documented operator note: changeover 'took longer than usual, missing fixture', T33). Changeover dominates CNC-2 downtime (10 stops / 211.9 min = ~72% of downtime, T34/T42) and the scrap spikes line up with changeover days (Mon 2.31%, Wed 2.25%, Fri 2.42% vs Tue 1.25%, Thu 0.54%, T29). Material is ruled out (single batch A-32, 6082 aluminium, Supplier C, all week, T32) and maintenance is ruled out (empty log, T31). Action for the team: introduce a SMED-style standardized changeover checklist with a fixture-kit verification and a first-piece/first-article sign-off (quality gate before the run) on CNC-2, so a missing fixture stops the line before scrap is produced instead of during it.",
+   "confidence": "medium"
+  }
+ },
+ {
+  "issue": {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "Excess idle power on CNC-2 during off-hours",
+   "why_it_matters": "CNC-2 is drawing excess power in idle state during off-hours on three specific nights/days (Mon 23.11, Tue 24.11, Thu 26.11), costing 17.37 EUR and 132.2 kWh per week (T4). While smaller than the compressor issue, it is a verified waste on the same machine already flagged for quality issues, making it an additional fix for the team.",
+   "question_for_investigation": "Why does CNC-2 consume excess energy in its idle state during off-hours on specific days, and is there a fault or configuration error preventing it from reaching a lower power state?"
+  },
+  "figures": [
+   {
+    "label": "excess energy",
+    "value": 132.2,
+    "unit": "kWh",
+    "call_id": "T4"
+   },
+   {
+    "label": "excess cost",
+    "value": 17.37,
+    "unit": "EUR",
+    "call_id": "T4"
+   }
+  ],
+  "root_cause": {
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "whys": [
+    {
+     "why": "Why does CNC-2 consume excess energy in its idle state during off-hours on specific nights (Mon 23.11, Tue 24.11, Thu 26.11)?",
+     "answer": "The excess is caused by CNC-2 remaining in the IDLE state (drawing ~6 kW with run_min = 0.0) through the night instead of switching down to the low-power OFF state. On the night Tue 24.11 -> Wed 25.11 the machine stayed IDLE at 5.9-6.18 kW from 22:00 through 05:00 (T47), whereas on normal off-hours it correctly goes OFF at 0.5 kW (Mon night T44; Wed/Thu night T46). This matches the by-state energy data where IDLE averages 6.42 kW (183.0 kWh) vs OFF at 0.5 kW (32.0 kWh) (T37), and explains Tue 24.11's elevated 325.5 kWh / 38.48 EUR day (T36).",
+     "evidence_call_ids": [
+      "T47",
+      "T44",
+      "T46",
+      "T37",
+      "T36"
+     ]
+    },
+    {
+     "why": "Why is the machine staying in IDLE instead of reaching the lower-power OFF state during those off-hours?",
+     "answer": "Because after the last productive run ended (e.g. ~21:00 on Tue 24.11, T47), the machine was left in a standby/IDLE condition rather than being powered down to OFF. It consumes power to hold that warm/ready state (spindle/coolant/hydraulics kept energized) with no work being done (run_min = 0.0), i.e. it is not reaching its lowest power state because no one or no automatic sequence transitions it to OFF after end of the working window.",
+     "evidence_call_ids": [
+      "T47",
+      "T37"
+     ]
+    },
+    {
+     "why": "Why is the machine not transitioning to OFF after end of shift on those specific nights?",
+     "answer": "This is a missing process/operational control, not a hardware fault: the maintenance log for CNC-2 is empty (T41), ruling out a recent fault-triggered change, and the only operator note (Mon 23.11 13:00, missing fixture during a changeover, T43) is unrelated to night shutdown. There is no evidence of a working auto power-down routine, so whether the machine goes to OFF depends on manual end-of-shift action, which was inconsistently performed on these nights.",
+     "evidence_call_ids": [
+      "T41",
+      "T43",
+      "T47",
+      "T44"
+     ]
+    },
+    {
+     "why": "Why is the end-of-shift power-down performed inconsistently (only on some nights)?",
+     "answer": "Because there is no defined, enforced procedure or automatic timer that puts CNC-2 into OFF when there is no scheduled work after the working hours (06:00-21:00 shown in the hour profile, T40). The pattern of mixed IDLE-vs-OFF nights (T47 idle vs T44/T46 off) shows it is dependent on operator discretion, so it only happens when an operator remembers to switch it off.",
+     "evidence_call_ids": [
+      "T40",
+      "T47",
+      "T44",
+      "T46"
+     ]
+    },
+    {
+     "why": "Why is there no enforced auto power-down / shutdown procedure for CNC-2 off-hours?",
+     "answer": "Root cause: CNC-2 has no configured automatic low-power (OFF) state transition for off-hours and no mandatory end-of-shift shutdown step in the operating procedure, so the machine's energy-saving function is left to manual and inconsistent action. This is the actionable gap the team can close (define a shutdown procedure or enable an automatic idle-to-OFF timer after ~21:00/when idle time exceeds a threshold).",
+     "evidence_call_ids": [
+      "T47",
+      "T44",
+      "T46",
+      "T37",
+      "T41",
+      "T40"
+     ]
+    }
+   ],
+   "root_cause": "CNC-2 has no enforced end-of-shift / automatic power-down that moves it from IDLE (~6 kW) to the low-power OFF state (0.5 kW) during off-hours. After the working window ends (06:00-21:00, T40), the machine is left in a warm IDLE standby state on some nights (e.g. Tue 24.11 22:00-05:00 at 5.9-6.18 kW, run_min 0.0, T47) instead of going OFF (as on normal nights, T44/T46). The empty maintenance log (T41) rules out a hardware fault, so the waste is an operational/configuration gap: the idle-to-OFF transition is manual and inconsistently performed. The actionable fix is to establish a mandatory shutdown step or an automatic idle-to-OFF timer for off-hours.",
+   "confidence": "medium"
+  }
+ }
+]

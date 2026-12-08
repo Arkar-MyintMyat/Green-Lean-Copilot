@@ -1,0 +1,86 @@
+[
+ {
+  "finding_id": "F1",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "quality_loss",
+  "title": "Degrading Quality on CNC-1",
+  "observation": "CNC-1 shows a significant worsening of quality throughout the week, ending with a very high scrap rate on Friday.",
+  "figures": [
+   {
+    "label": "Friday scrap rate",
+    "value": 16.67,
+    "unit": "%",
+    "call_id": "T9"
+   },
+   {
+    "label": "Friday quality rate",
+    "value": 83.3,
+    "unit": "%",
+    "call_id": "T11"
+   },
+   {
+    "label": "Weekly quality rate",
+    "value": 92.4,
+    "unit": "%",
+    "call_id": "T5"
+   }
+  ]
+ },
+ {
+  "finding_id": "F2",
+  "source": "production_analyst",
+  "machine_id": "PRESS-1",
+  "category": "availability_loss",
+  "title": "High Unknown Stops on PRESS-1",
+  "observation": "PRESS-1 experienced a massive increase in 'UNKNOWN' stop events starting from Wednesday, significantly impacting availability.",
+  "figures": [
+   {
+    "label": "Wednesday unknown stops (min)",
+    "value": 149.3,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Thursday unknown stops (min)",
+    "value": 122.8,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Friday unknown stops (min)",
+    "value": 136.2,
+    "unit": "min",
+    "call_id": "T10"
+   },
+   {
+    "label": "Total weekly unknown stop time",
+    "value": 421.2,
+    "unit": "min",
+    "call_id": "T7"
+   }
+  ]
+ },
+ {
+  "finding_id": "F3",
+  "source": "production_analyst",
+  "machine_id": "CNC-1",
+  "category": "quality_loss",
+  "title": "CNC-1 Quality Gap vs CNC-2",
+  "observation": "CNC-1 quality is significantly lower than its twin CNC-2.",
+  "figures": [
+   {
+    "label": "CNC-1 weekly quality rate",
+    "value": 92.4,
+    "unit": "%",
+    "call_id": "T5"
+   },
+   {
+    "label": "CNC-2 weekly quality rate",
+    "value": 98.2,
+    "unit": "%",
+    "call_id": "T6"
+   }
+  ]
+ }
+]

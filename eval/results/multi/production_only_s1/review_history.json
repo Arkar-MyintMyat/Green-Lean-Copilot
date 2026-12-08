@@ -1,0 +1,15 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": ""
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 6,
+   "problems": []
+  }
+ }
+]

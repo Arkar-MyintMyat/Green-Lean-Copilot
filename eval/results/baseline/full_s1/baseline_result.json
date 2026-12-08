@@ -1,0 +1,134 @@
+{
+ "issues": [
+  {
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Air compressor leaks ~4 kW 24/7 (audible hiss at press line)",
+   "root_cause": "5 Whys: (1) Compressor runs 100% of off-hours (88/88 h) at ~4.3 kW vs rated 0.3 kW off power — 2) why running when hall is empty? It is set to RUN and pressure-regulator opens to keep a downstream line pressurised even with no demand — 3) why does it keep supplying? Saturday maintenance log: audible hissing at the air-hose connection at the press line = a leaking fitting — 4) why a leak? Worn/damaged hose coupling not detected because air leaks are silent in production noise — 5) why undetected? No leak-check routine during weekly inspection. Fixing the leak removes the constant ~4 kW draw.",
+   "action": "Inspect and replace the leaking air-hose connection at the press line; add a weekly compressed-air leak check (soap test at fittings while hall is quiet). Expected savings from removing a 4 kW draw all week.",
+   "savings": [
+    {
+     "label": "energy per week",
+     "value": 672.0,
+     "unit": "kWh",
+     "call_id": "T21"
+    },
+    {
+     "label": "cost per week",
+     "value": 103.33,
+     "unit": "EUR",
+     "call_id": "T21"
+    },
+    {
+     "label": "cost per year",
+     "value": 5373.16,
+     "unit": "EUR",
+     "call_id": "T21"
+    }
+   ]
+  },
+  {
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Oven batch always starts at 08:00 during peak-price hours",
+   "root_cause": "5 Whys: (1) OVEN-1 consumes its weekly energy at a higher average price than necessary — 2) why? Every one of the 5 daily batches is loaded at 08:00, which averages ~16-19 c/kWh in this week — 3) why 08:00? Operator habit: batch loaded 'after the morning meeting' — 4) why is that assumed to be required? Product spec only needs parts cured before the next 06:00 shift, not by 08:00 — 5) why has this not been challenged? No price-aware batch scheduling exists.",
+   "action": "Reschedule each day's oven batch to the cheapest same-day window (calculator suggests starts at 03:00/04:00/00:00/22:00 depending on the day). Communicates: parts only need to be cured before the 06:00 shift. Energy use is unchanged; only the price paid per kWh falls.",
+   "savings": [
+    {
+     "label": "cost per week",
+     "value": 82.24,
+     "unit": "EUR",
+     "call_id": "T16"
+    },
+    {
+     "label": "cost per year",
+     "value": 4276.48,
+     "unit": "EUR",
+     "call_id": "T16"
+    }
+   ]
+  },
+  {
+   "machine_id": "PRESS-1",
+   "category": "availability_loss",
+   "title": "421 min of unknown jams after new steel-sheet delivery (Wed-Thu-Fri)",
+   "root_cause": "5 Whys: (1) Availability dropped from 93.6% to 79.2% after Wed 2026-11-25 06:00, driven by 208 UNKNOWN stop events totalling 421.2 min (vs 7 UNKNOWN stops / 12.9 min in the previous 32 production hours) — 2) why so many short unknown stops? Operator notes Wed 10:00 'sheets from the new delivery keep sticking to the die, cleared by hand many times' and Thu 11:00 'still frequent jams' — 3) why are they logged as UNKNOWN? Operators have no 'MATERIAL-JAM' stop reason, so they close the machine without a code — 4) why do sheets stick? Supplier B batch B-17 (started Wed 2026-11-25 06:00) differs from Supplier A batch B-16: different oiling/lubrication or surface treatment on the DC01 1.5 mm sheet — 5) why did a new supplier pass incoming QC? Incoming inspection does not test press compatibility (stickiness to die).",
+   "action": "Add a 'MATERIAL-JAM' stop reason so jams are visible, and require press-compatibility testing (stickiness/coating) in incoming QC for any new steel sheet lot. Ask Supplier B to confirm coating matches the approved spec of batch B-16 and re-inspect the current lot.",
+   "savings": [
+    {
+     "label": "UNKNOWN stops per week",
+     "value": 421.2,
+     "unit": "min",
+     "call_id": "T10"
+    },
+    {
+     "label": "availability loss Wed-Fri",
+     "value": 14.4,
+     "unit": "%",
+     "call_id": "T15"
+    },
+    {
+     "label": "stop minutes per hour after Wed 06:00",
+     "value": 11.18,
+     "unit": "min/h",
+     "call_id": "T15"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-1",
+   "category": "quality_loss",
+   "title": "Scrap rate on CNC-1 jumped from 2.07% to 12.28% after Wed 13:00 tool change",
+   "root_cause": "5 Whys: (1) CNC-1 scrap climbed from 6 → 10 → 18 → 27 units Mon-Fri, ending the week at 16.67% scrap on Friday — 2) why the jump? Before/after comparison splits cleanly at Wed 2026-11-25 13:00: scrap rate 2.07% before vs 12.28% after — 3) what happened at 13:00? Maintenance log Wed 13:00 'Replaced worn cutting tool T3, machine back at 13:40' — 4) why does a routine tool change cause 6x scrap? Tool was not re-set / no first-piece verification after the swap; the first hours after the change produced off-tolerance parts — 5) why is there no first-piece check? No SMED-style 'reset-verify-first-piece' checklist exists in the changeover SOP.",
+   "action": "After any tool or program change: run a mandatory first-piece inspection (and a short 3-piece sample) before releasing the machine to production. Add a 'tool-change-verification' step to the operator checklist and to the maintenance log.",
+   "savings": [
+    {
+     "label": "scrap rate before Wed 13:00",
+     "value": 2.07,
+     "unit": "%",
+     "call_id": "T19"
+    },
+    {
+     "label": "scrap rate after Wed 13:00",
+     "value": 12.28,
+     "unit": "%",
+     "call_id": "T19"
+    },
+    {
+     "label": "weekly scrap (whole week)",
+     "value": 63.0,
+     "unit": "units",
+     "call_id": "T4"
+    }
+   ]
+  },
+  {
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "CNC-2 left IDLE (not OFF) 24 h across 3 nights this week",
+   "root_cause": "5 Whys: (1) CNC-2 draws 6 kW during off-hours on 24 h (27.3% of all off-hours), 131.9 kWh / 17.29 EUR above its rated 0.5 kW off power — 2) why 6 kW when off? Machine state shows IDLE (spindles parked, cooling on) instead of OFF (0.5 kW) — 3) why IDLE on Mon/Tue/Thu nights? No shutdown step in the evening handover, so the night shift never parks the machine — 4) why no shutdown step? The end-of-shift checklist does not distinguish 'ready for next shift' from 'safe-off at night' — 5) why not caught? Off-hours energy is not reviewed at shift handover.",
+   "action": "Add a night/weekend shutdown step (move machine to OFF mode) to the end-of-day checklist for CNC-2, and show a 1-week off-hours energy dashboard so idle nights are visible. Apply the same rule to CNC-1 if a similar pattern appears.",
+   "savings": [
+    {
+     "label": "excess energy per week",
+     "value": 131.9,
+     "unit": "kWh",
+     "call_id": "T20"
+    },
+    {
+     "label": "cost per week",
+     "value": 17.29,
+     "unit": "EUR",
+     "call_id": "T20"
+    },
+    {
+     "label": "cost per year",
+     "value": 899.08,
+     "unit": "EUR",
+     "call_id": "T20"
+    }
+   ]
+  }
+ ],
+ "report": "Weekly baseline (2026-11-23 – 29, Mon-Fri 06:00-22:00 shifts). CO2 factors were not available in this run (T24), so savings are reported in kWh and EUR.\n\nFive issues found, each with one concrete action:\n\n1. COMP-1 (utility) – Energy waste (biggest EUR saving). The compressor ran 100% of off-hours at ~4.3 kW vs rated 0.3 kW off (T3). Saturday maintenance log notes a hiss at the press-line air hose (T14). Fix: repair the leaking fitting + add a weekly leak check. Saving: 672 kWh / 103.33 EUR per week, 5,373.16 EUR per year (T21).\n\n2. OVEN-1 (batch) – Energy cost. All 5 daily batches started at 08:00, a peak-price window (T16, T18). Products only need to be cured by 06:00 next shift, so moving batches to the cheapest same-day window (00:00–22:00 depending on day) saves 82.24 EUR per week / 4,276.48 EUR per year at unchanged kWh (T16).\n\n3. PRESS-1 (production) – Availability loss. 208 UNKNOWN stops totalling 421.2 min, of which 388.3 min fell Wed–Fri after the Supplier B sheet batch B-17 started Wed 06:00 (T10, T12, T13). Operator notes describe sheets sticking to the die (T14). Availability dropped 93.6% → 79.2% around that change (T15). Action: add a MATERIAL-JAM stop code and require press-compatibility check in incoming QC.\n\n4. CNC-1 (production) – Quality loss. Scrap rate jumped 2.07% → 12.28% around Wed 2026-11-25 13:00, the same time the worn tool T3 was replaced (T17, T19). Action: mandatory first-piece + 3-piece verification after any tool/program change.\n\n5. CNC-2 (production) – Energy waste. Left IDLE (6 kW) for 24 h across Mon, Tue and Thu nights vs rated 0.5 kW off power; 131.9 kWh / 17.29 EUR per week (T3, T20, T26). Action: add a night shutdown step to the end-of-day checklist. Saving: 131.9 kWh / 17.29 EUR per week, 899.08 EUR per year (T20).\n\nTotal confirmed energy saving potential: ≈ 672 + 132 = 804 kWh/week and ≈ 103.33 + 17.29 + 82.24 = 202.86 EUR/week (5,273.16 + 899.08 + 4,276.48 = 10,448.72 EUR/year). Production-side actions (PRESS-1 jams, CNC-1 scrap) are not converted to EUR here because the calculator tools only price energy; they should be valued against the factory's unit contribution margin separately.\n\nRecommendation order by ROI: (1) fix the COMP-1 leak, (2) shift the OVEN-1 batches, (3) implement the first-piece check on CNC-1, (4) add MATERIAL-JAM code + incoming QC on PRESS-1, (5) night shutdown step for CNC-2."
+}

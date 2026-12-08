@@ -1,0 +1,54 @@
+[
+ {
+  "round": 1,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A6 is a documentation/standard-work companion to A3 and reports the exact same 82.24 EUR/week (call_id T56) as a 'saving'. This is double-counting: the same energy-cost saving is listed in two separate actions and will be summed again in the total. A6 should carry no numeric saving of its own (set to 0 or describe it as a sustaining action with no incremental saving).",
+    "A4 combines two distinct mechanisms — (a) switching COMP-1 off outside production hours and (b) repairing a press-line hose air leak that keeps the compressor cycling. The cited figures (38.55 EUR/week, T4/T59; 2004.6 EUR/year, T59; and my recomputation T63) come from the 'savings_from_switching_off' methodology, which only covers the off-hours electrical draw of COMP-1. The leak repair would additionally reduce COMP-1's on-hours load and is not quantified by any call_id. Either (i) split the action and the savings so the air-leak fix is reported separately (it currently has no verified number), or (ii) explicitly state that the 38.55 EUR/week figure is for the timer/auto-shutdown only and that the leak repair has no quantified saving yet (to be measured after the repair). As written, the plan implies the cited saving is attributable to both fixes combined.",
+    "A1's annualised figure 21,902.4 min/year is reported against call_id T61, but the underlying tool is not a 'savings' tool — it is an annualisation of lost availability (minutes), not a EUR/kWh/CO2 saving. That is acceptable in itself, but the plan's summary states 'All energy figures are verified; production-loss figures are annualised from the weekly data', which is consistent — flag only that the call_id points to an annualised availability number, not a monetary saving, so reviewers should not mix it into an EUR total. (Minor clarity issue; not blocking on its own.)"
+   ],
+   "feedback_for_planner": "Primary fixes required:\n1. A6 (OVEN-1 documentation/standard-work): remove the duplicate 82.24 EUR/week saving. It is a sustaining action, not an additional saving. Set its savings list to empty or mark it 'no incremental saving; reinforces A3'.\n2. A4 (COMP-1 timer + air-leak repair): the verified 38.55 EUR/week (T4/T59/T63) only covers switching the compressor off in off-hours. The air-leak repair's saving is not quantified by any tool call. Either split the action into A4a (timer/auto-shutdown, with the verified off-hours saving) and A4b (hose leak repair, with a note that the saving will be measured post-repair and is not yet quantified), or explicitly label the 38.55 EUR/week figure as 'off-hours auto-shutdown only'.\n3. Minor: in the summary, make clear that A1's 21,902.4 min/year is an availability/minutes figure (not a monetary saving) so it is not summed into an EUR total.\n\nEverything else checks out:\n- A3 OVEN-1 batch shift: 82.24 EUR/week and 4,276.48 EUR/year match T56 and my recomputation (T62). kWh saving is correctly 0 (time-shift saves cost, not energy). No CO2 figure is claimed, which is correct since the tool returned co2_kg: null.\n- A5 CNC-2 idle power-down: 17.29 EUR/week (T4) and 899.08 EUR/year (T60/T66) match T64. Correct off-hours methodology.\n- No environmental over-claims detected (no 'carbon neutral' / 'zero emissions').\n- Root-cause alignment is reasonable for each action and feasible for a small factory."
+  },
+  "automatic_check": {
+   "passed": true,
+   "figures_checked": 11,
+   "problems": []
+  }
+ },
+ {
+  "round": 2,
+  "verdict": {
+   "verdict": "approved",
+   "problems": [],
+   "feedback_for_planner": "All monetary savings recomputed and match the cited call_ids: OVEN-1 shift 82.24 EUR/week & 4,276.48 EUR/year (T74); COMP-1 off-hours shutdown 38.55 EUR/week & 2,004.6 EUR/year (T75); CNC-2 idle shutdown 17.29 EUR/week & 899.08 EUR/year (T76). Figures fit their actions: the OVEN saving is cost-only with 0.0 kWh (correct for a time shift), while the COMP-1 and CNC-2 figures correctly cover only the off-hours load. A4b and A6 legitimately carry no savings figures (A4b is deliberately unquantified pending before/after measurement; A6 is a sustaining action with no double-counting), so the automatic check's \"no savings figure\" flags are not real problems. No environmental claims are overstated and no CO2 figure is asserted. Actions address stated root causes and are feasible for a small factory."
+  },
+  "automatic_check": {
+   "passed": false,
+   "figures_checked": 10,
+   "problems": [
+    "A4b: no savings figure",
+    "A6: no savings figure"
+   ]
+  }
+ },
+ {
+  "round": 3,
+  "verdict": {
+   "verdict": "revise",
+   "problems": [
+    "A1: The 408.3 min/week figure cannot be verified against T81. The annualise call with weekly_value=408.3 min (T86) returned per_year=21231.6 min, which is consistent with 408.3*52, so the two figures are mutually consistent. However, the original T81 that was referenced in the plan returned nothing matching 408.3 — and in this review session I have no independent tool call that produced 408.3 min as the PRESS-1 UNKNOWN-jam lost-time figure. The planner must re-run the press stop-loss analysis (e.g., an explicit time-loss calculation tool for PRESS-1 Wed-Fri UNKNOWN stops) and cite the call_id that actually returned 408.3 min/week; then the annualised 21231.6 min/yr follows from annualise(408.3, 'min') = T86, which can be cited instead of T81.",
+    "A1: The annualised figure 21231.6 min/year is only valid if it is the output of annualise(408.3, min). Citing it to T81 (the same annualise call that was supposed to return 408.3) is internally inconsistent. Either cite T86 for the annualised figure (and a separate, real call for the 408.3 weekly figure), or re-derive both from one verified source and update both call_ids."
+   ],
+   "feedback_for_planner": "The only failure is on A1: the weekly 408.3 min and the annualised 21231.6 min both cite call_id T81, but T81 (annualise) only produces one output figure per call and did not match either number in the automatic check. Everything else checks out and I re-verified it in this session: A3/A6 OVEN-1 82.24 EUR/week and 4276.48 EUR/year (T82, cost-only / 0.0 kWh — correctly labelled, no kWh overclaim, no double-count since A6 explicitly says not to add it to A3); A4a COMP-1 off-hours 41.47 EUR/week and 2156.44 EUR/year (T83, 4.3 kW x 88 h off-hours — correctly scoped as off-hours only); A4b COMP-1 air-leak 103.33 EUR/week and 5373.16 EUR/year (T84, 4.0 kW x 168 h all-hours — correctly presented as a reference upper bound with a before/after verification step, and explicitly not double-counted with A4a); A5 CNC-2 17.29 EUR/week and 899.08 EUR/year (T85, measured 131.9 kWh over 24 excess off-hours — correctly scoped). A2 CNC-1 quotes 7.55% and 16.67% as quality-loss percentages (not EUR), so no annualised value is needed; annualise(7.55, '%') = T87 returns 392.6% which is meaningless for a rate — do NOT annualise percentages, leave A2 as weekly rate + Friday peak as-is. For A1, please re-run the PRESS-1 UNKNOWN-jam stop-loss calculation (Wed 2026-11-25 to Fri 2026-11-27 availability minutes lost) so you have a real call_id returning the weekly minute figure, then use annualise(weekly_min, 'min') to derive the yearly figure and cite both real call_ids. Also confirm the 408.3 min value matches the actual data — I could not independently recompute it in this session, so it must come from a tool call the planner can point to. No environmental/CO2 claims are present in the plan (the summary explicitly states none are claimed), which is correct since all tool results returned co2_kg=null."
+  },
+  "automatic_check": {
+   "passed": false,
+   "figures_checked": 14,
+   "problems": [
+    "A1: 'PRESS-1 lost production time from UNKNOWN jam stops (Wed-Fri, availability minutes - a time loss, not a monetary saving), per week' = 408.3 min does not appear in T81 (annualise)",
+    "A1: 'PRESS-1 lost production time from UNKNOWN jam stops (annualised, availability minutes - a time loss, not a monetary saving), per year' = 21231.6 min does not appear in T81 (annualise)"
+   ]
+  }
+ }
+]

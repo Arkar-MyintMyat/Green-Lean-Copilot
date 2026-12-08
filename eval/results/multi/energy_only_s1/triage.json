@@ -1,0 +1,43 @@
+{
+ "issues": [
+  {
+   "rank": 1,
+   "finding_id": "F5",
+   "machine_id": "OVEN-1",
+   "category": "energy_cost",
+   "title": "Avoidable energy cost: Batch process timing",
+   "why_it_matters": "This is the largest verified financial saving opportunity identified in the findings, with a potential weekly saving of 82.19 EUR (T8). It represents direct money saved by optimizing the scheduling of existing production rather than stopping waste.",
+   "question_for_investigation": "Why are OVEN-1 batches currently scheduled to run during expensive production hours instead of the cheaper time slots available on the same day?"
+  },
+  {
+   "rank": 2,
+   "finding_id": "F4",
+   "machine_id": "COMP-1",
+   "category": "energy_waste",
+   "title": "Continuous operation of air compressor during off-hours",
+   "why_it_matters": "The air compressor is running 100% of off-hours, resulting in an excess cost of 38.62 EUR per week (T4). This is identified as a clear, low-effort 'quick win' because stopping a machine left running at night is a simple fix with significant, certain impact.",
+   "question_for_investigation": "Why is COMP-1 not being switched off or put into a low-power state during factory off-hours?"
+  },
+  {
+   "rank": 3,
+   "finding_id": "F2",
+   "machine_id": "CNC-2",
+   "category": "quality_loss",
+   "title": "High scrap rate on CNC-2",
+   "why_it_matters": "CNC-2 has a weekly scrap rate of 1.74% (T12), which is more than double the 0.83% rate of CNC-1 (T14). The finding notes a specific spike to 2.42% on Friday (T12). Quality loss directly impacts production value and is a significant performance indicator that needs root-cause analysis.",
+   "question_for_investigation": "What specific process parameters or maintenance issues are causing the scrap rate on CNC-2 to double that of CNC-1, particularly driving the spike observed towards the end of the week?"
+  },
+  {
+   "rank": 4,
+   "finding_id": "F3",
+   "machine_id": "CNC-2",
+   "category": "energy_waste",
+   "title": "Excess idle power on CNC-2 during off-hours",
+   "why_it_matters": "CNC-2 is drawing excess power in idle state during off-hours on three specific nights/days (Mon 23.11, Tue 24.11, Thu 26.11), costing 17.37 EUR and 132.2 kWh per week (T4). While smaller than the compressor issue, it is a verified waste on the same machine already flagged for quality issues, making it an additional fix for the team.",
+   "question_for_investigation": "Why does CNC-2 consume excess energy in its idle state during off-hours on specific days, and is there a fault or configuration error preventing it from reaching a lower power state?"
+  }
+ ],
+ "not_prioritised": [
+  "F1"
+ ]
+}
